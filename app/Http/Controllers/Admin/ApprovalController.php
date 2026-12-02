@@ -45,7 +45,7 @@ class ApprovalController extends Controller
         $this->authorize('viewAny', ApprovalRequest::class);
 
         // IDOR protection: ensure approval request belongs to current user's company
-        if ((int) $request->company_id !== (int) auth()->user()->company_id && ! auth()->user()->hasRole('super_admin')) {
+        if ((int) $request->company_id !== (int) auth()->user()->company_id) {
             abort(404);
         }
 
@@ -91,7 +91,7 @@ class ApprovalController extends Controller
         $this->authorize('viewAny', ApprovalRequest::class);
 
         // Company check: must own the request
-        if ((int) $request->company_id !== (int) auth()->user()->company_id && ! auth()->user()->hasRole('super_admin')) {
+        if ((int) $request->company_id !== (int) auth()->user()->company_id) {
             abort(404);
         }
 

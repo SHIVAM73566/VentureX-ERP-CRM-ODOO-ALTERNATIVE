@@ -366,6 +366,30 @@
                     <p class="mt-1 text-[11px] text-ink-500">Maximum 2 codes. Redemption stays card-free and is unchanged by Stripe add-ons.</p>
                 </div>
 
+                <div class="mt-4 rounded-lg border border-ink-200 bg-white p-3 text-xs text-ink-700 dark:border-ink-700 dark:bg-ink-900/40 dark:text-ink-200" data-appsumo-redeem>
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <p class="font-semibold text-ink-900 dark:text-ink-100">Apply an AppSumo code</p>
+                            <p class="mt-1">Paste the code from your AppSumo order. No card details are requested.</p>
+                        </div>
+                        @php
+                            $tierCount = (int) ($appsumoStatus['count'] ?? 0);
+                            $tierMax = (int) ($appsumoStatus['max'] ?? 2);
+                            $tierLabel = $tierCount >= 2 ? '2 codes stacked' : ($tierCount === 1 ? '1 code' : 'No code yet');
+                        @endphp
+                        <span class="badge badge-green">{{ $tierLabel }}</span>
+                    </div>
+                    <p class="mt-2">Codes applied: <span class="font-mono font-semibold">{{ $tierCount }}/{{ $tierMax }}</span></p>
+                    <form method="POST" action="{{ route('admin.settings.appsumo.redeem') }}" class="mt-3 space-y-2">
+                        @csrf
+                        <label for="appsumo_code" class="label">AppSumo code</label>
+                        <input id="appsumo_code" name="appsumo_code" type="text" maxlength="128" class="input font-mono text-xs" placeholder="Paste code here" required autocomplete="off">
+                        @error('appsumo_code')<p class="text-xs text-red-600">{{ $message }}</p>@enderror
+                        <button type="submit" class="btn-accent text-xs">Apply code (step-up required)</button>
+                    </form>
+                    <p class="mt-2 text-[11px] text-ink-500">Each code works once and belongs to one company. A second code reaches the two-code tier. Stripe add-ons stay separate.</p>
+                </div>
+
                 <div class="mt-4 grid gap-3 rounded-lg border border-ink-200 bg-ink-50 p-3 text-xs text-ink-700 dark:border-ink-700 dark:bg-ink-800/50 dark:text-ink-200 sm:grid-cols-2">
                     <div>
                         <p class="font-semibold text-ink-900 dark:text-ink-100">Value progression</p>

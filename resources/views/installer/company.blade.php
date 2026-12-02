@@ -36,6 +36,28 @@
 
             <div class="grid gap-4 md:grid-cols-2">
                 <div>
+                    <label for="industry" class="label">Industry</label>
+                    <select id="industry" name="industry" class="input" required>
+                        <option value="">Choose your industry</option>
+                        @foreach ([
+                            'Manufacturing and trading',
+                            'Retail and distribution',
+                            'Services and agencies',
+                            'Import and export',
+                            'General SME or office',
+                        ] as $industryOption)
+                            <option value="{{ $industryOption }}" @selected(old('industry') === $industryOption)>{{ $industryOption }}</option>
+                        @endforeach
+                    </select>
+                    <p class="mt-1 text-xs text-ink-400 dark:text-ink-500">We use this only to suggest the first modules to set up. It does not create sample data.</p>
+                    @error('industry')
+                        <p class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
+            <div class="grid gap-4 md:grid-cols-2">
+                <div>
                     <label for="tax_id" class="label">Tax ID <span class="font-normal text-ink-400">(optional)</span></label>
                     <input id="tax_id" name="tax_id" type="text" value="{{ old('tax_id') }}" class="input" autocomplete="off">
                 </div>

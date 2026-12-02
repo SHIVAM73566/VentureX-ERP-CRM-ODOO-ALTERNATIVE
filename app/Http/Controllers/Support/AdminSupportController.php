@@ -8,6 +8,7 @@ use App\Models\SupportReply;
 use App\Models\SupportTicket;
 use App\Models\User;
 use App\Services\AuditLogger;
+use App\Services\CompanyContext;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -47,13 +48,15 @@ class AdminSupportController extends Controller
     public function show(SupportTicket $ticket): View
     {
         // SECURITY: Verify ticket belongs to user's company
-        if ($ticket->company_id !== auth()->user()->company_id && ! auth()->user()->hasRole('super_admin')) {
+        if ($ticket->company_id !== auth()->user()->company_id) {
             abort(403, 'Unauthorized access to support ticket.');
         }
 
         $ticket->load(['user', 'assignee', 'replies.user']);
 
-        $admins = User::role('super_admin')->get();
+        $admins = User::role('super_admin')
+            ->where('company_id', auth()->user()->company_id)
+            ->get();
 
         return view('admin.support.show', compact('ticket', 'admins'));
     }
@@ -61,7 +64,7 @@ class AdminSupportController extends Controller
     public function assign(Request $request, SupportTicket $ticket): RedirectResponse
     {
         // SECURITY: Verify ticket belongs to user's company
-        if ($ticket->company_id !== auth()->user()->company_id && ! auth()->user()->hasRole('super_admin')) {
+        if ($ticket->company_id !== auth()->user()->company_id) {
             abort(403, 'Unauthorized access to support ticket.');
         }
 
@@ -156,10 +159,10 @@ class AdminSupportController extends Controller
 
         $validated = $request->validate([
             'status' => ['required', Rule::in(array_keys(SupportTicket::STATUSES))],
-            'assignee_id' => ['nullable', 'exists:users,id'],
+            'assigned_to' => ['nullable', CompanyContext::existsInCompany('users')],
         ]);
 
-        $oldValues = $ticket->only(['status', 'assignee_id']);
+        $oldValues = $ticket->only(['status', 'assigned_to']);
 
         $ticket->update($validated);
 

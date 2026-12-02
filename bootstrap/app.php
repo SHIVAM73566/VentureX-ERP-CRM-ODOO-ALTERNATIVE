@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Middleware\ApiProtection;
+use App\Http\Middleware\AssignRequestId;
+use App\Http\Middleware\CookieConsent;
 use App\Http\Middleware\EmergencyLockdown;
 use App\Http\Middleware\EnsureAiSecurity;
 use App\Http\Middleware\EnsureLayerEntitled;
@@ -10,6 +12,7 @@ use App\Http\Middleware\InstallerGuard;
 use App\Http\Middleware\LoadAiProviders;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SelfHealing;
+use App\Http\Middleware\SeoMetadata;
 use App\Http\Middleware\SetCompanyContext;
 use App\Http\Middleware\StepUpAuth;
 use App\Http\Middleware\SuperBrainShield;
@@ -42,17 +45,37 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             InstallerGuard::class,
             SetCompanyContext::class,
+            // Lockdown is tenant-scoped and needs the resolved company context.
+            EmergencyLockdown::class,
             LoadAiProviders::class,
             SecurityHeaders::class,
+            SeoMetadata::class,
+            CookieConsent::class,
             EnsureAiSecurity::class,
             SuperBrainShield::class,
         ]);
 
         $middleware->prepend([
+            AssignRequestId::class,
             SelfHealing::class,
             ForceHttps::class,
-            EmergencyLockdown::class,
         ]);
+
+        // Only proxies explicitly listed in TRUSTED_PROXIES may set forwarded
+        // headers. Localhost is the safe default; production must set the real
+        // load balancer IP/CIDR. Never use '*' unless header spoofing is
+        // explicitly understood and accepted.
+        $trustedProxies = array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('TRUSTED_PROXIES', '127.0.0.1,::1'))
+        )));
+        $middleware->trustProxies(
+            at: $trustedProxies,
+            headers: Request::HEADER_X_FORWARDED_FOR
+                | Request::HEADER_X_FORWARDED_PROTO
+                | Request::HEADER_X_FORWARDED_PORT
+                | Request::HEADER_X_FORWARDED_AWS_ELB,
+        );
 
         $middleware->validateCsrfTokens(except: [
             // Stripe authenticates with a signed raw payload instead of a

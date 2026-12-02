@@ -43,11 +43,13 @@ class ContainerController extends Controller
     {
         $this->authorize('create', Container::class);
 
+        $data = $request->validate($this->rules());
+
         try {
-            $container = DB::transaction(function () use ($request) {
+            $container = DB::transaction(function () use ($data) {
                 return Container::create([
                     'company_id' => CompanyContext::id(),
-                    ...$request->validate($this->rules()),
+                    ...$data,
                 ]);
             });
 
@@ -93,9 +95,11 @@ class ContainerController extends Controller
             abort(404);
         }
 
+        $data = $request->validate($this->rules());
+
         try {
-            DB::transaction(function () use ($request, $container) {
-                $container->update($request->validate($this->rules()));
+            DB::transaction(function () use ($data, $container) {
+                $container->update($data);
             });
             AuditLogger::updated($container);
 

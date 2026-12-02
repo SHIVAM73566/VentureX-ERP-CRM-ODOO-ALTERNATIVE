@@ -166,7 +166,7 @@ class RagController extends Controller
                 'key' => $pipeline->key,
                 'name' => $pipeline->name,
                 'domain' => $pipeline->domain,
-                'documents' => RagDocument::query()->where('pipeline_id', $pipeline->id)->count(),
+                'documents' => RagDocument::ofCompany()->where('pipeline_id', $pipeline->id)->count(),
                 'confidence' => (float) $pipeline->confidence,
                 'weight' => (float) $pipeline->weight,
                 'last_indexed_at' => $pipeline->last_indexed_at?->toIso8601String(),

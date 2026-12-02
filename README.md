@@ -38,59 +38,37 @@ VentureX ERP & CRM is a self-hosted Laravel 13 application that brings CRM, sale
 
 ## One-minute setup
 
-All guides start from the v1.3.1 source artifact and use PHP 8.4, Composer 2, Node.js 20+, MySQL 8.0+ (or MariaDB 10.6+). Set the web root to the project's `public/` directory. Never expose the project root directly.
+This AppSumo release already contains `vendor/` and `public/build`. Do **not** run `composer install`, `npm install` or `npm run build` for a normal install. Those commands are only for developers rebuilding the app from source.
 
-### Local — Windows or Mac
+The shortest instructions are in `START-HERE.md` at the root of this ZIP.
 
-```bash
-unzip VentureX-ERP-CRM-v1.3.1-source.zip
-cd VentureX-ERP-CRM
-composer install
-cp .env.example .env
-php artisan key:generate
-npm install && npm run build
-php artisan serve
+### Windows with Docker Desktop
+
+```powershell
+cd C:\VentureX
+Expand-Archive -LiteralPath .\VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip -DestinationPath . -Force
+cd .\VentureX-ERP-CRM
+Copy-Item -LiteralPath .env.example -Destination .env -Force
+notepad .env
 ```
 
-Open <http://localhost:8000/install>, choose **Clean Production Mode** (recommended), create the first administrator and finish the installer. For a throwaway local preview only, choose **Demo Preview Mode** and use the LOCAL DEMO credentials below. Preview URLs are limited to `localhost` and `127.0.0.1`.
+Set `APP_URL=http://localhost`, `DB_HOST=mysql`, `DB_DATABASE=venturex`, `DB_USERNAME=venturex`, and your own `DB_PASSWORD`. Save `.env`, then run:
 
-### Docker (bundled Compose file)
-
-```bash
-unzip VentureX-ERP-CRM-v1.3.1-source.zip
-cd VentureX-ERP-CRM
-cp .env.example .env
+```powershell
 docker compose -f docker/docker-compose.yml --project-directory . up -d --build
 docker compose -f docker/docker-compose.yml --project-directory . exec app php artisan key:generate
-docker compose -f docker/docker-compose.yml --project-directory . exec app php artisan migrate --force
 ```
 
-Open <http://localhost/install> and complete the one-time installer. The bundled stack includes Nginx, PHP-FPM, MySQL 8, Redis and a queue worker. See [docker/README.md](docker/README.md) and [INSTALLATION.md](INSTALLATION.md).
+Open <http://localhost/install>, choose **Clean Production Mode**, enter your company and admin details, and finish the wizard.
 
-### VPS / Ubuntu 22.04 or 24.04
+### VPS with Nginx
 
-```bash
-# Install PHP 8.4 + extensions, MySQL 8, Nginx, Composer and Node.js 20+ first
-sudo mkdir -p /var/www/venturex
-cd /var/www/venturex
-# Upload and extract VentureX-ERP-CRM-v1.3.1-source.zip here
-composer install --no-dev --optimize-autoloader
-cp .env.example .env
-php artisan key:generate
-npm ci && npm run build
-sudo chown -R www-data:www-data storage bootstrap/cache
-sudo find storage bootstrap/cache -type d -exec chmod 775 {} +
-sudo find storage bootstrap/cache -type f -exec chmod 664 {} +
-sudo ln -s /var/www/venturex/public /etc/nginx/venturex-public  # document root must be /public
-```
-
-Point the Nginx server block at `/var/www/venturex/public`, add the scheduler cron and queue worker, enable HTTPS, then open `https://your-domain/install`. Full commands are in [INSTALLATION.md](INSTALLATION.md) and [documentation/VPS.md](documentation/VPS.md).
-
+Upload the ZIP to `/var/www/venturex`, copy `.env.example` to `.env`, generate the app key, point Nginx at `public/`, enable HTTPS, then open `https://your-domain/install`. Full commands are in `START-HERE.md`.
 ### cPanel shared hosting
 
 1. In **cPanel → Select PHP Version**, choose PHP 8.4 and enable `pdo_mysql`, `mbstring`, `xml`, `curl`, `zip`, `bcmath`, `gd`, `intl`, `fileinfo` and `opcache`.
 2. In **cPanel → MySQL Databases**, create a database and a user with **All Privileges**; note the prefixed names for `.env`.
-3. Upload the extracted v1.3.1 files beside `public_html`, not inside it.
+3. Upload the extracted v2.7 files beside `public_html`, not inside it.
 4. Set the addon domain/subdomain **document root to `/public`** (for example `/home/user/venturex/public`). If the host will not allow this, use a subdomain with a custom document root or choose a VPS.
 5. Set directory permissions to `775` and files to `664`, then open `https://your-domain/install`.
 
@@ -182,7 +160,7 @@ For a manual clean install, use `php artisan migrate --force` and optional non-d
 - [Troubleshooting](documentation/TROUBLESHOOTING.md)
 - [Changelog](CHANGELOG.md)
 - [Security & Enterprise Verification Report](SECURITY-AUDIT-REPORT.md)
-- [Release checksums](release/SHA256SUMS.txt)
+- Release checksums: supplied beside the ZIP by the maintainer.
 
 ## AppSumo pricing (submission #236667)
 
@@ -194,7 +172,7 @@ For a manual clean install, use `php artisan migrate --force` and optional non-d
 
 - **Max 2 stackable codes.** $49 per code, $98 stacked.
 - **Card-free redemption:** payment is handled by AppSumo; no credit card is entered in the app. Redeem in **Admin → Settings → Plan & Layers** by pasting the code. Apply a **second code** in the same screen to stack to $98.
-- **Optional Stripe add-ons:** the Plan & Layers screen can offer publisher-provided add-ons through Stripe-hosted Checkout and Billing Portal. They are separate from AppSumo codes; exact price, tax and renewal terms are shown by Stripe before payment. No payment secrets are bundled. See [release/BILLING-STRIPE-NOTES.md](release/BILLING-STRIPE-NOTES.md).
+- **Optional Stripe add-ons:** the Plan & Layers screen can offer publisher-provided add-ons through Stripe-hosted Checkout and Billing Portal. They are separate from AppSumo codes; exact price, tax and renewal terms are shown by Stripe before payment. No payment secrets are bundled. Billing notes are supplied by the publisher when Stripe add-ons are enabled.
 - Full steps: [PRICING.md](PRICING.md).
 - **Reviewer login (local preview only):** <http://127.0.0.1:8000/login> — `demo_admin@example.com` / `Demo_Admin_2026!` (also `demo_manager@example.com` / `Demo_Manager_2026!`, `demo_sales@example.com` / `Demo_Sales_2026!`). Production credentials are created during installation and are never bundled in the ZIP.
 - **Package contents:** the release ZIP bundles the complete source tree including `vendor/` and `public/build`, so `composer install` / `npm run build` are not required for a standard install. No live `.env`, `.git`, or secrets are included.
@@ -207,8 +185,8 @@ For a manual clean install, use `php artisan migrate --force` and optional non-d
 
 ## Releases and verification
 
-- Current release target: **v1.3.1** (legacy MIT applies to this tag and earlier as noted above)
-- Prior verified artifacts: [release/SHA256SUMS.txt](release/SHA256SUMS.txt) where published
+- Current release target: **v2.7 hardened AppSumo package** (legacy MIT applies to tag v1.3.1 and earlier as noted above)
+- Prior verified artifacts: checksum file supplied beside the ZIP by the maintainer.
 - [GitHub deploy action](https://github.com/SHIVAM73566/venturex-deploy-action) — GitHub Marketplace approval is manual in the GitHub UI.
 
 ## Support and attribution
@@ -221,4 +199,4 @@ For a manual clean install, use `php artisan migrate --force` and optional non-d
 
 ---
 
-**VentureX ERP & CRM v1.3.1** — built for modern businesses. Copyright (c) 2026 Shivam Chaturvedi (VentureAI Pro).
+**VentureX ERP & CRM v2.7 hardened AppSumo package** — built for modern businesses. Copyright (c) 2026 Shivam Chaturvedi (VentureAI Pro).

@@ -66,11 +66,11 @@ Edit `.env` with your MySQL 8 connection details, then use `/install` or run `ph
 
 ### How do I add new users?
 
-Navigate to Settings > Users and click "New User." Fill in the user's name, email, and initial password, assign a role, and save. See [ADMIN-GUIDE.md](ADMIN-GUIDE.md) for details.
+Navigate to Settings > Users and click "New User." Fill in the user's name, email, and initial password, assign a role, and save. See [ADMIN_GUIDE.md](ADMIN_GUIDE.md) for details.
 
 ### What roles are available?
 
-The system includes default roles: Super Admin, CEO, Sales Manager, Sales Representative, Procurement Manager, Warehouse Manager, Accountant, and Viewer. You can create custom roles with granular permissions at Settings > Roles. See [ADMIN-GUIDE.md](ADMIN-GUIDE.md).
+The system includes default roles: Super Admin, CEO, Sales Manager, Sales Representative, Procurement Manager, Warehouse Manager, Accountant, and Viewer. You can create custom roles with granular permissions at Settings > Roles. See [ADMIN_GUIDE.md](ADMIN_GUIDE.md).
 
 ### Can I create custom roles with specific permissions?
 

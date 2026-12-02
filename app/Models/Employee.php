@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\BelongsToCompany;
+use App\Services\Hr\EmployeeMetrics;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -19,6 +20,15 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Employee extends Model
 {
     use BelongsToCompany, SoftDeletes;
+
+    protected static function booted(): void
+    {
+        $invalidate = static fn (self $employee) => EmployeeMetrics::forget((int) $employee->company_id);
+
+        static::saved($invalidate);
+        static::deleted($invalidate);
+        static::restored($invalidate);
+    }
 
     public const STATUSES = [
         'active' => 'Active',

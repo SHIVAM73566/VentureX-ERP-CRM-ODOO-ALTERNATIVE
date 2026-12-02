@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Country;
 use App\Services\AuditLogger;
+use App\Services\CompanyContext;
 use App\Services\SecurityEventService;
+use App\Support\PlatformAdmin;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -17,7 +19,11 @@ class CompanyController extends Controller
     {
         $this->authorize('viewAny', Company::class);
 
-        return view('admin.companies.index', ['companies' => Company::withCount('users')->orderBy('name')->paginate(10)]);
+        $query = app(PlatformAdmin::class)->is(auth()->user())
+            ? Company::query()
+            : Company::whereKey((int) CompanyContext::id());
+
+        return view('admin.companies.index', ['companies' => $query->withCount('users')->orderBy('name')->paginate(10)]);
     }
 
     public function create(): View

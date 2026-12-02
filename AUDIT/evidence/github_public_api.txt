@@ -1,0 +1,11 @@
+PUBLIC GITHUB API EVIDENCE (unauthenticated)
+CAPTURED=2026-11-30T21:45:48.6818817+05:30
+REPO=SHIVAM73566/VentureX-ERP-CRM public=public default_branch=main discussions=False issues=True pages=True license=NOASSERTION pushed_at=2026-11-25T12:24:31Z
+REPO=SHIVAM73566/venturex-deploy-action public=public default_branch=main discussions=False issues=True pages=True license=MIT pushed_at=2026-11-25T11:54:00Z
+ACTION_WORKFLOWS=CI:active,Deploy static content to Pages:active
+ACTION_TAGS=v1.3.0,v1.0.2,v1.0.1,v1.0.0
+LATEST_RELEASE tag=v1.3.0 title=v1.0.0 — VentureX ERP & CRM Production Deploy (Ubuntu + Nginx + PHP 8.4 + MySQL draft=False prerelease=False published_at=2026-11-25T14:49:44Z
+ACTION_CI_RUN id=45608678238 status=completed conclusion=success tag=v1.3.0
+ACTION_CI_RUN id=44286439388 status=completed conclusion=success tag=audit/hardening
+ACTION_CI_RUN id=44248716221 status=completed conclusion=success tag=main
+MARKETPLACE_PAGE status=200 title_ok=True version_v1_3_0=True

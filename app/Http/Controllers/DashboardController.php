@@ -19,6 +19,7 @@ use App\Models\StockMovement;
 use App\Models\SupplierOffer;
 use App\Services\Ai\AiInsightService;
 use App\Services\Ai\AiQuotaService;
+use App\Services\AppSumoRedemptionService;
 use App\Services\CompanyContext;
 use App\Services\DashboardCacheService;
 use App\Services\SettingService;
@@ -176,6 +177,21 @@ class DashboardController extends Controller
         $primaryRole = $user->getRoleNames()->first();
         $isExecutive = in_array($primaryRole, ['super_admin', 'company_admin', 'ceo', 'cfo', 'coo']);
 
+        // Show the buyer's current AppSumo tier next to the redemption field.
+        // Fail closed to "no code yet" if the lookup is unavailable.
+        $appsumoStatus = [
+            'count' => 0,
+            'tier' => 0,
+            'max' => max(1, (int) config('appsumo.max_codes', 2)),
+        ];
+        if ($companyId) {
+            try {
+                $appsumoStatus = app(AppSumoRedemptionService::class)->status($companyId);
+            } catch (\Throwable) {
+                // Keep the safe defaults above.
+            }
+        }
+
         $quickActions = $this->buildQuickActions($user, $roleNames);
 
         $cashFlow = $aggregates['cashFlow'];
@@ -191,7 +207,7 @@ class DashboardController extends Controller
             'recentCustomers', 'recentLeads', 'recentOffers', 'followUps', 'modules',
             'ruleInsights', 'aiInsights', 'aiEnabled', 'aiQuota', 'isExecutive',
             'quickActions', 'roleNames', 'cashFlow', 'hrSummary', 'agenticSummary', 'briefing', 'analytics', 'currencySymbol',
-            'navigationAccess'
+            'navigationAccess', 'appsumoStatus'
         ));
     }
 

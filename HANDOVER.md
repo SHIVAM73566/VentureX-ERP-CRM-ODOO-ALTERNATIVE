@@ -1,3 +1,4 @@
+> Correction for this AppSumo release: optional Stripe add-ons, billing migrations, `config/layers.php` and `license-server/` are present. Pricing is defined in `PRICING.md` and `docs/APPSUMO-LICENSE-STACKING.md`. Use `START-HERE.md` for installation.
 # VentureX ERP & CRM — Layers (recurring revenue) Handover
 
 > Branch: `layers-v1` (work in progress). Do **not** commit secrets. Never put Stripe keys/webhook secrets into the app repo or any distributable zip.

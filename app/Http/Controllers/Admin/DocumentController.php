@@ -67,7 +67,9 @@ class DocumentController extends Controller
         }
 
         $scan = $this->uploadSecurity->scan(storage_path('app/private/'.$path));
-        $quarantined = $scan['status'] === 'infected';
+        // Fail closed: a scanner error is not a clean result. Security policy
+        // requires scanning, so unscanned files must not be downloadable.
+        $quarantined = $scan['status'] !== 'clean';
 
         $document = Document::create([
             'company_id' => CompanyContext::id(),

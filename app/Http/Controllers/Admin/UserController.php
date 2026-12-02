@@ -24,9 +24,12 @@ class UserController extends Controller
     {
         $this->authorize('viewAny', User::class);
 
+        $companyId = (int) CompanyContext::id();
+        abort_if($companyId === 0, 403);
+
         $users = User::query()
             ->with('company', 'branch', 'department', 'roles')
-            ->when(! auth()->user()->hasRole('super_admin'), fn ($q) => $q->where('company_id', CompanyContext::id()))
+            ->where('company_id', $companyId)
             ->when($request->filled('q'), function ($q) use ($request) {
                 $search = $request->string('q');
                 $q->where(function ($inner) use ($search) {
@@ -36,7 +39,7 @@ class UserController extends Controller
                         ->orWhere('last_name', 'like', "%{$search}%");
                 });
             })
-            ->when($request->filled('company_id'), fn ($q) => $q->where('company_id', $request->integer('company_id')))
+            ->when($request->filled('company_id'), fn ($q) => $q->where('company_id', $companyId))
             ->when($request->filled('role'), fn ($q) => $q->role($request->string('role')))
             ->latest()
             ->paginate(15)
@@ -45,7 +48,7 @@ class UserController extends Controller
         return view('admin.users.index', [
             'users' => $users,
             'roles' => Role::orderBy('name')->get(),
-            'companies' => Company::orderBy('name')->get(),
+            'companies' => Company::whereKey($companyId)->get(),
         ]);
     }
 
@@ -60,32 +63,23 @@ class UserController extends Controller
     {
         $this->authorize('create', User::class);
 
-        $isSuper = auth()->user()->hasRole('super_admin');
-        $companyId = $isSuper ? $request->input('company_id') : CompanyContext::id();
+        $companyId = (int) CompanyContext::id();
+        abort_if($companyId === 0, 403);
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'confirmed', new StrongPassword],
-            'company_id' => ['required', 'exists:companies,id'],
-            'branch_id' => ['nullable', 'exists:branches,id'],
-            'department_id' => ['nullable', 'exists:departments,id'],
+            'branch_id' => ['nullable', CompanyContext::existsInCompany('branches')],
+            'department_id' => ['nullable', CompanyContext::existsInCompany('departments')],
             'job_title' => ['nullable', 'string', 'max:128'],
             'phone' => ['nullable', 'string', 'max:32'],
             'roles' => ['required', 'array'],
             'roles.*' => ['exists:roles,id'],
         ]);
 
-        // SECURITY: Only super_admin can assign super_admin role
-        if (! $isSuper) {
-            $superAdminRole = Role::where('name', 'super_admin')->first();
-            if ($superAdminRole && in_array($superAdminRole->id, $data['roles'])) {
-                abort(403, 'Only super administrators can assign the super_admin role.');
-            }
-        }
-
-        $this->assertCompanyOwnedBranch($data);
         $data['company_id'] = $companyId;
+        $this->assertCompanyOwnedBranch($data);
 
         $user = User::create($data);
         $user->syncRoles($data['roles']);
@@ -109,22 +103,18 @@ class UserController extends Controller
 
     public function update(Request $request, User $user): RedirectResponse
     {
+        $companyId = (int) CompanyContext::id();
+        abort_if($companyId === 0, 403);
+
+        abort_unless((int) $user->company_id === $companyId, 404);
         $this->authorize('update', $user);
-
-        $isSuper = auth()->user()->hasRole('super_admin');
-        $companyId = $isSuper ? $request->input('company_id') : CompanyContext::id();
-
-        if (! $isSuper && (int) $user->company_id !== (int) $companyId) {
-            abort(403, 'Users may only be edited within your company.');
-        }
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user)],
             'password' => ['nullable', 'string', 'confirmed', new StrongPassword],
-            'company_id' => ['required', 'exists:companies,id'],
-            'branch_id' => ['nullable', 'exists:branches,id'],
-            'department_id' => ['nullable', 'exists:departments,id'],
+            'branch_id' => ['nullable', CompanyContext::existsInCompany('branches')],
+            'department_id' => ['nullable', CompanyContext::existsInCompany('departments')],
             'job_title' => ['nullable', 'string', 'max:128'],
             'phone' => ['nullable', 'string', 'max:32'],
             'is_active' => ['sometimes', 'boolean'],
@@ -150,15 +140,9 @@ class UserController extends Controller
 
         $user->update($data);
 
-        // SECURITY: Only super_admin can assign roles — prevent privilege escalation
-        if ($isSuper) {
-            $user->syncRoles($data['roles']);
-        } else {
-            // Non-super_admin: only sync non-privileged roles
-            $superAdminRoleId = Role::where('name', 'super_admin')->first()?->id;
-            $safeRoles = array_filter($data['roles'], fn ($id) => $id != $superAdminRoleId);
-            $user->syncRoles($safeRoles);
-        }
+        // The route is limited to tenant super admins, so role assignment is
+        // scoped to the actor's own company by the company check above.
+        $user->syncRoles($data['roles']);
 
         if ($changingPassword) {
             PasswordPolicyService::remember($user, $user->password);
@@ -193,12 +177,11 @@ class UserController extends Controller
 
     protected function formData(User $user): array
     {
-        $isSuper = auth()->user()->hasRole('super_admin');
-        $companyId = CompanyContext::id();
+        $companyId = (int) CompanyContext::id();
 
-        $companies = $isSuper ? Company::orderBy('name')->get() : Company::whereKey($companyId)->get();
-        $branches = $isSuper ? Branch::orderBy('name')->get() : Branch::where('company_id', $companyId)->orderBy('name')->get();
-        $departments = $isSuper ? Department::orderBy('name')->get() : Department::where('company_id', $companyId)->orderBy('name')->get();
+        $companies = Company::whereKey($companyId)->get();
+        $branches = Branch::where('company_id', $companyId)->orderBy('name')->get();
+        $departments = Department::where('company_id', $companyId)->orderBy('name')->get();
 
         return [
             'user' => $user,

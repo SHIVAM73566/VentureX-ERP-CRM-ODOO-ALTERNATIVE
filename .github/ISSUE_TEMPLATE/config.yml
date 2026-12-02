@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability (private)
+    url: https://github.com/SHIVAM73566/VentureX-ERP-CRM/security/advisories/new
+    about: Report vulnerabilities privately. Never paste credentials or customer data.
+  - name: Documentation and guides
+    url: https://shivam73566.github.io/VentureX-ERP-CRM/
+    about: Read the published documentation before opening a triage issue.

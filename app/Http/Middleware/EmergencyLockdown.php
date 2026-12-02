@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\CompanyContext;
 use App\Services\SecurityStateService;
 use Closure;
 use Illuminate\Http\Request;
@@ -21,12 +22,19 @@ class EmergencyLockdown
             return $next($request);
         }
 
-        if (! SecurityStateService::lockdownEnabled()) {
+        $companyId = (int) CompanyContext::id();
+
+        if (! SecurityStateService::lockdownEnabled($companyId)) {
             return $next($request);
         }
 
-        // Super admins may still reach the security controls to lift the lockdown.
-        if ($request->user() && $request->user()->hasRole('super_admin')) {
+        // The tenant's own super admins may still reach the controls to lift
+        // the lockdown. A super admin from another company never qualifies.
+        $user = $request->user();
+        if ($user
+            && $user->hasRole('super_admin')
+            && (int) $user->company_id === $companyId
+        ) {
             return $next($request);
         }
 

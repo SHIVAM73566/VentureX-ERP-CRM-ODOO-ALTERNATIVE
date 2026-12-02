@@ -8,6 +8,7 @@ use App\Models\Department;
 use App\Models\Employee;
 use App\Services\AuditLogger;
 use App\Services\CompanyContext;
+use App\Services\Hr\EmployeeMetrics;
 use App\Services\Hr\OnboardingService;
 use App\Services\NumberGenerator;
 use Illuminate\Http\RedirectResponse;
@@ -41,10 +42,7 @@ class EmployeeController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        $summary = [
-            'total' => Employee::ofCompany()->count(),
-            'active' => Employee::ofCompany()->active()->count(),
-            'on_leave' => Employee::ofCompany()->where('status', 'on_leave')->count(),
+        $summary = EmployeeMetrics::summary() + [
             'departments' => Department::ofCompany()->count(),
         ];
 

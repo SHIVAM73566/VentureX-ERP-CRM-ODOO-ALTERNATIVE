@@ -17,8 +17,14 @@ class HelpCenterController extends Controller
 {
     public function index(): View
     {
+        $companyId = (int) CompanyContext::id();
+
         $activeAnnouncements = SystemAnnouncement::query()
             ->where('is_active', true)
+            ->where(function ($q) use ($companyId) {
+                $q->where('target', 'all')
+                    ->orWhereJsonContains('target_companies', $companyId);
+            })
             ->where(function ($q) {
                 $q->whereNull('published_at')
                     ->orWhere('published_at', '<=', now());

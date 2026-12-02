@@ -72,9 +72,13 @@ class LoginThrottle
         return 'login:lockout:'.sha1($key);
     }
 
-    /** Attempt key combining per-IP and per-email identity. Email is hashed to avoid storing PII in cache. */
+    /**
+     * Global per-account attempt key. Email is hashed to avoid storing PII in
+     * cache. The key deliberately excludes source IP so distributed guessing
+     * cannot reset the account lockout by rotating addresses.
+     */
     public static function attemptKey(string $email): string
     {
-        return hash('sha256', mb_strtolower($email)).'|'.(string) request()->ip();
+        return hash('sha256', mb_strtolower($email));
     }
 }

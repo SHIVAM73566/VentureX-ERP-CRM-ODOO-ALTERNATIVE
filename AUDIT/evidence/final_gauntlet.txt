@@ -1,0 +1,86 @@
+FINAL GAUNTLET EVIDENCE (workspace C:\MY_ERP)
+
+Command: php artisan test --colors=never
+Result: Tests: 682 passed (24785 assertions)
+Result: FULL_TEST_EXIT=0
+Evidence: AUDIT/evidence/full_test_final.txt
+
+Command: php artisan test --filter='Phase5(Hardening|Verification)Test' --colors=never
+Result: 25 passed (22332 assertions), exit 0
+Evidence: AUDIT/evidence/phase5_targeted_final.txt
+
+Command: php artisan test --filter='(CodesterResubmissionTest|DataImportTest|Phase1ImporterTest|Phase1InstallerTest|SecurityAuditTest|WorkflowIntegrationTest|Phase5(Hardening|Verification)Test)' --colors=never
+Result: Tests: 310 passed (23048 assertions)
+Result: TARGETED_REPRO_EXIT=0
+Evidence: AUDIT/evidence/targeted_failures_repro.txt
+
+Command: python AUDIT/generate_inventory.py
+Result: INVENTORY_FILES=12385
+Result: INVENTORY_BYTES=709150460
+Result: INVENTORY_BINARY=268
+
+Command: python AUDIT/validate_github.py
+Result: Checks executed: 1146
+Result: Errors: 0
+Result: Warnings: 0
+Evidence: AUDIT/evidence/github_validation.txt
+
+Command: vendor/bin/pint --test --no-interaction
+Result: passed
+
+Command: python AUDIT/scan_secrets.py
+Result: CURRENT_GUMROAD_TOKEN=0
+Result: CURRENT_GITHUB_PAT=0
+Result: CURRENT_AWS_KEY=0
+Result: CURRENT_STRIPE_LIVE=0
+Result: CURRENT_STRIPE_TEST=0
+Result: CURRENT_STRIPE_WEBHOOK=0
+Result: CURRENT_SLACK_TOKEN=0
+Result: CURRENT_PRIVATE_KEY=0
+Result: CURRENT_APP_DEBUG_TRUE=0
+Result: CURRENT_PERSONAL_PATH=15
+Result: ENV_NON_PLACEHOLDER_REVIEW=153
+Result: HISTORY_PATTERN_HITS=23
+
+Command: git diff --check (primary and Action repositories)
+Result: exit 0, no output
+
+Command: npm audit --omit=dev --audit-level=high
+Result: found 0 vulnerabilities
+
+Command: npm run build
+Result: built in 2.36s, exit 0
+Result: JS 49.59 kB / gzip 17.61 kB; CSS 114.53 kB / gzip 16.26 kB
+
+Command: php artisan route:list --json
+Result: ROUTE_LIST_EXIT=0
+
+Command: php artisan config:clear; php artisan view:clear
+Result: both caches cleared successfully, exit 0
+
+Command: python AUDIT/update_master_zip.py
+Result: ZIP_ENTRIES=10199
+Result: ZIP_SHA256=73aa1c1f8148de27158cc2c0410c7d895a1e49c50461e7d555be6ba275abe930
+Result: ZIP_TEST_BAD_ENTRY=None
+Result: ZIP_REAL_ENV_COUNT=0
+Result: ZIP_FORBIDDEN_DIR_COUNT=0
+Result: ZIP_APP_DEBUG_TRUE_LINES=2 (temporary local-only troubleshooting instructions with warnings; 0 defaults)
+
+Command: Get-FileHash buyer ZIP vs release/SHA256SUMS.txt
+Result: SHA-256 matches 73aa1c1f8148de27158cc2c0410c7d895a1e49c50461e7d555be6ba275abe930
+
+Public GitHub/Marketplace evidence:
+Result: both repositories public; primary Discussions disabled; Action MIT; tags v1.3.0/v1.0.2/v1.0.1/v1.0.0
+Result: latest release v1.3.0 published; CI on v1.3.0 completed/success
+Result: Marketplace page HTTP 200, latest v1.3.0
+Evidence: AUDIT/evidence/github_public_api.txt
+
+Command: 556 x targeted regression repetitions
+Result: RETRYING — final line not yet available
+
+BLOCKED (not local defects):
+- gh auth status: not logged in; branch protection, remote secrets, PRs, release edit, tags and push cannot be performed.
+- Composer CLI unavailable locally; composer validate/audit delegated to CI.
+- No staging/production access; migrations, DNS/SSL/SPF/DKIM/DMARC, uptime, alerts, restore drill and live Action execution unverified.
+
+No claim of zero vulnerabilities is made. Results apply only to the commands and environment listed above.

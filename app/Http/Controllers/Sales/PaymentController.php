@@ -78,15 +78,15 @@ class PaymentController extends Controller
 
                 $this->applyToInvoice($payment);
 
+                if ($payment->status === 'completed') {
+                    AutoJournalService::recordPayment($payment);
+                }
+
                 return $payment;
             });
 
             DashboardCacheService::forget((int) $payment->company_id);
             AuditLogger::created($payment);
-
-            if ($payment->status === 'completed') {
-                AutoJournalService::recordPayment($payment);
-            }
 
             return redirect()->route('sales.payments.index')->with('success', 'Payment recorded.');
         } catch (\Exception $e) {
@@ -149,6 +149,9 @@ class PaymentController extends Controller
                     ->firstOrFail();
 
                 $lockedPayment->update($data);
+                $newAmount = (float) $lockedPayment->amount;
+                $newStatus = $lockedPayment->status;
+                $amountChanged = abs($newAmount - $oldAmount) > 0.00001;
 
                 if ($oldInvoice && $oldStatus === 'completed') {
                     $lockedOldInvoice = Invoice::ofCompany((int) $payment->company_id)
@@ -164,6 +167,14 @@ class PaymentController extends Controller
                 }
 
                 $this->applyToInvoice($lockedPayment);
+
+                if ($oldStatus === 'completed' && ($newStatus !== 'completed' || $amountChanged)) {
+                    AutoJournalService::reversePayment($lockedPayment);
+                }
+
+                if ($newStatus === 'completed' && ($oldStatus !== 'completed' || $amountChanged)) {
+                    AutoJournalService::recordPayment($lockedPayment);
+                }
             });
 
             $payment->refresh();
@@ -204,6 +215,10 @@ class PaymentController extends Controller
                         $invoice->status = $invoice->paid_amount >= (float) $invoice->total ? 'paid' : ($invoice->paid_amount > 0 ? 'partial' : 'sent');
                         $invoice->save();
                     }
+                }
+
+                if ($lockedPayment->status === 'completed') {
+                    AutoJournalService::reversePayment($lockedPayment);
                 }
 
                 $lockedPayment->delete();

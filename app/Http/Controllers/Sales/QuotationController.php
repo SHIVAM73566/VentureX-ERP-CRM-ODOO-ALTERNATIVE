@@ -197,31 +197,45 @@ class QuotationController extends Controller
     {
         $this->authorize('update', $quotation);
 
-        if ($quotation->company_id !== CompanyContext::id()) {
-            abort(404);
-        }
+        $companyId = (int) CompanyContext::id();
+        abort_unless((int) $quotation->company_id === $companyId, 404);
 
-        if ($quotation->status !== 'accepted') {
-            return back()->with('error', 'Only accepted quotations can be converted to a sales order.');
-        }
+        $result = DB::transaction(function () use ($quotation, $companyId) {
+            // Serialize conversions of the same quotation so two concurrent
+            // requests cannot create duplicate sales orders.
+            $locked = Quotation::ofCompany($companyId)
+                ->whereKey($quotation->id)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        $order = DB::transaction(function () use ($quotation) {
+            if ($locked->status === 'converted') {
+                $existing = SalesOrder::ofCompany($companyId)
+                    ->where('quotation_id', $locked->id)
+                    ->first();
+
+                return ['existing' => $existing];
+            }
+
+            if ($locked->status !== 'accepted') {
+                return ['error' => 'Only accepted quotations can be converted to a sales order.'];
+            }
+
             $order = SalesOrder::create([
-                'company_id' => CompanyContext::id(),
+                'company_id' => $companyId,
                 'order_number' => NumberGenerator::next('SO', 'sales_orders'),
-                'customer_id' => $quotation->customer_id,
-                'quotation_id' => $quotation->id,
+                'customer_id' => $locked->customer_id,
+                'quotation_id' => $locked->id,
                 'status' => 'draft',
                 'created_by' => auth()->id(),
                 'order_date' => now()->toDateString(),
-                'subtotal' => $quotation->subtotal,
-                'discount' => $quotation->discount,
-                'tax' => $quotation->tax,
-                'total' => $quotation->total,
-                'notes' => $quotation->notes,
+                'subtotal' => $locked->subtotal,
+                'discount' => $locked->discount,
+                'tax' => $locked->tax,
+                'total' => $locked->total,
+                'notes' => $locked->notes,
             ]);
 
-            foreach ($quotation->items as $item) {
+            foreach ($locked->items as $item) {
                 SalesOrderItem::create([
                     'sales_order_id' => $order->id,
                     'product_id' => $item->product_id,
@@ -235,15 +249,28 @@ class QuotationController extends Controller
                 ]);
             }
 
-            $quotation->update(['status' => 'converted']);
+            $locked->update(['status' => 'converted']);
 
-            return $order;
+            return ['order' => $order, 'quotation' => $locked];
         });
 
-        AuditLogger::log('convert', 'quotations', $quotation);
+        if (isset($result['error'])) {
+            return back()->with('error', $result['error']);
+        }
 
-        return redirect()->route('sales.orders.show', $order)
-            ->with('success', 'Quotation converted to sales order '.$order->order_number.'.');
+        if (isset($result['existing'])) {
+            $existing = $result['existing'];
+
+            return $existing
+                ? redirect()->route('sales.orders.show', $existing)
+                    ->with('success', 'Quotation was already converted to sales order '.$existing->order_number.'.')
+                : back()->with('error', 'Quotation is already converted but its sales order could not be found.');
+        }
+
+        AuditLogger::log('convert', 'quotations', $result['quotation']);
+
+        return redirect()->route('sales.orders.show', $result['order'])
+            ->with('success', 'Quotation converted to sales order '.$result['order']->order_number.'.');
     }
 
     public function pdf(Quotation $quotation): PDF|Response

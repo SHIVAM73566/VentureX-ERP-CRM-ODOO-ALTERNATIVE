@@ -406,15 +406,9 @@ php artisan storage:link
    ```bash
    tail -f storage/logs/laravel.log
    ```
-2. Temporarily enable debug mode:
-   ```ini
-   APP_DEBUG=true
-   ```
-3. Identify and fix the error
-4. Disable debug mode:
-   ```ini
-   APP_DEBUG=false
-   ```
+2. On a local or isolated staging machine only (never a public production server), temporarily set `APP_DEBUG=true` in `.env` to reveal the stack trace.
+3. Identify and fix the error.
+4. Set `APP_DEBUG=false` in `.env` again and run `php artisan config:clear`.
 
 ### "Whoops, looks like something went wrong"
 

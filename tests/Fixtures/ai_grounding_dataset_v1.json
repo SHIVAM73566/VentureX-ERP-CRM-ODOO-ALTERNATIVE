@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "description": "Deterministic grounding regression cases. No real customer data or credentials.",
+  "threshold": 0.5,
+  "cases": [
+    {
+      "id": "invoice-grounded",
+      "answer": "Invoice INV-1001 is overdue by 30 days.",
+      "sources": ["Invoice INV-1001 is overdue by 30 days."],
+      "expected_grounded": true
+    },
+    {
+      "id": "invoice-hallucination",
+      "answer": "The customer churned because of a pricing dispute.",
+      "sources": ["Invoice INV-1001 is overdue by 30 days."],
+      "expected_grounded": false
+    },
+    {
+      "id": "stock-grounded",
+      "answer": "SKU-42 has 12 units in Warehouse A.",
+      "sources": ["Stock for SKU-42 is 12 units in Warehouse A."],
+      "expected_grounded": true
+    },
+    {
+      "id": "stock-hallucination",
+      "answer": "SKU-42 will be discontinued next quarter.",
+      "sources": ["Stock for SKU-42 is 12 units in Warehouse A."],
+      "expected_grounded": false
+    },
+    {
+      "id": "revenue-grounded",
+      "answer": "Q3 revenue was 1.2M USD.",
+      "sources": ["Total revenue for Q3 was 1.2M USD."],
+      "expected_grounded": true
+    }
+  ]
+}

@@ -57,14 +57,16 @@ final class StripeUrlGuard
     }
 
     /**
-     * Return URLs must stay inside this application. They may be absolute
-     * HTTPS URLs in production and localhost URLs during local development.
+     * Return URLs must stay inside this application. In production they are
+     * derived from APP_URL, so a live HTTPS domain works automatically.
      */
     public static function returnUrl(?string $configured, string $fallback): string
     {
         $configured = trim((string) $configured);
+        $appHost = strtolower(trim((string) parse_url((string) config('app.url'), PHP_URL_HOST)));
+
         if ($configured === '') {
-            return $fallback;
+            return self::assertProductionFallback($fallback);
         }
 
         $parts = parse_url($configured);
@@ -76,10 +78,26 @@ final class StripeUrlGuard
         }
 
         $host = strtolower((string) $parts['host']);
+        $scheme = strtolower((string) ($parts['scheme'] ?? ''));
+
+        if (app()->environment('production')) {
+            // A localhost URL left over from local setup must never send a
+            // paying customer back to 127.0.0.1. Fall back to APP_URL instead.
+            if (in_array($host, ['localhost', '127.0.0.1', '::1'], true)) {
+                return self::assertProductionFallback($fallback);
+            }
+
+            if ($scheme !== 'https' || ($appHost !== '' && $host !== $appHost)) {
+                throw new RuntimeException('Stripe return URL must be HTTPS on the configured APP_URL host.');
+            }
+
+            return $configured;
+        }
+
         $allowed = array_filter(array_map(
             fn ($value) => strtolower(trim((string) $value)),
             array_merge(
-                [(string) parse_url((string) config('app.url'), PHP_URL_HOST), (string) parse_url($fallback, PHP_URL_HOST)],
+                [$appHost, strtolower(trim((string) parse_url($fallback, PHP_URL_HOST)))],
                 (array) config('services.stripe.return_hosts', [])
             )
         ));
@@ -88,12 +106,19 @@ final class StripeUrlGuard
             throw new RuntimeException('Stripe return URL is not configured safely.');
         }
 
-        if (app()->environment('production')
-            && strtolower((string) ($parts['scheme'] ?? '')) !== 'https'
-            && ! in_array($host, ['localhost', '127.0.0.1', '::1'], true)) {
-            throw new RuntimeException('Stripe return URL must use HTTPS in production.');
+        return $configured;
+    }
+
+    protected static function assertProductionFallback(string $fallback): string
+    {
+        $parts = parse_url($fallback);
+
+        if ($parts === false
+            || strtolower((string) ($parts['scheme'] ?? '')) !== 'https'
+            || trim((string) ($parts['host'] ?? '')) === '') {
+            throw new RuntimeException('APP_URL must use HTTPS in production before accepting Stripe payments.');
         }
 
-        return $configured;
+        return $fallback;
     }
 }

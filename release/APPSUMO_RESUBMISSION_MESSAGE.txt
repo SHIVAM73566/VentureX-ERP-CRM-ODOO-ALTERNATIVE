@@ -1,0 +1,15 @@
+Hi Patrick,
+
+Thanks for the clear feedback — you were right. The AppSumo code field existed only in the admin settings area, which was hidden behind an admin-only role, so the reviewer never saw it.
+
+We have fixed it:
+
+1. There is now a visible "Apply an AppSumo code" field on the dashboard, with an "Apply code" button, that every signed-in buyer can see. No admin role is needed.
+2. Redemption stays card-free. One code activates the $49 one-code tier; a second stacked code activates the $98 two-code tier; a third code is rejected. Each code works once and belongs to one workspace.
+3. Codes are stored only as secure hashes — never as readable codes. We also fixed import so AppSumo's headerless code CSV format works directly, and removed a diagnostic line that could display codes.
+4. Our full test suite passes with 0 failures and 0 errors.
+
+Could you please re-test on the updated build? Sign in, open the dashboard, paste an AppSumo code into the new field and click "Apply code". To check stacking, apply a second code the same way. No card details should be requested at any point.
+
+Thanks,
+Shivam

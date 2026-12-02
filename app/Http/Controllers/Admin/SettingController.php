@@ -7,6 +7,7 @@ use App\Models\LicenseToken;
 use App\Services\Ai\AiProviderManager;
 use App\Services\Ai\AiUsageService;
 use App\Services\Ai\SuperBrainShield;
+use App\Services\AppSumoRedemptionService;
 use App\Services\AuditLogger;
 use App\Services\Billing\StripeBillingPortalService;
 use App\Services\BrandingService;
@@ -70,6 +71,23 @@ class SettingController extends Controller
             && app(StripeBillingPortalService::class)->hasCustomer($companyId);
         $billingStatus = $this->billingStatus($hasStripeCustomer, $layers);
 
+        $appsumoStatus = [
+            'count' => 0,
+            'tier' => 0,
+            'max' => max(1, (int) config('appsumo.max_codes', 2)),
+        ];
+        if ($companyId !== null) {
+            try {
+                $appsumoStatus = app(AppSumoRedemptionService::class)->status($companyId);
+            } catch (\Throwable $e) {
+                $appsumoStatus = [
+                    'count' => 0,
+                    'tier' => 0,
+                    'max' => max(1, (int) config('appsumo.max_codes', 2)),
+                ];
+            }
+        }
+
         $aiUsageToday = 0;
         $aiUsageMonth = 0;
         try {
@@ -99,6 +117,7 @@ class SettingController extends Controller
                 'entitledKeys' => $entitledKeys,
                 'hasStripeCustomer' => $hasStripeCustomer,
                 'billingStatus' => $billingStatus,
+                'appsumoStatus' => $appsumoStatus,
                 'aiUsageToday' => $aiUsageToday,
                 'aiUsageMonth' => $aiUsageMonth,
                 'licenseToken' => $licenseToken,
@@ -312,6 +331,35 @@ class SettingController extends Controller
         }
 
         return redirect()->route('admin.settings.index', ['tab' => 'plan'])->with('success', $result['message']);
+    }
+
+    public function redeemAppSumoCode(Request $request, AppSumoRedemptionService $appsumo): RedirectResponse
+    {
+        $this->authorize('configure');
+
+        $validated = $request->validate([
+            'appsumo_code' => ['required', 'string', 'max:128'],
+        ]);
+
+        $companyId = CompanyContext::id();
+        if (! $companyId) {
+            return back()->with('error', 'No company context available.');
+        }
+
+        $result = $appsumo->redeem($companyId, trim($validated['appsumo_code']));
+
+        AuditLogger::log('update', 'appsumo_code', null, ['action' => 'redeem'], [
+            'ok' => $result['ok'],
+            'count' => $result['count'] ?? null,
+            'tier' => $result['tier'] ?? null,
+        ]);
+
+        if (! $result['ok']) {
+            return back()->with('error', $result['message']);
+        }
+
+        return redirect()->route('admin.settings.index', ['tab' => 'plan'])
+            ->with('success', $result['message']);
     }
 
     public function syncLicense(Request $request, ClientLicenseService $licenseService): RedirectResponse

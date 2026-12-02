@@ -69,7 +69,10 @@ class EnsureTokenAbility
             // store (bearer-token clients), in which case policies and Sanctum
             // remain the authorisation boundary and we must not fatal here.
             if ($request->hasSession() && ! in_array($request->getRealMethod(), ['GET', 'HEAD', 'OPTIONS'], true)) {
-                app(VerifyCsrfToken::class)->handle(
+                // VerifyCsrfToken invokes the closure on success and returns its
+                // response. Return it directly so the downstream controller is
+                // never dispatched twice.
+                return app(VerifyCsrfToken::class)->handle(
                     $request,
                     fn (Request $passed) => $next($passed)
                 );

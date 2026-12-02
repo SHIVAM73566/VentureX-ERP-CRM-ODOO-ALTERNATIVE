@@ -38,7 +38,7 @@ STRIPE_WEBHOOK_SECRET=whsec_...
 CASHIER_CURRENCY=usd
 
 # Ed25519 signing (generate offline; store private key securely)
-LICENSE_ED25519_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"
+LICENSE_ED25519_PRIVATE_KEY="PEM_PRIVATE_KEY_PLACEHOLDER"
 # Or path: LICENSE_ED25519_PRIVATE_KEY_PATH=/secure/path/ed25519_private.pem
 LICENSE_ED25519_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"
 

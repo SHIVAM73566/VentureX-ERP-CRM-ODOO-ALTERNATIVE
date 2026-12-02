@@ -135,9 +135,11 @@ class ProductController extends Controller
             abort(404);
         }
 
+        $data = $request->validate($this->rules());
+
         try {
-            DB::transaction(function () use ($request, $product) {
-                $product->update($request->validate($this->rules()));
+            DB::transaction(function () use ($data, $product) {
+                $product->update($data);
             });
             DashboardCacheService::forget((int) $product->company_id);
             AuditLogger::updated($product);
@@ -207,7 +209,7 @@ class ProductController extends Controller
             'selling_price' => ['nullable', 'numeric', 'min:0'],
             'tax_rate_id' => ['nullable', 'exists:tax_rates,id'],
             'reorder_level' => ['nullable', 'numeric', 'min:0'],
-            'supplier_id' => ['nullable', 'exists:suppliers,id'],
+            'supplier_id' => ['nullable', CompanyContext::existsInCompany('suppliers')],
             'status' => ['required', 'in:active,inactive'],
             'notes' => ['nullable', 'string'],
         ];

@@ -14,6 +14,7 @@ use App\Services\Ai\AiRateLimitService;
 use App\Services\Ai\AiUsageService;
 use App\Services\AuditLogger;
 use App\Services\CompanyContext;
+use App\Support\AiEndpointGuard;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
@@ -359,6 +360,7 @@ class AiProviderController extends Controller
 
         $audits = AuditLog::query()
             ->with('user')
+            ->where('company_id', CompanyContext::id())
             ->where(function ($q) {
                 $q->where('module', 'ai_providers')
                     ->orWhere('record_type', 'like', '%AiProvider%');
@@ -394,8 +396,28 @@ class AiProviderController extends Controller
         $rules = [
             'api_key' => ['nullable', 'string', 'max:1000'],
             'model' => ['nullable', 'string', 'max:255'],
-            'base_url' => ['nullable', 'string', 'max:500'],
-            'path' => ['nullable', 'string', 'max:500'],
+            'base_url' => ['nullable', 'string', 'max:500', function ($attribute, $value, $fail) {
+                if (! is_string($value) || $value === '') {
+                    return;
+                }
+
+                try {
+                    AiEndpointGuard::validateConfiguredUrl($value);
+                } catch (\InvalidArgumentException) {
+                    $fail('The '.$attribute.' must be a public HTTPS endpoint.');
+                }
+            }],
+            'path' => ['nullable', 'string', 'max:500', function ($attribute, $value, $fail) {
+                if (! is_string($value) || $value === '') {
+                    return;
+                }
+
+                try {
+                    AiEndpointGuard::validatePath($value);
+                } catch (\InvalidArgumentException) {
+                    $fail('The '.$attribute.' is not a valid endpoint path.');
+                }
+            }],
             'auth_mode' => ['nullable', 'string', 'in:bearer,rapidapi,google'],
             'enabled' => ['nullable', 'boolean'],
             'fallback_enabled' => ['nullable', 'boolean'],

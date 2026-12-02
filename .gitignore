@@ -4,6 +4,11 @@
 !.env.example
 auth.json
 
+# AppSumo redemption codes and legacy release bundles - NEVER commit.
+# Codes are single-use secrets and must stay local to the operator.
+**/*appsumo*codes*.csv
+VentureX-ERP-CRM-Appsumo-Release-v2.6*
+
 # Databases and dumps
 *.sql
 *.sql.gz

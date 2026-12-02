@@ -29,6 +29,7 @@ use App\Http\Controllers\Ai\ExecutiveController;
 use App\Http\Controllers\Ai\ProcurementAiController;
 use App\Http\Controllers\Ai\RagController;
 use App\Http\Controllers\Ai\SupportAssistantController;
+use App\Http\Controllers\AppSumoRedemptionController;
 use App\Http\Controllers\Auth\DataDeletionController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
@@ -50,6 +51,7 @@ use App\Http\Controllers\Finance\FinanceDashboardController;
 use App\Http\Controllers\Finance\JournalEntryController;
 use App\Http\Controllers\Finance\PayablesController;
 use App\Http\Controllers\Finance\ReceivablesController;
+use App\Http\Controllers\HealthController;
 use App\Http\Controllers\Hr\AttendanceController;
 use App\Http\Controllers\Hr\DepartmentController;
 use App\Http\Controllers\Hr\EmployeeController;
@@ -89,14 +91,25 @@ Route::get('/', function () {
 });
 Route::get('/about', [PagesController::class, 'about'])->name('pages.about');
 
-// Uptime and load-balancer probes. Public and dependency-free so monitors
-// never generate 404 noise in the application log.
-Route::get('health', fn () => response()->json([
-    'status' => 'ok',
-    'app' => config('app.name'),
-    'time' => now()->toIso8601String(),
-]))->name('health');
-Route::get('healthz', fn () => response()->json(['status' => 'ok']))->name('healthz');
+// Liveness (/healthz) is dependency-free; readiness (/health) verifies the
+// database, cache and queue and returns 503 while any dependency is down.
+// The framework's built-in /up probe remains available for load balancers.
+Route::get('healthz', [HealthController::class, 'live'])->name('healthz');
+Route::get('health', [HealthController::class, 'ready'])->name('health');
+
+// Public legal pages and a privacy-safe XML sitemap.
+Route::view('privacy', 'legal.privacy')->name('privacy');
+Route::view('terms', 'legal.terms')->name('terms');
+Route::get('sitemap.xml', function () {
+    $paths = ['', 'about', 'privacy', 'terms', 'healthz'];
+    $urls = collect($paths)->map(fn ($path) => '<url><loc>'.e(url($path)).'</loc></url>')->implode('');
+
+    return response(
+        '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.$urls.'</urlset>',
+        200,
+        ['Content-Type' => 'application/xml']
+    );
+})->name('sitemap');
 
 // Stripe calls this endpoint server-to-server. It is CSRF-exempt by design;
 // authenticity is proven by the verified raw-payload Stripe-Signature.
@@ -164,6 +177,12 @@ Route::middleware(['auth', 'two_factor'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('throttle:search')->name('dashboard');
     Route::get('/search', [SearchController::class, 'index'])->middleware('throttle:search')->name('search');
 
+    // Card-free AppSumo redemption is available to every signed-in buyer, not
+    // only super admins. The admin settings form remains for existing admins.
+    Route::post('/appsumo/redeem', [AppSumoRedemptionController::class, 'redeem'])
+        ->middleware('throttle:10,1')
+        ->name('appsumo.redeem');
+
     Route::middleware(['role:super_admin'])->prefix('admin')->name('admin.')->group(function () {
         Route::resource('companies', CompanyController::class)->except('show');
         Route::resource('users', UserController::class)->except('show');
@@ -179,6 +198,9 @@ Route::middleware(['auth', 'two_factor'])->group(function () {
         Route::post('settings/branding', [SettingController::class, 'updateBranding'])->middleware('step_up')->name('settings.branding');
         Route::post('settings/license/apply-token', [SettingController::class, 'applyLicenseToken'])->middleware('step_up')->name('settings.license.apply-token');
         Route::post('settings/license/sync', [SettingController::class, 'syncLicense'])->middleware('step_up')->name('settings.license.sync');
+        Route::post('settings/appsumo/redeem', [SettingController::class, 'redeemAppSumoCode'])
+            ->middleware(['step_up', 'throttle:10,1'])
+            ->name('settings.appsumo.redeem');
         Route::post('settings/ai-keys/{provider}', [AiKeyController::class, 'store'])->middleware('step_up')->name('settings.ai-key.store');
         Route::post('settings/ai-keys/{provider}/test', [AiKeyController::class, 'test'])->middleware('throttle:ai')->name('settings.ai-key.test');
         Route::delete('settings/ai-keys/{provider}', [AiKeyController::class, 'destroy'])->middleware('step_up')->name('settings.ai-key.destroy');

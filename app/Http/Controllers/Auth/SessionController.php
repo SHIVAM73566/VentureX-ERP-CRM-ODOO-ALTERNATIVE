@@ -35,13 +35,11 @@ class SessionController extends Controller
             return back()->with('error', 'Session not found.');
         }
 
-        $user = auth()->user();
-
-        // Users may revoke only their own sessions; super_admin may revoke any.
-        $isOwn = (int) $session->user_id === (int) $user->id;
-        if (! $isOwn && ! $user->hasRole('super_admin')) {
-            abort(403, 'You may only terminate your own sessions.');
-        }
+        // Session IDs are opaque but global. Allow only sessions belonging to
+        // the authenticated user; a tenant admin must not revoke another
+        // user's session, even when that user is in the same company.
+        $isOwn = (int) $session->user_id === (int) auth()->id();
+        abort_unless($isOwn, 403, 'You may only terminate your own sessions.');
 
         if ($session->id === session()->getId()) {
             return back()->with('error', 'Use "Sign out" to terminate your current session.');

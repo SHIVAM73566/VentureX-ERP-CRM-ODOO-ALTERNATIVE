@@ -23,7 +23,7 @@ class UserPolicy
             return false;
         }
 
-        return $model->company_id === $user->company_id || $user->hasRole('super_admin');
+        return (int) $model->company_id === (int) $user->company_id;
     }
 
     public function delete(User $user, User $model): bool
@@ -40,6 +40,6 @@ class UserPolicy
             return false;
         }
 
-        return $model->company_id === $user->company_id || $user->hasRole('super_admin');
+        return (int) $model->company_id === (int) $user->company_id;
     }
 }

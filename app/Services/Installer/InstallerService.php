@@ -196,6 +196,7 @@ class InstallerService
             'name' => $company['company_name'],
             'legal_name' => $company['legal_name'] ?? $company['company_name'],
             'email' => $admin['admin_email'],
+            'industry' => $company['industry'] ?? null,
             'tax_id' => $company['tax_id'] ?? null,
             'currency_code' => strtoupper($company['currency_code']),
             'is_active' => true,

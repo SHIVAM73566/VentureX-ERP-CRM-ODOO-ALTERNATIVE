@@ -65,55 +65,39 @@ The AI Gateway handles:
 
 ### Environment Variables
 
-All AI provider settings are configured in the `.env` file:
+Set provider keys in **Admin → Settings → AI Providers** using the secure form. If you must use `.env`, use these exact names. Empty placeholders are safe. Never paste a real key into shared docs, chat, or screenshots.
 
 ```ini
-# AI Gateway Configuration
-AI_ENABLED=true
+AI_PROVIDER=nvidia
+AI_MODEL=nvidia/nemotron-3.5-bolt-e4b
+AI_TEMPERATURE=0.4
+AI_TOP_P=0.9
+AI_MAX_TOKENS=2048
 AI_DEFAULT_PROVIDER=nvidia
-AI_FALLBACK_ENABLED=true
-AI_CACHE_ENABLED=true
-AI_CACHE_TTL=3600
+AI_FALLBACK_ORDER=gemini,nvidia,openai
+AI_CACHE_TTL_HOURS=24
 
-# NVIDIA NIM
-AI_NVIDIA_ENABLED=true
-AI_NVIDIA_API_KEY=nvapi-xxxxxxxxxxxx
-AI_NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
-AI_NVIDIA_MODEL=meta/llama-3.1-70b-instruct
-AI_NVIDIA_MAX_TOKENS=4096
-AI_NVIDIA_TEMPERATURE=0.7
+NVIDIA_API_KEY=
+NVIDIA_BASE_URL=https://integrate.api.nvidia.com
+NVIDIA_MODEL=nvidia/nemotron-3.5-bolt-e4b
 
-# Swift
-AI_SWIFT_ENABLED=false
-AI_SWIFT_API_KEY=sk-swift-xxxxxxxxxxxx
-AI_SWIFT_BASE_URL=https://api.swift.ai/v1
-AI_SWIFT_MODEL=swift-pro
-AI_SWIFT_MAX_TOKENS=4096
-AI_SWIFT_TEMPERATURE=0.7
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4o
 
-# Google Gemini
-AI_GEMINI_ENABLED=true
-AI_GEMINI_API_KEY=AIzaSyxxxxxxxxxxxx
-AI_GEMINI_MODEL=gemini-2.5-pro
-AI_GEMINI_MAX_TOKENS=8192
-AI_GEMINI_TEMPERATURE=0.7
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-3.5-flash-lite
 
-# DeepSeek
-AI_DEEPSEEK_ENABLED=true
-AI_DEEPSEEK_API_KEY=sk-deepseek-xxxxxxxxxxxx
-AI_DEEPSEEK_BASE_URL=https://api.deepseek.com/v1
-AI_DEEPSEEK_MODEL=deepseek-r1
-AI_DEEPSEEK_MAX_TOKENS=4096
-AI_DEEPSEEK_TEMPERATURE=0.7
+ANTHROPIC_API_KEY=
+ANTHROPIC_MODEL=claude-sonnet-4-20250514
 
-# Anthropic Claude
-AI_CLAUDE_ENABLED=true
-AI_CLAUDE_API_KEY=sk-ant-xxxxxxxxxxxx
-AI_CLAUDE_MODEL=claude-sonnet-4-20250514
-AI_CLAUDE_MAX_TOKENS=8192
-AI_CLAUDE_TEMPERATURE=0.7
+RAPIDAPI_KEY=
+SWIFT_AI_HOST=swift-ai.p.rapidapi.com
+SWIFT_AI_MODEL=gpt-5
+DEEPSEEK_AI_HOST=deepseek-v31.p.rapidapi.com
+DEEPSEEK_AI_MODEL=DeepSeek-V3.2
+CLAUDE_RAPIDAPI_HOST=claude-3-5-sonnet.p.rapidapi.com
+CLAUDE_MODEL=claude-3-5-sonnet
 ```
-
 ### Configuration via Admin Panel
 
 1. Navigate to **Settings > AI Providers**.

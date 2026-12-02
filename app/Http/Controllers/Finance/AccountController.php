@@ -52,11 +52,15 @@ class AccountController extends Controller
     {
         $this->authorize('create', Account::class);
 
+        // Validate before the write transaction so validation errors are returned
+        // to the form instead of being swallowed by the generic error handler.
+        $validated = $request->validate($this->rules());
+
         try {
-            $account = DB::transaction(function () use ($request) {
+            $account = DB::transaction(function () use ($validated) {
                 return Account::create([
                     'company_id' => CompanyContext::id(),
-                    ...$request->validate($this->rules()),
+                    ...$validated,
                 ]);
             });
 
@@ -105,9 +109,11 @@ class AccountController extends Controller
             abort(404);
         }
 
+        $validated = $request->validate($this->rules());
+
         try {
-            DB::transaction(function () use ($request, $account) {
-                $account->update($request->validate($this->rules()));
+            DB::transaction(function () use ($validated, $account) {
+                $account->update($validated);
             });
             AuditLogger::updated($account);
 
@@ -144,7 +150,7 @@ class AccountController extends Controller
             'code' => ['required', 'string', 'max:32'],
             'name' => ['required', 'string', 'max:255'],
             'type' => ['required', 'in:asset,liability,equity,income,expense'],
-            'parent_id' => ['nullable', 'exists:chart_of_accounts,id'],
+            'parent_id' => ['nullable', CompanyContext::existsInCompany('chart_of_accounts')],
             'is_active' => ['sometimes', 'boolean'],
             'description' => ['nullable', 'string'],
         ];

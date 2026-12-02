@@ -194,23 +194,49 @@ class SuperBrainShield
     }
 
     /**
-     * @return array{system: string, user: string, redactions: int, categories: array<string, int>, injections: int}
+     * @return array{system: string, user: string, redactions: int, categories: array<string, int>, injections: int, trimmed: bool, original_chars: int, kept_chars: int}
      */
     public function sanitizePrompt(string $system, string $user): array
     {
         if (! $this->enabled()) {
-            return ['system' => $system, 'user' => $user, 'redactions' => 0, 'categories' => [], 'injections' => 0];
+            return [
+                'system' => $system,
+                'user' => $user,
+                'redactions' => 0,
+                'categories' => [],
+                'injections' => 0,
+                'trimmed' => false,
+                'original_chars' => strlen($user),
+                'kept_chars' => strlen($user),
+            ];
         }
 
         $systemResult = $this->sanitize($system);
         $userResult = $this->sanitize($user);
+        $userText = $userResult['text'];
+        $originalChars = strlen($userText);
+        $trimmed = false;
+
+        $limit = (int) config('ai.context.max_chars', 24000);
+        if ($limit > 0 && $originalChars > $limit) {
+            $marker = "\n[CONTEXT TRIMMED — middle section removed to fit the model context window]\n";
+            $available = max(0, $limit - strlen($marker));
+            $headLength = (int) floor($available * 0.6);
+            $tailLength = $available - $headLength;
+
+            $userText = substr($userText, 0, $headLength).$marker.substr($userText, -$tailLength);
+            $trimmed = true;
+        }
 
         return [
             'system' => $systemResult['text'],
-            'user' => $userResult['text'],
+            'user' => $userText,
             'redactions' => $systemResult['redactions'] + $userResult['redactions'],
             'categories' => $this->mergeCounts($systemResult['categories'], $userResult['categories']),
             'injections' => $systemResult['injections'] + $userResult['injections'],
+            'trimmed' => $trimmed,
+            'original_chars' => $originalChars,
+            'kept_chars' => strlen($userText),
         ];
     }
 

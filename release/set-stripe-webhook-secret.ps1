@@ -3,7 +3,7 @@
 
 $ErrorActionPreference = 'Stop'
 
-$root = 'C:\MY_ERP'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $envPath = Join-Path $root '.env'
 
 if (-not (Test-Path -LiteralPath $envPath)) {

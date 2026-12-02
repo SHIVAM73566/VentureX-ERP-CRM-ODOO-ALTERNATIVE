@@ -275,6 +275,7 @@ class Phase1InstallerTest extends TestCase
         $this->post(route('installer.company.store'), [
             'company_name' => 'Logo Co',
             'currency_code' => 'USD',
+            'industry' => 'General SME or office',
             'tax_id' => 'TAX-LOGO',
             'logo' => UploadedFile::fake()->image('logo.png', 1, 1),
             'admin_name' => 'Logo Owner',

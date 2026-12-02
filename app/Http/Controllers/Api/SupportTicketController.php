@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Models\SupportTicket;
+use App\Services\CompanyContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -38,7 +39,7 @@ class SupportTicketController extends ApiController
             'module' => 'nullable|string|max:100',
             'priority' => 'nullable|string|in:low,medium,high,urgent',
             'category' => 'nullable|string|in:bug,feature_request,question,installation,other',
-            'assigned_to' => 'nullable|exists:users,id',
+            'assigned_to' => ['nullable', CompanyContext::existsInCompany('users')],
         ]);
 
         $ticket = SupportTicket::create([
@@ -76,7 +77,7 @@ class SupportTicketController extends ApiController
             'status' => 'nullable|string|in:open,investigating,in_progress,resolved,closed',
             'priority' => 'nullable|string|in:low,medium,high,urgent',
             'category' => 'nullable|string|in:bug,feature_request,question,installation,other',
-            'assigned_to' => 'nullable|exists:users,id',
+            'assigned_to' => ['nullable', CompanyContext::existsInCompany('users')],
             'resolved_at' => 'nullable|date',
             'closed_at' => 'nullable|date',
             'customer_satisfaction' => 'nullable|integer|min:1|max:5',

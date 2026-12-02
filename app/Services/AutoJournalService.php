@@ -85,6 +85,46 @@ class AutoJournalService
         ]);
     }
 
+    /**
+     * Create a compensating entry for a posted payment journal. Business
+     * records are never deleted; only the accounting effect is reversed.
+     */
+    public static function reversePayment(Payment $payment): void
+    {
+        $entry = JournalEntry::ofCompany($payment->company_id)
+            ->where('reference_type', Payment::class)
+            ->where('reference_id', $payment->id)
+            ->where('description', 'like', 'Payment%')
+            ->where('status', 'posted')
+            ->latest()
+            ->first();
+
+        if (! $entry) {
+            return;
+        }
+
+        $reversal = JournalEntry::create([
+            'company_id' => $entry->company_id,
+            'entry_number' => NumberGenerator::next('JE', 'journal_entries'),
+            'date' => now()->toDateString(),
+            'description' => "Reversal of Payment {$payment->payment_number}",
+            'reference_type' => Payment::class,
+            'reference_id' => $payment->id,
+            'status' => 'posted',
+            'created_by' => auth()->id() ?? $payment->created_by,
+        ]);
+
+        foreach ($entry->lines as $line) {
+            JournalEntryLine::create([
+                'journal_entry_id' => $reversal->id,
+                'account_id' => $line->account_id,
+                'debit' => (float) $line->credit,
+                'credit' => (float) $line->debit,
+                'description' => 'Reversal: '.$line->description,
+            ]);
+        }
+    }
+
     public static function recordPurchaseOrder(PurchaseOrder $order): void
     {
         $inventoryAccount = Account::ofCompany()->where('code', '1300')->first();

@@ -157,7 +157,7 @@ class JournalEntryController extends Controller
             'date' => ['required', 'date'],
             'description' => ['nullable', 'string'],
             'lines' => ['sometimes', 'array', 'min:2'],
-            'lines.*.account_id' => ['required', 'exists:chart_of_accounts,id'],
+            'lines.*.account_id' => ['required', CompanyContext::existsInCompany('chart_of_accounts')],
             'lines.*.debit' => ['nullable', 'numeric', 'min:0'],
             'lines.*.credit' => ['nullable', 'numeric', 'min:0'],
             'lines.*.description' => ['nullable', 'string', 'max:255'],

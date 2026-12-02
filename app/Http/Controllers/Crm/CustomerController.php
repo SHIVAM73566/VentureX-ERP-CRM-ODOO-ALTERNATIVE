@@ -45,7 +45,7 @@ class CustomerController extends Controller
         return view('crm.customers.form', [
             'customer' => new Customer,
             'countries' => Country::orderBy('name')->get(),
-            'branches' => Branch::orderBy('name')->get(),
+            'branches' => Branch::ofCompany()->orderBy('name')->get(),
         ]);
     }
 
@@ -83,7 +83,7 @@ class CustomerController extends Controller
         return view('crm.customers.form', [
             'customer' => $customer,
             'countries' => Country::orderBy('name')->get(),
-            'branches' => Branch::orderBy('name')->get(),
+            'branches' => Branch::ofCompany()->orderBy('name')->get(),
         ]);
     }
 

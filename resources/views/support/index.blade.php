@@ -37,6 +37,23 @@
             </div>
         </div>
 
+        {{-- Company announcements --}}
+        @if ($announcements->isNotEmpty())
+            <div class="space-y-3">
+                @foreach ($announcements as $announcement)
+                    <div class="card border-accent-200 bg-accent-50/60 p-4 dark:border-accent-800 dark:bg-accent-500/10">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="font-semibold text-ink-900 dark:text-ink-50">{{ $announcement->title }}</p>
+                                <p class="mt-1 text-sm text-ink-600 dark:text-ink-300">{{ $announcement->message }}</p>
+                            </div>
+                            <span class="text-[11px] font-semibold uppercase tracking-widest text-accent-700 dark:text-accent-300">{{ $announcement->type }}</span>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+
         {{-- Getting started --}}
         <a href="{{ route('getting-started') }}" class="card flex flex-wrap items-center gap-4 border-accent-200 bg-accent-50/60 p-5 transition hover:shadow-md dark:border-accent-800 dark:bg-accent-500/10">
             <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-600 text-white">

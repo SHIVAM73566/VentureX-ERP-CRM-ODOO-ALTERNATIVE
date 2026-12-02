@@ -121,7 +121,7 @@ class SecurityController extends Controller
         $this->authorize('configure');
 
         $active = (bool) $request->boolean('active');
-        SecurityStateService::setLockdown($active);
+        SecurityStateService::setLockdown($active, (int) CompanyContext::id());
 
         AuditLogger::log($active ? 'lockdown_activated' : 'lockdown_lifted', 'security');
         SecurityEventService::record(

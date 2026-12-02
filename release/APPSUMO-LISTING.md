@@ -1,134 +1,150 @@
-# VentureX ERP & CRM — AppSumo Listing Draft (for #236667)
+# AppSumo listing draft, copy and paste
 
-> **Product:** VentureX ERP & CRM (Laravel-based, self-hosted)
-> **Target file:** `VentureX-ERP-CRM-Appsumo-Release-v2.6 - Copy.zip` (rebuilt release package with the latest security/billing fixes)
-> **Status note:** This is a draft you can paste/edit in AppSumo. Verify final screenshots, pricing tiers, and feature toggles against your current build before publishing.
+This draft follows the official AppSumo listing brief. Fields marked `[OWNER TO FILL]` must be supplied by the product owner. Do not invent them. Readiness notes are outside the copy and must be removed before pasting.
 
----
+Readiness note: code redemption and two-code stacking are implemented and tested in the app, but real codes, the redemption URL, support email, images and founder facts are still owner-supplied. Do not describe any add-on pack as included or verified.
 
-## Product name
-**VentureX ERP & CRM — All-in-one business operations (self-hosted)**
+## Basic information
 
-## Tagline (short)
-Run ERP, CRM, HR, projects, and AI-assisted workflows on your own server — one app, no per-seat SaaS lock-in.
+Product name: VentureX ERP and CRM
 
-## Category / tags (suggested)
-- Business software / Productivity
-- CRM, ERP, Project management, HR
-- Self-hosted / On-premise (PHP/Laravel)
+Category: Business software > Productivity, choose the closest available pair from the AppSumo list.
 
----
+Tagline: Self-hosted ERP and CRM for teams that want one workspace
 
-## One-sentence pitch
-VentureX combines CRM, sales, accounting, inventory, HR, projects, support, and AI tools in a single self-hosted Laravel application so small teams can manage operations without juggling multiple subscriptions.
+Unique selling proposition: Run sales, stock, finance and HR together
 
----
+Intro sentence: Small teams lose hours copying customer, stock, and invoice details between tools. VentureX keeps those records in one self-hosted workspace so the same data flows from lead to invoice.
 
-## #pricing — exact tiers (submission #236667)
+TL;DR:
+- Track leads, orders, stock and invoices in one place
+- Host the workspace yourself and keep your business data
 
-| Tier | Price | Entitlement |
-|---|---|---|
-| **1 Code** | **$49** | **1 company**, **standard support**, **single license rights** |
-| **2 Codes Stacked** | **$98** | **Full ERP/CRM multi-company**, **advanced reporting**, **role permissions**, **priority support**, **multiple license rights** |
-| **Original / Direct comparison price** | **$499** | Reference comparison price for direct/full commercial licensing — **not** the AppSumo checkout price |
+Alternative to: Odoo, Zoho, QuickBooks, choose the closest available slugs from the list.
 
-- **$49 per code. Max 2 stackable codes. 2 codes = $98.**
-- The **$499** price is shown only as the Original/Direct comparison. AppSumo buyers pay **$49** or **$98**.
-- No credit card is required in the app — activation is code-only (see below). Optional Stripe-funded add-ons are separate, clearly labelled publisher offerings and never part of AppSumo code redemption.
+Integrations: Stripe, choose the closest available slug from the list.
 
-### Card-free redemption
-1. Buy on AppSumo and open your order to get your code(s). Payment is handled by AppSumo; **no card is entered in the app**.
-2. Install VentureX and complete setup (`/install`). Sign in as an administrator.
-3. Open **Admin → Settings → Plan & Layers**, paste the first code, and submit. The **1 Code / $49** tier activates.
-4. No card details are ever requested — only the AppSumo code.
+Best for: small business owners, agencies, operations managers, choose the closest available slugs from the list.
 
-### 2-code stacking ($98)
-1. With the first code applied, stay in **Admin → Settings → Plan & Layers**.
-2. Paste the **second code** in the same field and submit.
-3. The plan upgrades to **2 Codes Stacked / $98** with full ERP/CRM multi-company, advanced reporting, role permissions, priority support, and multiple license rights.
-4. **Maximum 2 codes.** Verify the active tier on the Plan & Layers screen.
+## Media
 
-### Reviewer login (local preview only)
-- **URL:** `http://127.0.0.1:8000/login` (or `http://localhost:8000/login`)
-- **Super Admin:** `demo_admin@example.com` / `Demo_Admin_2026!`
-- **CEO:** `demo_manager@example.com` / `Demo_Manager_2026!`
-- **Sales Manager:** `demo_sales@example.com` / `Demo_Sales_2026!`
+Files to prepare and upload beside this document. These are not pasted into form fields.
 
-Production admin credentials are created during installation and are **never** bundled in the ZIP.
+Hero image: `screenshots/Product demo/Dashboard of desktop.png`, showing the dashboard with realistic records, alt: Operations dashboard
 
----
+Gallery 1: `screenshots/Product demo/LEADS.png`, showing the lead list, pairs with story 1, alt: Lead pipeline
 
-## Key benefits (bullets)
-- **Self-hosted control:** Install on your own server/VPS; your data stays under your control.
-- **All-in-one workspace:** Leads, deals, invoices, purchases, inventory, HR, payroll basics, projects, tasks, assets, and support in one system.
-- **AI-assisted productivity (optional):** Built-in AI/RAG and automation helpers; you can bring your own API keys (BYOK) — the app does not require vendor lock-in for AI.
-- **Multi-company ready:** Designed for structured business operations with roles/permissions and audit-friendly workflows.
-- **Branding & documents:** Company branding and invoice/export customization (per settings) to match your business.
-- **Modern stack:** Laravel, Tailwind, Vite — familiar for developers and easy to extend.
+Gallery 2: `screenshots/Product demo/Purchase Orders.png`, showing purchase orders, pairs with story 2, alt: Purchase orders
 
----
+Gallery 3: `screenshots/Product demo/Invoices.png`, showing invoices, pairs with story 3, alt: Invoice list
 
-## What’s included (highlight for buyers)
-- Full source/package per the release ZIP (as provided): Laravel app, migrations, seeders/setup guidance, docs (installation, user/admin guides included in package where provided).
-- Modules commonly used: Dashboard, CRM/Contacts/Leads, Sales/Invoices, Purchases, Inventory, HR/Employees, Projects/Tasks, Support, Reports (scope depends on your final tier/plan messaging).
-- AI features: optional; BYOK supported. No AI API keys are bundled in the release.
+Gallery 4: `screenshots/Product demo/AERO X AGENTIC ENGINE IMAGE 1.png`, showing the AI workspace, pairs with story 4, alt: AI workspace
 
----
+Icon: [OWNER TO FILL], PNG or JPG under 5 MB, 512x512 recommended, logo mark only.
 
-## Ideal for
-- Small to mid-size teams that want an on-prem ERP+CRM alternative
-- Agencies/founders who prefer self-hosting and customization
-- Operators who need CRM + finance + HR + projects in one place
+Logo: [OWNER TO FILL], full horizontal logo with the product name, optional for Radar.
 
----
+## Highlighted features
 
-## Requirements (important to list)
-- Web server with PHP (version per `composer.json` / README in package)
-- MySQL/MariaDB (or supported DB per Laravel config)
-- Composer, Node/Vite build steps as documented in `INSTALLATION.md` / `README.md`
-- HTTPS recommended for production
+Section header: One workspace for the records your team uses every day
 
----
+### Story 1: See the whole customer relationship on one screen
 
-## Onboarding & support expectations (edit to match your offer)
-- Follow `INSTALLATION.md` and `README.md` in the package.
-- Configure `.env` from `.env.example` (never commit real secrets).
-- For AppSumo buyers: state your support channel (email/URL) and response expectations here.
+- **Track a lead** from first contact through status, score, and assigned owner.
+- **Open the customer record** to see contacts, activities, documents, invoices, and payments together.
 
----
+Screenshot to pair: Gallery 1
 
-## Honest limitations (recommend including)
-- Self-hosted: you are responsible for hosting, backups, updates, and security hardening.
-- Some advanced/enterprise integrations may require custom work.
-- AI features depend on your chosen providers/keys and your configuration.
+### Story 2: Keep stock and purchase orders connected
 
----
+- **Record a stock movement** with warehouse, product, quantity, and reference.
+- **Raise a purchase order** from a supplier and receive it into stock.
 
-## Media checklist (you prepare)
-- Hero screenshot of dashboard
-- 3–6 screenshots: CRM pipeline, invoice, HR or projects, AI/settings (redact data)
-- Short GIF/video walkthrough (optional but recommended)
+Screenshot to pair: Gallery 2
 
----
+### Story 3: Close the loop from invoice to payment
 
-## AppSumo form checklist (Submission #236667)
-Use this before submitting for review:
+- **Create an invoice** from a sales order and record payment against it.
+- **Watch receivables** to see what customers still owe.
 
-- [ ] Product name, tagline, and long description pasted and proofread
-- [ ] Category/tags selected
-- [ ] `#pricing` set to **$49 (1 Code)** / **$98 (2 Codes Stacked)** with **$499** as Original/Direct comparison only
-- [ ] All screenshots uploaded (no real customer data, no secrets)
-- [ ] Requirements listed (PHP/MySQL/hosting notes)
-- [ ] Support URL/email set
-- [ ] Refund/support policy text aligned with AppSumo terms
-- [ ] Verify download/delivery points to the correct rebuilt `VentureX-ERP-CRM-Appsumo-Release-v2.6 - Copy.zip` (or your final delivery method)
-- [ ] Smoke test: fresh install from `VentureX-ERP-CRM-Appsumo-Release-v2.6 - Copy.zip` on a clean environment (migrate, seed/login flow as documented)
-- [ ] Confirm no `.env`, no API keys, no private keys inside the delivered ZIP
+Screenshot to pair: Gallery 3
 
----
+### Story 4: Use AI help with your own keys
 
-## Compliance notes (keep accurate)
-- Release packaging must **not** include live secrets, `.env`, or `.git` history.
-- Third-party licenses: ensure `LICENSE` and dependency licenses are included as shipped.
+- **Paste your own provider key** in AI settings to try the assistant and copilot.
+- **Stay local first** with built-in answers that work without any provider key.
 
-*Draft generated to help prepare AppSumo listing #236667. Customize before publishing.*
+Screenshot to pair: Gallery 4
+
+## Pricing
+
+Pricing model: Codes
+
+Tier 1 "1 code": $49. Original price: $499.
+
+Maximum code count: 2. A second code raises the price to $98 and the tier to "2 codes stacked".
+
+Feature matrix:
+- Companies: 1 / Multi-company
+- Support: Standard / Priority
+- Reporting: Standard / Advanced
+- Role permissions: Standard / Full
+- License rights: Single / Multiple
+
+Tooltips:
+- Companies: One code activates one company workspace. Two codes raise the limit to multi-company use.
+
+Redemption:
+Support email: [OWNER TO FILL]
+Redemption instructions: 1. Open the redemption URL from your AppSumo order and sign in. 2. On the Dashboard, paste your first AppSumo code into the "Apply an AppSumo code" field and click "Apply code". 3. Paste the second code in the same field to reach two codes stacked; a third code is rejected. 4. No admin role is required and no card details are requested in VentureX. Optional paid add-ons are separate and shown by Stripe before purchase.
+Codes: redemption URL [OWNER TO FILL], `[OWNER TO FILL].csv` with one code per line and no header row. Codes cannot be changed after the listing is live.
+Stacking instructions: "Paste the first code on the Dashboard, submit, then paste the second code in the same field and submit. The current code count is shown next to the field."
+Tested: the Dashboard redemption field, buyer access, one-code and two-code tiers, and the two-code cap are covered by automated tests; AppSumo re-testing is pending on the updated build.
+
+## Product story
+
+Headline: Why we built VentureX ERP and CRM
+
+Founder narrative:
+[I ran a small operations team and watched the same customer and stock details get copied between spreadsheets, inboxes, and invoice tools. Mistakes were hard to trace and nobody had one view of what had actually been sold, purchased, or paid. I built VentureX so a small team could run those records in one workspace on its own server.]
+
+[This is for business owners and operations leads who want a working system without handing their data to another subscription. The product is self-hosted, the core records stay together, and AI help is optional with your own keys. We are building toward clearer industry starts, stronger audit trails, and simpler daily operations, not a pile of disconnected features.]
+
+Name: [OWNER TO FILL]
+Role: [OWNER TO FILL]
+LinkedIn URL: [OWNER TO FILL]
+Founded: [OWNER TO FILL, full YYYY-MM-DD date]
+Headquarters: [OWNER TO FILL, choose from AppSumo's list]
+Team size: [OWNER TO FILL, one of 1-10 / 11-50 / 51-200 / 201-500 / 501+]
+Stage: [OWNER TO FILL, one of Startup / Growth / Expansion / Established]
+Funding: [OWNER TO FILL, one of Bootstrapped / Pre-Seed / Seed / Series A / Series B / Series C+ / Public Company / Acquired]
+
+Trust signals: owner pastes real Stripe ARR link, LinkedIn company page, G2 and Capterra URLs. Leave unused ones blank.
+
+## FAQ
+
+Q: Is this really lifetime access?
+A: Yes. You pay once and keep the features in your tier, including updates to those features. The scope is the tier you bought.
+
+Q: What happens when I reach the company limit?
+A: One code covers one company. Add a second code to raise the limit to multi-company use.
+
+Q: Can I redeem more than two codes on this deal?
+A: No. This deal accepts a maximum of two codes per workspace.
+
+Q: Do I need a credit card inside VentureX?
+A: No. Redemption is by code only. Optional paid add-ons are separate and shown by Stripe before purchase.
+
+Q: Can I export my data?
+A: Yes. The admin export tools let you take records out of the workspace.
+
+Q: Who hosts the app?
+A: You do. VentureX runs on your own server, so you manage hosting, HTTPS, and backups.
+
+Q: Are AI keys included?
+A: No. You can bring your own provider keys, and local answers work without them.
+
+Q: What is the refund window?
+A: AppSumo applies its 60-day refund window. The seller's support response time is listed on the product page.
+
+Helpful links: [OWNER TO FILL, label and https URL for help center or roadmap]

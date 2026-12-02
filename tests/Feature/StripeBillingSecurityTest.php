@@ -606,6 +606,123 @@ class StripeBillingSecurityTest extends TestCase
         ]);
     }
 
+    public function test_full_refund_revokes_entitlement_and_preserves_business_records(): void
+    {
+        $customer = Customer::create([
+            'company_id' => $this->company->id,
+            'name' => 'Refund Retained Customer',
+            'email' => 'refund-keep@example.test',
+        ]);
+
+        $this->signedPost($this->checkoutEvent())->assertOk();
+
+        $this->signedPost([
+            'id' => 'evt_full_refund',
+            'type' => 'charge.refunded',
+            'created' => CarbonImmutable::now()->getTimestamp(),
+            'data' => ['object' => [
+                'id' => 'ch_refund_full',
+                'object' => 'charge',
+                'payment_intent' => 'pi_test_123',
+                'amount' => 4900,
+                'amount_refunded' => 4900,
+                'customer' => 'cus_test_123',
+            ]],
+        ])->assertOk();
+
+        $this->assertDatabaseHas('customers', ['id' => $customer->id]);
+        $entitlement = LayerEntitlement::query()
+            ->where('company_id', $this->company->id)
+            ->where('layer_key', 'ai_credits')
+            ->firstOrFail();
+        $this->assertSame('revoked', $entitlement->status);
+    }
+
+    public function test_partial_refund_does_not_revoke_entitlement(): void
+    {
+        $this->signedPost($this->checkoutEvent())->assertOk();
+
+        $this->signedPost([
+            'id' => 'evt_partial_refund',
+            'type' => 'charge.refunded',
+            'created' => CarbonImmutable::now()->getTimestamp(),
+            'data' => ['object' => [
+                'id' => 'ch_refund_partial',
+                'object' => 'charge',
+                'payment_intent' => 'pi_test_123',
+                'amount' => 4900,
+                'amount_refunded' => 1000,
+                'customer' => 'cus_test_123',
+            ]],
+        ])->assertOk();
+
+        $entitlement = LayerEntitlement::query()
+            ->where('company_id', $this->company->id)
+            ->where('layer_key', 'ai_credits')
+            ->firstOrFail();
+        $this->assertSame('active', $entitlement->status);
+    }
+
+    public function test_dispute_created_revokes_entitlement(): void
+    {
+        $this->signedPost($this->checkoutEvent())->assertOk();
+
+        $this->signedPost([
+            'id' => 'evt_dispute_created',
+            'type' => 'charge.dispute.created',
+            'created' => CarbonImmutable::now()->getTimestamp(),
+            'data' => ['object' => [
+                'id' => 'dp_test_123',
+                'object' => 'dispute',
+                'charge' => 'ch_test_123',
+                'payment_intent' => 'pi_test_123',
+                'customer' => 'cus_test_123',
+            ]],
+        ])->assertOk();
+
+        $entitlement = LayerEntitlement::query()
+            ->where('company_id', $this->company->id)
+            ->where('layer_key', 'ai_credits')
+            ->firstOrFail();
+        $this->assertSame('revoked', $entitlement->status);
+    }
+
+    public function test_reconciliation_revokes_canceled_subscription(): void
+    {
+        $entitlement = LayerEntitlement::create([
+            'company_id' => $this->company->id,
+            'layer_key' => 'granular_rbac',
+            'status' => 'active',
+            'stripe_subscription_id' => 'sub_reconcile_cancel',
+            'expires_at' => CarbonImmutable::now()->addDay(),
+        ]);
+
+        Http::fake([
+            'api.stripe.com/v1/subscriptions/sub_reconcile_cancel' => Http::response([
+                'id' => 'sub_reconcile_cancel',
+                'object' => 'subscription',
+                'status' => 'canceled',
+                'customer' => 'cus_reconcile',
+                'current_period_end' => CarbonImmutable::now()->subDay()->getTimestamp(),
+            ], 200),
+        ]);
+
+        $this->artisan('billing:reconcile')->assertExitCode(0);
+
+        $this->assertSame('revoked', $entitlement->fresh()->status);
+    }
+
+    public function test_reconciliation_fails_closed_without_stripe_secret(): void
+    {
+        config(['services.stripe.secret' => '']);
+
+        Http::fake();
+
+        $this->artisan('billing:reconcile')->assertExitCode(1);
+
+        Http::assertNothingSent();
+    }
+
     protected function checkoutEvent(): array
     {
         return [
@@ -616,6 +733,7 @@ class StripeBillingSecurityTest extends TestCase
                 'object' => 'checkout.session',
                 'payment_status' => 'paid',
                 'customer' => 'cus_test_123',
+                'payment_intent' => 'pi_test_123',
                 'client_reference_id' => (string) $this->company->id,
                 'metadata' => [
                     'company_id' => (string) $this->company->id,

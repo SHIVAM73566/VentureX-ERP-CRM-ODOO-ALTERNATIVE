@@ -1,616 +1,136 @@
-# VPS Deployment Guide for VentureX ERP & CRM
+# VPS installation: VentureX ERP and CRM
 
-This guide covers deploying VentureX ERP & CRM on a VPS running Ubuntu 22.04 or 24.04.
+This is the shortest path to a working install for a new company. Use **Clean Production Mode**. Do not use Demo Preview Mode on a server that other people can reach.
 
-## Prerequisites
+The release ZIP already contains PHP dependencies and compiled CSS/JS. You do **not** need Composer or npm for this package.
+
+## Option A: Windows 10/11 with Docker Desktop, easiest for most SMEs
+
+1. Install **Docker Desktop** and start it. Leave the default settings.
+2. Put the ZIP in a folder such as `C:\VentureX`.
+3. Open **PowerShell** and run these commands one at a time:
 
-- VPS with minimum:
-  - 2 vCPU cores
-  - 4GB RAM
-  - 40GB SSD storage
-  - Ubuntu 22.04 LTS or 24.04 LTS
-  - Root or sudo access
-  - Static IP address
-  - Domain name pointed to server IP
+   ```powershell
+   cd C:\VentureX
+   Expand-Archive -LiteralPath .\VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip -DestinationPath . -Force
+   cd .\VentureX-ERP-CRM
+   Copy-Item -LiteralPath .env.example -Destination .env -Force
+   notepad .env
+   ```
+
+4. In Notepad, change only these lines first. Use your own long database password:
+
+   ```ini
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=http://localhost
+   DB_CONNECTION=mysql
+   DB_HOST=mysql
+   DB_PORT=3306
+   DB_DATABASE=venturex
+   DB_USERNAME=venturex
+   DB_PASSWORD="choose-a-long-unique-password"
+   ```
 
-## Step 1: Initial Server Setup
+   Save and close Notepad. Never share this `.env` file.
 
-### Connect to Server
+5. Back in PowerShell, run:
 
-```bash
-ssh root@your_server_ip
-```
-
-### Update System
-
-```bash
-apt update && apt upgrade -y
-```
+   ```powershell
+   docker compose -f docker/docker-compose.yml --project-directory . up -d --build
+   docker compose -f docker/docker-compose.yml --project-directory . exec app php artisan key:generate
+   ```
 
-### Create Deploy User
+6. Open your browser and go to `http://localhost/install`.
+7. Choose **Clean Production Mode**.
+8. Enter your **company name**, **default currency**, **industry**, and your own admin name, email, and password. The company name is used exactly as you type it. It is never copied from your personal name.
+9. Finish the wizard. If the last screen says installation complete, click the login link and sign in with the admin email and password you created.
 
-```bash
-adduser deploy
-usermod -aG sudo deploy
-```
-
-### Setup SSH Key Authentication
-
-```bash
-# On your local machine
-ssh-copy-id deploy@your_server_ip
-```
-
-### Basic Security
-
-```bash
-# Disable root login
-sed -i 's/PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config
-sed -i 's/PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config
-systemctl restart sshd
-```
+To stop the app later, run `docker compose -f docker/docker-compose.yml --project-directory . down`. To start it again, run the same command with `up -d` instead of `down`.
 
-## Step 2: Install LAMP Stack
-
-### Install Nginx
-
-```bash
-apt install nginx -y
-systemctl enable nginx
-systemctl start nginx
-```
-
-### Install PHP 8.4
+## Option B: Linux VPS with Nginx, best for enterprises
 
-```bash
-# Add PHP repository
-apt install software-properties-common -y
-add-apt-repository ppa:ondrej/php -y
-apt update
+Use this when your company has an IT team or a dedicated server.
 
-# Install PHP 8.4 and extensions
-apt install php8.4-fpm php8.4-mysql php8.4-mbstring php8.4-xml \
-    php8.4-curl php8.4-gd php8.4-zip php8.4-bcmath php8.4-intl \
-    php8.4-opcache php8.4-redis -y
-```
+1. Install PHP 8.4, MySQL 8, and Nginx. Set the site document root to the package's `public/` directory, not the project root.
+2. Create an empty database and a dedicated database user:
 
-### Configure PHP
-
-Edit PHP configuration:
-```bash
-nano /etc/php/8.4/fpm/php.ini
-```
-
-Update these settings:
-```ini
-memory_limit = 256M
-upload_max_filesize = 100M
-post_max_size = 100M
-max_execution_time = 300
-max_input_vars = 3000
-date.timezone = UTC
-```
-
-Restart PHP-FPM:
-```bash
-systemctl restart php8.4-fpm
-```
-
-### Install MySQL 8
-
-```bash
-apt install mysql-server -y
-mysql_secure_installation
-```
-
-Follow the prompts:
-- Set root password: Yes (use strong password)
-- Remove anonymous users: Yes
-- Disallow root login remotely: Yes
-- Remove test database: Yes
-- Reload privilege tables: Yes
-
-### Create Database
-
-```bash
-mysql -u root -p
-```
-
-```sql
-CREATE DATABASE venturex_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'venturex_user'@'localhost' IDENTIFIED BY 'your_secure_password';
-GRANT ALL PRIVILEGES ON venturex_db.* TO 'venturex_user'@'localhost';
-FLUSH PRIVILEGES;
-EXIT;
-```
-
-## Step 3: Install Composer and Node.js
-
-### Install Composer
-
-```bash
-cd /tmp
-curl -sS https://getcomposer.org/installer | php
-mv composer.phar /usr/local/bin/composer
-chmod +x /usr/local/bin/composer
-```
-
-### Install Node.js (via NVM)
-
-```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
-source ~/.bashrc
-nvm install 20
-nvm use 20
-```
-
-## Step 4: Deploy Application
-
-### Clone Repository
-
-```bash
-cd /var/www
-git clone https://github.com/your-repo/venturex-erp.git venturex
-cd venturex
-```
-
-### Install Dependencies
-
-```bash
-# PHP dependencies
-composer install --no-dev --optimize-autoloader
-
-# Frontend assets
-npm install
-npm run build
-```
-
-### Configure Environment
-
-```bash
-cp .env.example .env
-nano .env
-```
-
-Update `.env` with:
-```env
-APP_NAME=VentureX
-APP_ENV=production
-APP_KEY=base64:your-generated-key
-APP_DEBUG=false
-APP_URL=https://yourdomain.com
-
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=venturex_db
-DB_USERNAME=venturex_user
-DB_PASSWORD=your_secure_password
-
-CACHE_DRIVER=redis
-SESSION_DRIVER=redis
-QUEUE_CONNECTION=redis
-
-REDIS_HOST=127.0.0.1
-REDIS_PASSWORD=null
-REDIS_PORT=6379
-```
-
-### Generate Application Key
-
-```bash
-php artisan key:generate
-```
-
-### Run Migrations
-
-```bash
-php artisan migrate --force
-```
-
-### Set Permissions
-
-```bash
-chown -R www-data:www-data /var/www/venturex
-chmod -R 755 /var/www/venturex/storage
-chmod -R 755 /var/www/venturex/bootstrap/cache
-```
-
-## Step 5: Configure Nginx
+   ```sql
+   CREATE DATABASE venturex_erp CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE USER 'venturex_user'@'localhost' IDENTIFIED BY 'choose-a-long-unique-password';
+   GRANT ALL PRIVILEGES ON venturex_erp.* TO 'venturex_user'@'localhost';
+   FLUSH PRIVILEGES;
+   ```
 
-### Create Server Block
-
-```bash
-nano /etc/nginx/sites-available/venturex
-```
-
-Add configuration:
-```nginx
-server {
-    listen 80;
-    server_name yourdomain.com;
-    return 301 https://$server_name$request_uri;
-}
+3. Upload the ZIP to `/var/www/venturex` and unzip it there.
+4. Copy the environment file and generate the key:
 
-server {
-    listen 443 ssl http2;
-    server_name yourdomain.com;
+   ```bash
+   cd /var/www/venturex
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-    root /var/www/venturex/public;
-    index index.php index.html;
+5. Edit `.env` and set only these required values first:
 
-    # SSL will be configured later with Certbot
+   ```ini
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://erp.example.com
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_DATABASE=venturex_erp
+   DB_USERNAME=venturex_user
+   DB_PASSWORD="choose-a-long-unique-password"
+   ```
 
-    location / {
-        try_files $uri $uri/ /index.php?$query_string;
-    }
+6. Allow the web server to write only the folders that need writes:
 
-    location ~ \.php$ {
-        fastcgi_pass unix:/var/run/php/php8.4-fpm.sock;
-        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
-        include fastcgi_params;
-    }
-
-    location ~ /\.(?!well-known) {
-        deny all;
-    }
-
-    # Static files caching
-    location ~* \.(jpg|jpeg|png|gif|ico|css|js|svg|woff|woff2)$ {
-        expires 30d;
-        add_header Cache-Control "public, no-transform";
-    }
-
-    # Security headers
-    add_header X-Frame-Options "SAMEORIGIN" always;
-    add_header X-Content-Type-Options "nosniff" always;
-    add_header X-XSS-Protection "1; mode=block" always;
-}
-```
-
-### Enable Site
-
-```bash
-ln -s /etc/nginx/sites-available/venturex /etc/nginx/sites-enabled/
-rm /etc/nginx/sites-enabled/default
-nginx -t
-systemctl reload nginx
-```
-
-## Step 6: SSL with Certbot
-
-### Install Certbot
-
-```bash
-apt install certbot python3-certbot-nginx -y
-```
-
-### Obtain Certificate
-
-```bash
-certbot --nginx -d yourdomain.com -d www.yourdomain.com
-```
-
-### Auto-Renewal
-
-Test renewal:
-```bash
-certbot renew --dry-run
-```
-
-Certbot sets up automatic renewal via systemd timer.
-
-## Step 7: Redis Setup
-
-### Install Redis
-
-```bash
-apt install redis-server -y
-systemctl enable redis-server
-systemctl start redis-server
-```
+   ```bash
+   sudo chown -R www-data:www-data storage bootstrap/cache
+   sudo find storage bootstrap/cache -type d -exec chmod 775 {} +
+   sudo find storage bootstrap/cache -type f -exec chmod 664 {} +
+   ```
 
-### Configure Redis
-
-```bash
-nano /etc/redis/redis.conf
-```
-
-Set:
-```
-bind 127.0.0.1
-requirepass your_redis_password
-```
+7. Enable HTTPS with a real certificate, then open `https://erp.example.com/install`.
+8. Choose **Clean Production Mode**, enter the company details including industry, create the first admin, and finish.
 
-Update `.env`:
-```env
-REDIS_PASSWORD=your_redis_password
-```
+After install, the installer locks itself. If a page shows a configuration error, run `php artisan config:clear` and reload.
 
-## Step 8: Queue Worker with Supervisor
+## First 30 minutes after install
 
-### Install Supervisor
+1. Sign in with the admin account you created. No demo accounts are created in Clean Production Mode.
+2. Open **Admin → Settings → Company** and confirm the company name, currency, tax ID, logo, and industry.
+3. Open **Admin → Users** and add your team. Give each person the least role they need. Add MFA for administrators.
+4. Open **Admin → Settings → Plan & Layers**. Paste your AppSumo code there if you have one. No card field is used for AppSumo redemption. A second code can be pasted in the same place to reach the two-code tier.
+5. Add your own records in this order: units and tax rates, chart of accounts, products, customers, suppliers, then sales and purchase documents.
+6. Set up backups for the database and `storage/` folder before real data goes in.
 
-```bash
-apt install supervisor -y
-```
+## Simple industry starting map
 
-### Create Worker Configuration
+The installer stores your industry. It does not create fake sample data in production. Use this map to decide which modules to set up first.
 
-```bash
-nano /etc/supervisor/conf.d/venturex-worker.conf
-```
-
-Add:
-```ini
-[program:venturex-worker]
-process_name=%(program_name)s_%(process_num)02d
-command=php /var/www/venturex/artisan queue:work --sleep=3 --tries=3 --max-time=3600
-autostart=true
-autorestart=true
-stopasgroup=true
-killasgroup=true
-user=www-data
-numprocs=2
-redirect_stderr=true
-stdout_logfile=/var/log/supervisor/venturex-worker.log
-stopwaitsecs=3600
-```
-
-### Start Workers
-
-```bash
-supervisorctl reread
-supervisorctl update
-supervisorctl start "venturex-worker:*"
-```
-
-## Step 9: Cron Jobs
-
-### Application Scheduler
-
-```bash
-crontab -e -u www-data
-```
-
-Add:
-```
-* * * * * cd /var/www/venturex && php artisan schedule:run >> /dev/null 2>&1
-```
-
-### Database Backup (Daily)
-
-```bash
-crontab -e
-```
-
-Add:
-```
-0 2 * * * mysqldump -u venturex_user -p'your_password' venturex_db | gzip > /backups/venturex_$(date +\%Y\%m\%d).sql.gz
-```
-
-Create backup directory:
-```bash
-mkdir -p /backups
-chmod 700 /backups
-```
-
-## Step 10: Firewall Configuration
-
-### Install and Configure UFW
-
-```bash
-apt install ufw -y
-
-# Default policies
-ufw default deny incoming
-ufw default allow outgoing
-
-# Allow SSH
-ufw allow 22/tcp
-
-# Allow HTTP and HTTPS
-ufw allow 80/tcp
-ufw allow 443/tcp
-
-# Enable firewall
-ufw enable
-ufw status verbose
-```
-
-### Optional: Restrict MySQL Access
-
-```bash
-ufw allow from 127.0.0.1 to any port 3306
-```
-
-## Step 11: Performance Tuning
-
-### PHP-FPM Pool Configuration
-
-```bash
-nano /etc/php/8.4/fpm/pool.d/www.conf
-```
-
-Optimize:
-```ini
-pm = dynamic
-pm.max_children = 50
-pm.start_servers = 5
-pm.min_spare_servers = 5
-pm.max_spare_servers = 35
-pm.max_requests = 500
-```
-
-### Nginx Optimization
-
-```bash
-nano /etc/nginx/nginx.conf
-```
-
-Update:
-```nginx
-worker_processes auto;
-worker_rlimit_nofile 65535;
-
-events {
-    worker_connections 1024;
-    multi_accept on;
-    use epoll;
-}
-
-http {
-    # ... existing config ...
-    
-    sendfile on;
-    tcp_nopush on;
-    tcp_nodelay on;
-    keepalive_timeout 65;
-    types_hash_max_size 2048;
-    client_max_body_size 100M;
-    
-    # Gzip
-    gzip on;
-    gzip_vary on;
-    gzip_proxied any;
-    gzip_comp_level 6;
-    gzip_types text/plain text/css application/json application/javascript text/xml application/xml;
-}
-```
-
-### MySQL Optimization
-
-```bash
-nano /etc/mysql/mysql.conf.d/mysqld.cnf
-```
-
-Add/modify:
-```ini
-[mysqld]
-innodb_buffer_pool_size = 1G
-innodb_log_file_size = 256M
-innodb_flush_log_at_trx_commit = 1
-innodb_flush_method = O_DIRECT
-max_connections = 100
-query_cache_type = 1
-query_cache_size = 64M
-```
-
-Restart MySQL:
-```bash
-systemctl restart mysql
-```
-
-## Step 12: Monitoring
-
-### Install Basic Monitoring
-
-```bash
-apt install htop iotop nethogs -y
-```
-
-### Log Files
-
-Monitor logs:
-```bash
-# Nginx
-tail -f /var/log/nginx/error.log
-
-# PHP-FPM
-tail -f /var/log/php8.4-fpm.log
-
-# Application
-tail -f /var/www/venturex/storage/logs/laravel.log
-```
-
-### Set Up Log Rotation
-
-```bash
-nano /etc/logrotate.d/venturex
-```
-
-Add:
-```
-/var/www/venturex/storage/logs/*.log {
-    daily
-    missingok
-    rotate 14
-    compress
-    delaycompress
-    notifempty
-    create 0640 www-data www-data
-    sharedscripts
-}
-```
-
-## Post-Deployment Checklist
-
-- [ ] Server updated and secured
-- [ ] LAMP stack installed and configured
-- [ ] Application deployed and dependencies installed
-- [ ] `.env` configured with correct values
-- [ ] Database created and migrations run
-- [ ] Nginx configured with SSL
-- [ ] Redis installed and configured
-- [ ] Queue workers running with Supervisor
-- [ ] Cron jobs configured
-- [ ] Firewall enabled
-- [ ] Performance optimized
-- [ ] Monitoring in place
-- [ ] Backup strategy configured
-- [ ] DNS records pointing to server
-- [ ] Application tested and working
-
-## Useful Commands
-
-```bash
-# Restart services
-systemctl restart nginx
-systemctl restart php8.4-fpm
-systemctl restart mysql
-systemctl restart redis-server
-
-# View logs
-journalctl -u nginx
-journalctl -u php8.4-fpm
-
-# Laravel commands
-cd /var/www/venturex
-php artisan down              # Enable maintenance mode
-php artisan up                # Disable maintenance mode
-php artisan cache:clear       # Clear cache
-php artisan config:cache      # Cache configuration
-php artisan route:cache       # Cache routes
-php artisan view:cache        # Cache views
-
-# Supervisor
-supervisorctl status
-supervisorctl restart all
-```
-
-## Troubleshooting
-
-### 502 Bad Gateway
-
-- Check PHP-FPM is running: `systemctl status php8.4-fpm`
-- Check socket exists: `ls -la /var/run/php/php8.4-fpm.sock`
-- Check Nginx config: `nginx -t`
-
-### Permission Issues
-
-```bash
-chown -R www-data:www-data /var/www/venturex
-chmod -R 755 /var/www/venturex/storage
-chmod -R 755 /var/www/venturex/bootstrap/cache
-```
-
-### Database Connection Issues
-
-- Verify credentials in `.env`
-- Check MySQL is running: `systemctl status mysql`
-- Test connection: `mysql -u venturex_user -p venturex_db`
-
-### Redis Connection Issues
-
-- Check Redis is running: `systemctl status redis-server`
-- Test connection: `redis-cli ping`
+| Your industry | Set up first | Then add |
+|---|---|---|
+| Manufacturing and trading | Products, suppliers, purchase orders, inventory, stock movements | Landed costs, sales orders, invoices |
+| Retail and distribution | Products, warehouses, stock movements, customers | Sales orders, payments, receivables |
+| Services and agencies | Customers, leads, opportunities, activities | Quotations, invoices, payments |
+| Import and export | Suppliers, containers, shipments, landed costs | Purchase orders, products, finance |
+| General SME or office | Customers, products, chart of accounts | Invoices, expenses, HR basics |
+
+Industry template upgrade packs are not provisioned by this release. Do not buy or promise them as working features yet.
+
+## Common first-run checks
+
+- **Install page loops or says already installed:** remove `storage/.installed` only if you intentionally want to reinstall an empty database. Never do this on a live company database.
+- **Blank page or missing styles:** confirm the document root points to `public/` and that `public/build/manifest.json` exists. Do not run `npm install` for this bundled release.
+- **Database error:** recheck the DB values in `.env`, then run `php artisan config:clear`.
+- **HTTPS links broken:** set `APP_URL` to the exact `https://` address buyers use.
+- **Forgot the admin password:** use the password reset flow on the login page, or ask the server owner to reset it with `php artisan` outside business hours.
+
+## Keep it safe
+
+- Keep `.env` private. Never share it or paste it into chat.
+- Do not commit `.env`, database dumps, private keys, or `storage/.installed`.
+- Use HTTPS, unique passwords, and TOTP MFA for administrators.
+- Back up the database and `storage/` daily and test a restore before going live.

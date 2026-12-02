@@ -7,12 +7,15 @@ use App\Models\Customer;
 use App\Models\User;
 use App\Models\UserPreference;
 use App\Services\CompanyContext;
+use Database\Seeders\PermissionSeeder;
+use Database\Seeders\RoleSeeder;
 use Illuminate\Mail\Message;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\Mime\Email as SymfonyEmail;
 use Tests\TestCase;
@@ -26,6 +29,10 @@ class SecurityHardeningTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        // Seed permissions locally so this suite is independent of test order.
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+        $this->seed([PermissionSeeder::class, RoleSeeder::class]);
 
         $this->company = Company::create([
             'name' => 'Hardening Corp', 'is_active' => true, 'currency_code' => 'USD',

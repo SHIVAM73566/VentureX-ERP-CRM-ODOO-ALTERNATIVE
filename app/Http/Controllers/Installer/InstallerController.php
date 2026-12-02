@@ -10,6 +10,7 @@ use App\Services\UploadSecurityService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use PDO;
@@ -314,6 +315,18 @@ class InstallerController extends Controller
         $data = $request->validate([
             'company_name' => ['required', 'string', 'max:150'],
             'currency_code' => ['required', 'string', 'size:3', 'regex:/^[A-Za-z]{3}$/'],
+            'industry' => [
+                'required',
+                'string',
+                'max:128',
+                Rule::in([
+                    'Manufacturing and trading',
+                    'Retail and distribution',
+                    'Services and agencies',
+                    'Import and export',
+                    'General SME or office',
+                ]),
+            ],
             'tax_id' => ['nullable', 'string', 'max:100'],
             'logo' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:5120'],
             'admin_name' => ['required', 'string', 'max:255'],
@@ -376,6 +389,7 @@ class InstallerController extends Controller
             'installer_company' => [
                 'company_name' => trim((string) $data['company_name']),
                 'currency_code' => strtoupper((string) $data['currency_code']),
+                'industry' => $data['industry'],
                 'tax_id' => $data['tax_id'] ?? null,
                 'logo_path' => $logoPath,
             ],

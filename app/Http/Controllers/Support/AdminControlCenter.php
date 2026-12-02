@@ -10,6 +10,8 @@ use App\Models\ProductUpdate;
 use App\Models\SupportTicket;
 use App\Models\SystemAnnouncement;
 use App\Services\AuditLogger;
+use App\Services\CompanyContext;
+use App\Support\PlatformAdmin;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -20,16 +22,26 @@ class AdminControlCenter extends Controller
     {
         $this->authorize('viewAny', SupportTicket::class);
 
+        $companyId = (int) CompanyContext::id();
+        $isPlatform = app(PlatformAdmin::class)->is(auth()->user());
+
         $stats = [
-            'total_customers' => Company::count(),
-            'open_tickets' => SupportTicket::where('status', 'open')->count(),
-            'total_tickets' => SupportTicket::count(),
-            'new_errors' => ErrorReport::where('status', 'new')->count(),
-            'total_errors' => ErrorReport::count(),
-            'announcements' => SystemAnnouncement::where('is_active', true)->count(),
+            'total_customers' => $isPlatform ? Company::count() : Company::whereKey($companyId)->count(),
+            'open_tickets' => SupportTicket::where('company_id', $companyId)->where('status', 'open')->count(),
+            'total_tickets' => SupportTicket::where('company_id', $companyId)->count(),
+            'new_errors' => ErrorReport::where('company_id', $companyId)->where('status', 'new')->count(),
+            'total_errors' => ErrorReport::where('company_id', $companyId)->count(),
+            'announcements' => SystemAnnouncement::where('is_active', true)
+                ->when(! $isPlatform, fn ($q) => $q->where(function ($inner) use ($companyId) {
+                    $inner->where('target', 'all')
+                        ->orWhereJsonContains('target_companies', $companyId);
+                }))
+                ->count(),
         ];
 
-        $activities = AuditLog::latest()
+        $activities = AuditLog::query()
+            ->when(! $isPlatform, fn ($q) => $q->where('company_id', $companyId))
+            ->latest()
             ->limit(10)
             ->get()
             ->map(fn ($log) => [
@@ -46,7 +58,12 @@ class AdminControlCenter extends Controller
     {
         $this->authorize('viewAny', SupportTicket::class);
 
-        $companies = Company::withCount('users')
+        $isPlatform = app(PlatformAdmin::class)->is(auth()->user());
+        $companyId = (int) CompanyContext::id();
+
+        $companies = Company::query()
+            ->when(! $isPlatform, fn ($q) => $q->whereKey($companyId))
+            ->withCount('users')
             ->when($request->filled('q'), function ($query) use ($request) {
                 $query->where('name', 'like', '%'.$request->query('q').'%');
             })
@@ -70,9 +87,12 @@ class AdminControlCenter extends Controller
     {
         $this->authorize('viewAny', SupportTicket::class);
 
-        if (! auth()->user()->hasRole('super_admin') && auth()->user()->company_id !== $company->id) {
-            abort(403, 'Unauthorized access to company data.');
-        }
+        $isPlatform = app(PlatformAdmin::class)->is(auth()->user());
+        abort_unless(
+            $isPlatform || (int) $company->id === (int) CompanyContext::id(),
+            404,
+            'Unauthorized access to company data.'
+        );
 
         $company->load('users');
         $company->loadCount('users');
@@ -95,7 +115,14 @@ class AdminControlCenter extends Controller
     {
         $this->authorize('viewAny', SupportTicket::class);
 
+        $isPlatform = app(PlatformAdmin::class)->is(auth()->user());
+        $companyId = (int) CompanyContext::id();
+
         $announcements = SystemAnnouncement::with('creator')
+            ->when(! $isPlatform, fn ($q) => $q->where(function ($inner) use ($companyId) {
+                $inner->where('target', 'all')
+                    ->orWhereJsonContains('target_companies', $companyId);
+            }))
             ->latest()
             ->paginate(15);
 
@@ -119,6 +146,12 @@ class AdminControlCenter extends Controller
 
         $validated['created_by'] = auth()->id();
         $validated['is_active'] = true;
+
+        if (! app(PlatformAdmin::class)->is(auth()->user())) {
+            // Tenant admins may publish only to their own company.
+            $validated['target'] = 'specific_companies';
+            $validated['target_companies'] = [(int) CompanyContext::id()];
+        }
 
         if (! isset($validated['published_at'])) {
             $validated['published_at'] = now();
@@ -144,6 +177,9 @@ class AdminControlCenter extends Controller
 
     public function storeUpdate(Request $request): RedirectResponse
     {
+        // Product updates are global platform content, not tenant records.
+        abort_unless(app(PlatformAdmin::class)->is(auth()->user()), 403);
+
         $this->authorize('create', ProductUpdate::class);
 
         $validated = $request->validate([
@@ -174,6 +210,11 @@ class AdminControlCenter extends Controller
 
     public function destroyAnnouncement(SystemAnnouncement $announcement): RedirectResponse
     {
+        // Announcements may target all companies, so only platform admins may
+        // delete them. Tenant admins can manage their own targeted ones through
+        // the tenant-scoped announcement screen.
+        abort_unless(app(PlatformAdmin::class)->is(auth()->user()), 403);
+
         $this->authorize('delete', $announcement);
 
         $announcement->delete();
@@ -185,6 +226,8 @@ class AdminControlCenter extends Controller
 
     public function destroyUpdate(ProductUpdate $update): RedirectResponse
     {
+        abort_unless(app(PlatformAdmin::class)->is(auth()->user()), 403);
+
         $this->authorize('delete', $update);
 
         $update->delete();

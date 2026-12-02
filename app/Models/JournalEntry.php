@@ -10,7 +10,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
-    'company_id', 'entry_number', 'date', 'description', 'status', 'created_by',
+    'company_id', 'entry_number', 'date', 'description',
+    'reference_type', 'reference_id', 'status', 'created_by',
 ])]
 class JournalEntry extends Model
 {

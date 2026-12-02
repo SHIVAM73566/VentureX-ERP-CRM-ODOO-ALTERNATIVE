@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Opportunity;
+use App\Services\CompanyContext;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -17,13 +18,13 @@ class OpportunityRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'customer_id' => ['nullable', 'exists:customers,id'],
+            'customer_id' => ['nullable', CompanyContext::existsInCompany('customers')],
             'expected_value' => ['nullable', 'numeric', 'min:0'],
             'currency_code' => ['nullable', 'string', 'max:8'],
             'stage' => ['sometimes', Rule::in(array_keys(Opportunity::STAGES))],
             'probability' => ['sometimes', 'numeric', 'min:0', 'max:100'],
             'expected_close_date' => ['nullable', 'date'],
-            'assigned_to' => ['nullable', 'exists:users,id'],
+            'assigned_to' => ['nullable', CompanyContext::existsInCompany('users')],
             'source' => ['nullable', 'string', 'max:64'],
             'notes' => ['nullable', 'string'],
         ];

@@ -11,6 +11,7 @@ use App\Models\OnboardingTask;
 use App\Models\PayrollRun;
 use App\Models\PerformanceReview;
 use App\Services\CompanyContext;
+use App\Services\Hr\EmployeeMetrics;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
@@ -22,12 +23,11 @@ class HrDashboardController extends Controller
 
         $companyId = CompanyContext::id();
 
-        $headcount = Employee::ofCompany($companyId)->active()->count();
-        $totalEmployees = Employee::ofCompany($companyId)->count();
-        $onLeave = Employee::ofCompany($companyId)->where('status', 'on_leave')->count();
-        $newHires = Employee::ofCompany($companyId)
-            ->whereBetween('hire_date', [now()->startOfMonth(), now()->endOfMonth()])
-            ->count();
+        $metrics = EmployeeMetrics::summary($companyId);
+        $headcount = $metrics['active'];
+        $totalEmployees = $metrics['total'];
+        $onLeave = $metrics['on_leave'];
+        $newHires = $metrics['new_hires'];
 
         $todayAttendance = Attendance::ofCompany($companyId)
             ->whereDate('attendance_date', now()->toDateString())

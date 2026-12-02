@@ -40,6 +40,8 @@ class ForgotPasswordController extends Controller
             }
         );
 
-        return back()->with('status', __($status));
+        // The broker's status key differs for known and unknown addresses.
+        // Always flash the same operator-controlled message instead.
+        return back()->with('status', 'If that email address is in our system, we have sent a password reset link.');
     }
 }

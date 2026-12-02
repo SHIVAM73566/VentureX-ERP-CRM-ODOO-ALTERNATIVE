@@ -132,9 +132,11 @@ class SupplierOfferController extends Controller
             abort(404);
         }
 
+        $data = $request->validate($this->rules());
+
         try {
-            DB::transaction(function () use ($request, $offer) {
-                $offer->update($request->validate($this->rules()));
+            DB::transaction(function () use ($data, $offer) {
+                $offer->update($data);
                 app(ScrapOfferProcessingService::class)->apply($offer);
             });
             AuditLogger::updated($offer);

@@ -87,6 +87,8 @@ use App\Policies\UserPolicy;
 use App\Policies\WarehousePolicy;
 use App\Services\EntitlementService;
 use App\Services\SettingService;
+use App\Support\PlatformAdmin;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -101,24 +103,38 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // A super admin is powerful inside their own tenant, but a global
-        // role name must never become a cross-tenant data bypass. When an
-        // ability is checked against a company-scoped record, require an
-        // exact company match; other (class-level/admin) abilities keep the
-        // historical convenience behaviour.
+        // A tenant super admin is powerful only inside their own tenant.
+        // Class-level abilities on ordinary tenant modules keep the historic
+        // convenience behavior (controllers still scope every query), but the
+        // global control plane is explicitly excluded: companies and roles fall
+        // through to policies that enforce the platform-admin allowlist.
         Gate::before(function (User $user, string $ability, array $arguments = []) {
             if (! $user->hasRole('super_admin')) {
                 return null;
             }
 
+            $platformAdmin = app(PlatformAdmin::class)->is($user);
             $subject = $arguments[0] ?? null;
-            if (is_object($subject) && isset($subject->company_id)) {
-                return (int) $subject->company_id === (int) $user->company_id ? true : false;
+
+            if ($subject instanceof Company
+                || $subject instanceof Role
+                || $subject === Company::class
+                || $subject === Role::class) {
+                return $platformAdmin ? true : null;
+            }
+
+            // Record-level abilities require an exact company match. A record
+            // without a company is never treated as belonging to the tenant.
+            if ($subject instanceof Model && array_key_exists('company_id', $subject->getAttributes())) {
+                $companyId = $subject->company_id;
+
+                return $companyId !== null && (int) $companyId === (int) $user->company_id ? true : false;
             }
 
             return true;
         });
 
+        Gate::define('platform-admin', fn (User $user) => app(PlatformAdmin::class)->is($user));
         Gate::define('configure', fn (User $user) => $user->hasPermissionTo('settings.configure'));
 
         $this->registerPolicies();

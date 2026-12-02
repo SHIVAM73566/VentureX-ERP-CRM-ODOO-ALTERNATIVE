@@ -51,12 +51,14 @@ class LandedCostController extends Controller
     {
         $this->authorize('create', LandedCost::class);
 
+        $data = $request->validate($this->rules());
+
         try {
-            $cost = DB::transaction(function () use ($request) {
+            $cost = DB::transaction(function () use ($data) {
                 return LandedCost::create([
                     'company_id' => CompanyContext::id(),
                     'created_by' => auth()->id(),
-                    ...$request->validate($this->rules()),
+                    ...$data,
                 ]);
             });
 
@@ -93,9 +95,11 @@ class LandedCostController extends Controller
             abort(404);
         }
 
+        $data = $request->validate($this->rules());
+
         try {
-            DB::transaction(function () use ($request, $cost) {
-                $cost->update($request->validate($this->rules()));
+            DB::transaction(function () use ($data, $cost) {
+                $cost->update($data);
             });
             AuditLogger::updated($cost);
 

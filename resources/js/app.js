@@ -3,6 +3,9 @@
 // which the CSP build cannot parse. SecurityHeaders allows 'unsafe-eval' on
 // HTML responses only; API/JSON responses are always served without it.
 import Alpine from 'alpinejs';
+import { installErrorBoundary } from './errorBoundary.js';
+
+installErrorBoundary();
 
 window.Alpine = Alpine;
 

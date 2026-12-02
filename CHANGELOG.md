@@ -6,6 +6,28 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ---
 
+## [2.7.0] — Production readiness audit
+
+### Security
+- Changed the license-server example default to `APP_DEBUG=false`, made the installation guide default to `APP_DEBUG=false`, and marked temporary debug instructions as local/isolated-staging only.
+- Neutralized personal project paths in public marketplace/listing documentation.
+- Verified no Gumroad, GitHub, AWS, Stripe, Slack, or private-key values are present in current tracked files using location-only scans.
+- Classified 23 Git-history pattern hits as the same already-removed placeholder private-key example; no rotation or history rewrite was required.
+
+### Fixed
+- Added a visible "Apply an AppSumo code" field and redemption action to the signed-in Dashboard. Previously the only field was in Admin → Settings behind super-admin, configure and step-up checks, so AppSumo reviewers could not find it.
+- Kept redemption card-free and capped at two codes per workspace; codes stay one-use, bound to one workspace, and stored only as HMAC hashes.
+- Code import now accepts AppSumo's headerless CSV as well as the legacy header format, and the generator no longer prints sample codes.
+- Updated AppSumo listing instructions to the new Dashboard redemption flow.
+
+### GitHub readiness
+- Added `SECURITY.md`, `CONTRIBUTING.md`, a pull request template, issue templates, `CODEOWNERS`, and Dependabot configuration.
+- Verified workflow action references resolve to real GitHub tags and that local workflow YAML parses successfully.
+
+### Evidence
+- Production-readiness findings, the 103-control matrix, known limitations, and validation evidence are recorded under `AUDIT/`.
+- No Git history was rewritten and no release was published as part of this audit.
+
 ## [1.3.1] — Unreleased / pending central integration
 
 Target release for the buyer-facing documentation and deployment metadata refresh. Test totals are intentionally not restated here; final counts, assertions and checksum values will be published in [`SECURITY-AUDIT-REPORT.md`](SECURITY-AUDIT-REPORT.md) after central integration.

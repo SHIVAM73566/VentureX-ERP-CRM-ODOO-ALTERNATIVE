@@ -35,6 +35,31 @@
     </div>
     @endif
 
+    {{-- AppSumo redemption: visible to every signed-in buyer, not only super admins. --}}
+    <div class="mb-5 rounded-xl border border-navy-200 bg-white p-4 dark:border-navy-700 dark:bg-navy-900/40" data-appsumo-redeem>
+        <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+                <p class="text-sm font-semibold text-navy-900 dark:text-navy-100">Apply an AppSumo code</p>
+                <p class="mt-1 text-xs text-navy-700 dark:text-navy-300">Paste the code from your AppSumo order. No card details are requested. One code = $49 tier; two stacked codes = $98 tier.</p>
+            </div>
+            @php
+                $appsumoCount = (int) ($appsumoStatus['count'] ?? 0);
+                $appsumoMax = (int) ($appsumoStatus['max'] ?? 2);
+                $appsumoLabel = $appsumoCount >= 2 ? '2 codes stacked' : ($appsumoCount === 1 ? '1 code' : 'No code yet');
+            @endphp
+            <span class="badge badge-green">{{ $appsumoLabel }}</span>
+        </div>
+        <form method="POST" action="{{ route('appsumo.redeem') }}" class="mt-3 flex flex-wrap items-end gap-2">
+            @csrf
+            <div class="min-w-[16rem] flex-1">
+                <label for="appsumo_code" class="label">AppSumo code</label>
+                <input id="appsumo_code" name="appsumo_code" type="text" maxlength="128" class="input font-mono text-xs" placeholder="Paste code here" required autocomplete="off">
+            </div>
+            <button type="submit" class="btn-primary text-xs">Apply code</button>
+        </form>
+        @error('appsumo_code')<p class="mt-2 text-xs text-red-600">{{ $message }}</p>@enderror
+        <p class="mt-2 text-[11px] text-ink-500">Codes applied: {{ $appsumoCount }}/{{ $appsumoMax }}. Maximum 2 codes. Each code works once and belongs to one workspace. Stripe add-ons stay separate.</p>
+    </div>
 
     @php
         $user = auth()->user();

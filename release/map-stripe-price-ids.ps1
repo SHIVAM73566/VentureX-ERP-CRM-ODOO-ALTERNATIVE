@@ -3,7 +3,7 @@
 # BEGINNER SAFETY:
 #   - Preview mode is the default. Nothing is written and .env is untouched.
 #   - Reads existing Stripe Products/Prices with the authenticated Stripe CLI.
-#   - Maps Price IDs into C:\MY_ERP\.env by metadata.layer_key, exact product
+#   - Maps Price IDs into the project .env by metadata.layer_key, exact product
 #     name, or product name in the price nickname. It never creates Stripe
 #     objects and never prints a real Product/Price/account ID.
 #   - Live-mode listing requires the CLI's --live flag. Live-mode writes also
@@ -13,7 +13,7 @@
 #   - No secret key, webhook secret or real Stripe ID is stored in this file.
 # -----------------------------------------------------------------------------
 param(
-    [string] $EnvPath = 'C:\MY_ERP\.env',
+    [string] $EnvPath = '',
     [string] $Currency = 'usd',
     [string] $HostUrl = '',
     [string] $StripeCli = 'stripe',
@@ -23,6 +23,10 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+
+if ([string]::IsNullOrWhiteSpace($EnvPath)) {
+    $EnvPath = Join-Path (Resolve-Path (Join-Path $PSScriptRoot '..')).Path '.env'
+}
 
 $expected = @(
     [pscustomobject]@{ Key='updates_support';          EnvName='STRIPE_PRICE_UPDATES_SUPPORT';          Name='Updates & Support (Care)';                  Mode='recurring_year';  AmountCents=14900; Display='$149/year' },
@@ -409,7 +413,7 @@ Push-Location (Split-Path -Parent $EnvPath)
 try {
     & php artisan config:clear | Out-Null
 } catch {
-    Write-Warning 'Could not run `php artisan config:clear` automatically. Run it manually from C:\MY_ERP.'
+    Write-Warning 'Could not run `php artisan config:clear` automatically. Run it manually from the project root.'
 } finally {
     Pop-Location
 }

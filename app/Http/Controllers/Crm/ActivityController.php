@@ -153,7 +153,7 @@ class ActivityController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'due_at' => ['nullable', 'date'],
-            'assigned_to' => ['nullable', 'exists:users,id'],
+            'assigned_to' => ['nullable', CompanyContext::existsInCompany('users')],
         ];
     }
 }

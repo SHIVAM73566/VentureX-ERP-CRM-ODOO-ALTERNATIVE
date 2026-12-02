@@ -370,7 +370,7 @@ View application logs via:
 
 Check queue status:
 ```bash
-php artisan queue:status
+php artisan queue:work --once
 ```
 
 Or via Supervisor:

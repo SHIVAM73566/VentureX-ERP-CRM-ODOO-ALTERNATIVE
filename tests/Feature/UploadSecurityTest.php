@@ -7,11 +7,14 @@ use App\Models\Company;
 use App\Models\Setting;
 use App\Models\User;
 use App\Services\UploadSecurityService;
+use Database\Seeders\PermissionSeeder;
+use Database\Seeders\RoleSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 use Tests\TestCase;
 
 class UploadSecurityTest extends TestCase
@@ -23,6 +26,10 @@ class UploadSecurityTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        // Seed permissions locally so this suite is independent of test order.
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+        $this->seed([PermissionSeeder::class, RoleSeeder::class]);
 
         Storage::fake('public');
         Storage::fake('private');

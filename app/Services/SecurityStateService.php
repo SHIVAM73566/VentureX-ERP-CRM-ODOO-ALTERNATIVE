@@ -10,14 +10,28 @@ use Illuminate\Support\Facades\Schema;
 
 class SecurityStateService
 {
-    public static function lockdownEnabled(): bool
+    public static function lockdownEnabled(?int $companyId = null): bool
     {
-        return Cache::get('security.lockdown.active', (bool) config('security.lockdown.enabled', false));
+        $companyId ??= (int) CompanyContext::id();
+
+        // company_id 0 means no tenant has been resolved yet (operator-level
+        // config only). Tenant lockdowns are always isolated by company id.
+        if ($companyId === 0) {
+            return (bool) config('security.lockdown.enabled', false);
+        }
+
+        return Cache::get("security.lockdown.active:{$companyId}", (bool) config('security.lockdown.enabled', false));
     }
 
-    public static function setLockdown(bool $active): void
+    public static function setLockdown(bool $active, ?int $companyId = null): void
     {
-        Cache::put('security.lockdown.active', $active, now()->addYear());
+        $companyId ??= (int) CompanyContext::id();
+
+        if ($companyId === 0) {
+            abort(403, 'A tenant context is required for emergency lockdown.');
+        }
+
+        Cache::put("security.lockdown.active:{$companyId}", $active, now()->addYear());
     }
 
     /** Compute the 0-100 security score and per-checkpoint status. */

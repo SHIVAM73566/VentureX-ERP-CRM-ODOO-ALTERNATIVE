@@ -7,7 +7,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$root = 'C:\MY_ERP'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $envPath = Join-Path $root '.env'
 $examplePath = Join-Path $root '.env.example'
 

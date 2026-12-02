@@ -148,6 +148,18 @@ class EntitlementActivationService
             ->first();
     }
 
+    public function findByPaymentIntent(string $paymentIntentId): ?LayerEntitlement
+    {
+        if ($paymentIntentId === '') {
+            return null;
+        }
+
+        return LayerEntitlement::query()
+            ->where('meta->payment_intent_id', $paymentIntentId)
+            ->latest('id')
+            ->first();
+    }
+
     protected function rows(int $companyId, string $layerKey)
     {
         return LayerEntitlement::query()

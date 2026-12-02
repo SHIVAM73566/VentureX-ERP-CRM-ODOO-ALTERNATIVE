@@ -1,0 +1,31 @@
+﻿PUBLIC GITHUB API EVIDENCE v2
+CAPTURED=2026-12-02T01:18:37.4286496+05:30
+REPO=SHIVAM73566/VentureX-ERP-CRM visibility=public default=main license=NOASSERTION size_kb=172060 issues=True pages=True discussions=False pushed_at=2026-11-25T12:24:31Z
+REPO=SHIVAM73566/venturex-deploy-action visibility=public default=main license=MIT size_kb=37 issues=True pages=True discussions=False pushed_at=2026-11-25T11:54:00Z
+REPO=SHIVAM73566/VentureX-ERP-CRM-ODOO-ALTERNATIVE visibility=public default=main license=NOASSERTION size_kb=172060 issues=True pages=True discussions=False pushed_at=2026-11-25T12:24:31Z
+ACTION_TAGS=v1.3.0,v1.0.2,v1.0.1,v1.0.0
+LATEST_RELEASE tag=v1.3.0 title=v1.0.0 — VentureX ERP & CRM Production Deploy (Ubuntu + Nginx + PHP 8.4 + MySQL draft=False prerelease=False published=2026-11-25T14:49:44Z
+ACTION_RUN id=45608678238 name=CI event=push status=completed conclusion=success head=v1.3.0
+ACTION_RUN id=44286439388 name=CI event=push status=completed conclusion=success head=audit/hardening
+ACTION_RUN id=44248716223 name=Deploy static content to Pages event=push status=completed conclusion=success head=main
+ACTION_RUN id=44248716221 name=CI event=push status=completed conclusion=success head=main
+ACTION_RUN id=44248692842 name=CI event=push status=completed conclusion=success head=audit/hardening
+ACTION_RUN id=44163175220 name=CI event=push status=completed conclusion=success head=main
+ACTION_RUN id=44163175188 name=Deploy static content to Pages event=push status=completed conclusion=success head=main
+ACTION_RUN id=43582595718 name=Deploy static content to Pages event=push status=completed conclusion=success head=main
+ACTION_RUN id=43453639116 name=Deploy static content to Pages event=push status=completed conclusion=success head=main
+ACTION_RUN id=43404365491 name=Deploy static content to Pages event=push status=completed conclusion=success head=main
+ODOO_RUN id=46725817214 name=pages build and deployment event=dynamic status=completed conclusion=success head=main
+ODOO_RUN id=46488398518 name=Security Audit event=schedule status=completed conclusion=success head=main
+ODOO_RUN id=45613466060 name=pages build and deployment event=dynamic status=completed conclusion=success head=main
+ODOO_RUN id=45610053155 name=CI event=push status=completed conclusion=success head=main
+ODOO_RUN id=45610053146 name=Deploy GitHub Pages event=push status=completed conclusion=success head=main
+ODOO_RUN id=45610053063 name=Security Audit event=push status=completed conclusion=success head=main
+ODOO_RUN id=45610052209 name=pages build and deployment event=dynamic status=completed conclusion=success head=main
+ODOO_RUN id=45609281392 name=Security Audit event=push status=completed conclusion=success head=main
+ODOO_RUN id=45609281335 name=Deploy GitHub Pages event=push status=completed conclusion=failure head=main
+ODOO_RUN id=45609281232 name=CI event=push status=completed conclusion=success head=main
+ODOO_RUN id=45609279756 name=pages build and deployment event=dynamic status=completed conclusion=success head=main
+ODOO_RUN id=45609209189 name=CI event=push status=completed conclusion=success head=phase0-baseline-audit
+ODOO_COMMUNITY health=42% files=license,readme
+MARKETPLACE_PAGE status=200 version_v1_3_0=True

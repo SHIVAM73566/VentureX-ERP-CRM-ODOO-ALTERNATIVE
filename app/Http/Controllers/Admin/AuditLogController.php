@@ -44,7 +44,7 @@ class AuditLogController extends Controller
             'logs' => $logs,
             'modules' => $modules,
             'events' => $events,
-            'users' => User::orderBy('name')->get(),
+            'users' => User::query()->where('company_id', $companyId)->orderBy('name')->get(),
         ]);
     }
 
@@ -52,8 +52,9 @@ class AuditLogController extends Controller
     {
         $this->authorize('viewAny', AuditLog::class);
 
-        // IDOR protection: ensure log belongs to current user's company
-        if ((int) $log->company_id !== (int) CompanyContext::id() && ! auth()->user()->hasRole('super_admin')) {
+        // IDOR protection: super_admin is powerful inside its own tenant, not
+        // a global cross-tenant operator. The company scope must always match.
+        if ((int) $log->company_id !== (int) CompanyContext::id()) {
             abort(404);
         }
 

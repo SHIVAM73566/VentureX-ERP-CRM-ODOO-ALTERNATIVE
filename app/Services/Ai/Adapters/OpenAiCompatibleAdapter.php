@@ -3,6 +3,8 @@
 namespace App\Services\Ai\Adapters;
 
 use App\Services\Ai\AiException;
+use App\Support\Ai\RetryPolicy;
+use App\Support\AiEndpointGuard;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -33,6 +35,13 @@ class OpenAiCompatibleAdapter implements ProviderAdapter
         if ($baseUrl === '') {
             $host = (string) ($config['host'] ?? '');
             $baseUrl = 'https://'.$host;
+        }
+
+        try {
+            AiEndpointGuard::validateConfiguredUrl($baseUrl);
+            AiEndpointGuard::validatePath($path);
+        } catch (\InvalidArgumentException) {
+            throw new AiException("AI provider [{$provider}] has an unsafe endpoint configuration.");
         }
 
         // Prevent double-path: only append if base_url doesn't already end with the path.
@@ -86,7 +95,18 @@ class OpenAiCompatibleAdapter implements ProviderAdapter
                 $http = $http->withToken($config['api_key']);
             }
 
-            $response = $http->asJson()->post($url, $body);
+            // Bounded exponential backoff for transient provider failures.
+            // 4xx (except 429) and successful responses break immediately.
+            $attempts = RetryPolicy::attempts();
+            for ($attempt = 1; ; $attempt++) {
+                $response = $http->asJson()->post($url, $body);
+
+                if ($attempt >= $attempts || ! RetryPolicy::shouldRetry($response->status())) {
+                    break;
+                }
+
+                usleep(RetryPolicy::delayMs($attempt) * 1000);
+            }
 
             if (! $response->successful()) {
                 $this->failWithProviderResponse(

@@ -7,7 +7,7 @@ use App\Services\CompanyContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Exists;
 
 class ApiController extends Controller
 {
@@ -19,9 +19,9 @@ class ApiController extends Controller
     /**
      * Existence rule scoped to the current company to prevent cross-tenant references.
      */
-    protected function companyExists(string $table, string $column = 'id'): Rule
+    protected function companyExists(string $table, string $column = 'id'): Exists
     {
-        return Rule::exists($table, $column)
+        return (new Exists($table, $column))
             ->where('company_id', auth()->user()->company_id);
     }
 

@@ -112,7 +112,7 @@ Update `.env`:
 
 ```ini
 APP_ENV=local
-APP_DEBUG=true
+APP_DEBUG=false
 APP_URL=http://localhost:8000
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -121,6 +121,8 @@ DB_DATABASE=venturex_erp
 DB_USERNAME=venturex_user
 DB_PASSWORD="use-a-strong-unique-password"
 ```
+
+> **Local development only.** The `APP_ENV=local` / `APP_DEBUG=true` values above are for a throwaway local setup. Public and production servers must use `APP_ENV=production` and `APP_DEBUG=false`.
 
 ### Step 4 — Build and serve
 

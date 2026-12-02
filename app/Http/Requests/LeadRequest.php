@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Lead;
+use App\Services\CompanyContext;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -28,7 +29,7 @@ class LeadRequest extends FormRequest
             'currency_code' => ['nullable', 'string', 'max:8'],
             'status' => ['sometimes', Rule::in(array_keys(Lead::STATUSES))],
             'score' => ['sometimes', 'integer', 'min:0', 'max:100'],
-            'assigned_to' => ['nullable', 'exists:users,id'],
+            'assigned_to' => ['nullable', CompanyContext::existsInCompany('users')],
             'next_follow_up' => ['nullable', 'date'],
             'website' => ['nullable', 'url', 'max:255'],
             'notes' => ['nullable', 'string'],

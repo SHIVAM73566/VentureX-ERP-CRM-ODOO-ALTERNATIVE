@@ -58,7 +58,7 @@ class AdminErrorCenter extends Controller
     public function show(ErrorReport $error): View
     {
         // SECURITY: Verify error report belongs to user's company
-        if ($error->company_id !== auth()->user()->company_id && ! auth()->user()->hasRole('super_admin')) {
+        if ($error->company_id !== auth()->user()->company_id) {
             abort(403, 'Unauthorized access to error report.');
         }
 
@@ -70,7 +70,7 @@ class AdminErrorCenter extends Controller
     public function diagnose(Request $request, ErrorReport $error): RedirectResponse
     {
         // SECURITY: Verify error report belongs to user's company
-        if ($error->company_id !== auth()->user()->company_id && ! auth()->user()->hasRole('super_admin')) {
+        if ($error->company_id !== auth()->user()->company_id) {
             abort(403, 'Unauthorized access to error report.');
         }
 
@@ -97,7 +97,7 @@ class AdminErrorCenter extends Controller
     public function resolve(Request $request, ErrorReport $error): RedirectResponse
     {
         // SECURITY: Verify error report belongs to user's company
-        if ($error->company_id !== auth()->user()->company_id && ! auth()->user()->hasRole('super_admin')) {
+        if ($error->company_id !== auth()->user()->company_id) {
             abort(403, 'Unauthorized access to error report.');
         }
 
@@ -118,7 +118,7 @@ class AdminErrorCenter extends Controller
 
     public function update(Request $request, ErrorReport $error): RedirectResponse
     {
-        if ($error->company_id !== auth()->user()->company_id && ! auth()->user()->hasRole('super_admin')) {
+        if ($error->company_id !== auth()->user()->company_id) {
             abort(403, 'Unauthorized access to error report.');
         }
 

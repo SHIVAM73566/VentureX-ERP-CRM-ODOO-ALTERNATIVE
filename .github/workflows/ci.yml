@@ -19,7 +19,7 @@ jobs:
       CACHE_STORE: array
       QUEUE_CONNECTION: sync
       APP_ENV: testing
-      APP_DEBUG: "true"
+      APP_DEBUG: "false"
 
     steps:
       - uses: actions/checkout@v5
@@ -68,6 +68,9 @@ jobs:
       - name: Install Node dependencies & build
         run: npm ci && npm run build
 
+      - name: Audit npm production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Setup environment
         run: |
           cp .env.example .env
@@ -76,6 +79,9 @@ jobs:
 
       - name: Generate application key
         run: php artisan key:generate --force
+
+      - name: Audit Composer dependencies
+        run: composer audit --locked --format=summary
 
       - name: Check code style (Pint)
         run: vendor/bin/pint --test

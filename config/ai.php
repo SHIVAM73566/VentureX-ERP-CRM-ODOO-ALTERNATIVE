@@ -48,6 +48,32 @@ return [
 
     'retries' => (int) env('AI_RETRIES', 1),
 
+    /*
+     * Bounded exponential backoff for transient 429/5xx responses.
+     * Attempts are capped at 5 and the delay at max_ms.
+     */
+    'retry' => [
+        'attempts' => (int) env('AI_RETRY_ATTEMPTS', (int) env('AI_RETRIES', 1) + 1),
+        'base_ms' => (int) env('AI_RETRY_BASE_MS', 250),
+        'max_ms' => (int) env('AI_RETRY_MAX_MS', 4000),
+    ],
+
+    /*
+     * Maximum sanitised user context characters sent to a provider. Longer
+     * prompts are reduced to a head/tail window with an explicit marker.
+     */
+    'context' => [
+        'max_chars' => (int) env('AI_CONTEXT_MAX_CHARS', 24000),
+    ],
+
+    /*
+     * Daily USD spend ceiling per user. 0 disables the currency cap; the
+     * request-count quota remains active either way.
+     */
+    'spend' => [
+        'daily_usd_cap' => (float) env('AI_DAILY_SPEND_CAP_USD', 0),
+    ],
+
     'dedup_lock_ttl' => (int) env('AI_DEDUP_LOCK_TTL', 180),
 
     /*

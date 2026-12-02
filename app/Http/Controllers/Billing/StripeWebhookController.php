@@ -242,6 +242,25 @@ class StripeWebhookController extends Controller
                 $this->revokeFromTarget($object, $eventId, $eventType, $eventCreatedAt);
                 break;
 
+            case 'charge.refunded':
+                // Only a full refund removes access. Partial refunds keep the
+                // purchased layer active and are left to business policy.
+                $amount = (int) data_get($object, 'amount', 0);
+                $refunded = (int) data_get($object, 'amount_refunded', 0);
+                if ($amount <= 0 || $refunded < $amount) {
+                    Log::info('stripe.webhook.partial_refund_ignored', ['event_id' => $eventId]);
+
+                    return;
+                }
+                $this->revokeFromPaymentIntent($object, $eventId, $eventType, $eventCreatedAt);
+                break;
+
+            case 'charge.dispute.created':
+                // A dispute pauses paid access immediately. Business records
+                // are never deleted; a later resolution can restore access.
+                $this->revokeFromPaymentIntent($object, $eventId, $eventType, $eventCreatedAt);
+                break;
+
             default:
                 // Unknown events are recorded for idempotency but change nothing.
                 Log::info('stripe.webhook.ignored', ['event_type' => $eventType]);
@@ -330,6 +349,7 @@ class StripeWebhookController extends Controller
                 'event_created_at' => $eventCreatedAt?->toIso8601String(),
                 'subscription_id' => $subscriptionId,
                 'invoice_id' => $this->stringId(data_get($object, 'id')),
+                'payment_intent_id' => $this->stringId(data_get($object, 'payment_intent')),
                 'customer_id' => $target['customer_id'],
                 'lookup_key' => $target['lookup_key'],
             ],
@@ -354,6 +374,35 @@ class StripeWebhookController extends Controller
             'event_created_at' => $eventCreatedAt?->toIso8601String(),
             'subscription_id' => $subscriptionId,
             'customer_id' => $target['customer_id'],
+        ]);
+    }
+
+    protected function revokeFromPaymentIntent(
+        array $object,
+        string $eventId,
+        string $eventType,
+        ?CarbonImmutable $eventCreatedAt = null,
+    ): void {
+        $paymentIntentId = $this->stringId(data_get($object, 'payment_intent'));
+        $entitlement = $this->entitlements->findByPaymentIntent($paymentIntentId);
+
+        if ($entitlement === null) {
+            Log::warning('stripe.webhook.unattributed', ['event_type' => $eventType]);
+
+            return;
+        }
+
+        $customerId = $this->stringId(data_get($object, 'customer'));
+        if ($customerId === '') {
+            $customerId = (string) ($entitlement->stripe_customer_id ?? '');
+        }
+
+        $this->entitlements->revoke((int) $entitlement->company_id, (string) $entitlement->layer_key, [
+            'event_id' => $eventId,
+            'event_type' => $eventType,
+            'event_created_at' => $eventCreatedAt?->toIso8601String(),
+            'payment_intent_id' => $paymentIntentId,
+            'customer_id' => $customerId,
         ]);
     }
 

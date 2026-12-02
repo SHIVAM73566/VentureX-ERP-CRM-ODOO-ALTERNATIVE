@@ -4,7 +4,7 @@
 #   - Preview mode is the default. Nothing is created and .env is untouched.
 #   - Run with -Apply only AFTER you have run `stripe login`.
 #   - Sandbox/test mode is the default. Live mode requires explicit -AllowLive.
-#   - Product/Price IDs are written to C:\MY_ERP\.env only. They are never printed.
+#   - Product/Price IDs are written to the project .env only. They are never printed.
 #   - Unrelated .env lines are preserved. A timestamped backup is created.
 #   - No secret key, webhook secret or Stripe account ID is stored in this file.
 # -----------------------------------------------------------------------------
@@ -20,7 +20,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$root = 'C:\MY_ERP'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $envPath = Join-Path $root '.env'
 $script:stripeDisplayLabel = ''
 
@@ -459,7 +459,7 @@ if (-not $hasAuth) {
 }
 
 if (-not (Test-Path -LiteralPath $envPath)) {
-    throw 'C:\MY_ERP\.env was not found. Copy .env.example to .env first.'
+    throw 'The project .env was not found. Copy .env.example to .env first.'
 }
 
 $lines = @(Get-Content -LiteralPath $envPath)
@@ -573,7 +573,7 @@ if ($Apply) {
     try {
         & php artisan config:clear | Out-Null
     } catch {
-        Write-Warning 'Could not run `php artisan config:clear` automatically. Run it manually from C:\MY_ERP.'
+        Write-Warning 'Could not run `php artisan config:clear` automatically. Run it manually from the project root.'
     } finally {
         Pop-Location
     }

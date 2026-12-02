@@ -35,7 +35,7 @@ class WarehouseController extends ApiController
             'code' => 'required|string|max:20|unique:warehouses,code',
             'name' => 'required|string|max:255',
             'location' => 'nullable|string|max:255',
-            'manager_id' => 'nullable|exists:users,id',
+            'manager_id' => ['nullable', $this->companyExists('users')],
             'capacity' => 'nullable|numeric|min:0',
             'is_default' => 'nullable|boolean',
             'status' => 'nullable|string|in:active,inactive',
@@ -71,7 +71,7 @@ class WarehouseController extends ApiController
         $validated = $request->validate([
             'name' => 'sometimes|string|max:255',
             'location' => 'nullable|string|max:255',
-            'manager_id' => 'nullable|exists:users,id',
+            'manager_id' => ['nullable', $this->companyExists('users')],
             'capacity' => 'nullable|numeric|min:0',
             'is_default' => 'nullable|boolean',
             'status' => 'nullable|string|in:active,inactive',

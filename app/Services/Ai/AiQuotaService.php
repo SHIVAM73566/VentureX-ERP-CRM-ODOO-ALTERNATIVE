@@ -2,7 +2,8 @@
 
 namespace App\Services\Ai;
 
-use App\Models\Setting;
+use App\Services\CompanyContext;
+use App\Services\SettingService;
 use Illuminate\Support\Facades\Cache;
 
 /**
@@ -13,6 +14,7 @@ class AiQuotaService
 {
     public function __construct(
         protected AiUsageMonitor $usage,
+        protected SettingService $settings,
     ) {}
 
     /**
@@ -28,11 +30,16 @@ class AiQuotaService
         $limits = $this->resolveLimits($user);
         $dailyUsed = $this->dailyUsed($user->id);
         $weeklyUsed = $this->weeklyUsed($user->id);
+        $spendCap = $this->spendCap();
+        $spendUsed = $spendCap > 0 ? $this->spendUsed($user->id) : 0.0;
 
         $dailyRemaining = max(0, $limits['daily'] - $dailyUsed);
         $weeklyRemaining = max(0, $limits['weekly'] - $weeklyUsed);
 
-        $allowed = $dailyRemaining > 0 && $weeklyRemaining > 0;
+        // A configured daily USD cap is an additional hard stop, independent
+        // of the request-count quota.
+        $allowed = $dailyRemaining > 0 && $weeklyRemaining > 0
+            && ($spendCap <= 0 || $spendUsed < $spendCap);
 
         $alerts = $this->computeAlerts($dailyUsed, $limits['daily'], $weeklyUsed, $limits['weekly']);
 
@@ -44,8 +51,35 @@ class AiQuotaService
             'weekly_limit' => $limits['weekly'],
             'daily_used' => $dailyUsed,
             'weekly_used' => $weeklyUsed,
+            'spend_cap_usd' => $spendCap,
+            'spend_used_usd' => $spendUsed,
+            'spend_remaining_usd' => $spendCap > 0 ? max(0.0, $spendCap - $spendUsed) : null,
             'alerts' => $alerts,
         ];
+    }
+
+    public function spendCap(): float
+    {
+        return max(0.0, (float) config('ai.spend.daily_usd_cap', 0));
+    }
+
+    public function spendUsed(int $userId): float
+    {
+        return (float) Cache::get($this->spendKey($userId), 0.0);
+    }
+
+    public function recordSpend(?int $userId, float $usd): void
+    {
+        if ($userId === null || $userId <= 0 || $usd <= 0) {
+            return;
+        }
+
+        Cache::put($this->spendKey($userId), $this->spendUsed($userId) + $usd, 172800);
+    }
+
+    private function spendKey(int $userId): string
+    {
+        return 'ai:spend:day:'.$userId.':'.now()->format('Y-m-d');
     }
 
     public function record(int $userId): void
@@ -94,23 +128,38 @@ class AiQuotaService
     /**
      * Get all current quota overrides from the settings table.
      */
-    public function getOverrides(): array
+    public function getOverrides(?int $companyId = null): array
     {
-        $stored = Setting::where('key', 'ai.quota.overrides')->value('value');
+        $companyId ??= (int) CompanyContext::id();
+
+        if ($companyId === 0) {
+            return [];
+        }
+
+        // SettingService JSON-encodes on write and decodes on read. Writing a
+        // raw array straight into the text column caused "Array to string
+        // conversion" and made overrides impossible to save.
+        $stored = $this->settings->get('ai.quota.overrides', [], $companyId);
 
         return is_array($stored) ? $stored : [];
     }
 
     /**
-     * Save quota overrides for one or more roles.
+     * Save quota overrides for one or more roles in the current tenant only.
      */
-    public function saveOverrides(array $overrides): void
+    public function saveOverrides(array $overrides, ?int $companyId = null): void
     {
-        Setting::updateOrCreate(
-            ['key' => 'ai.quota.overrides'],
-            ['value' => $overrides, 'company_id' => null]
-        );
-        Cache::forget('ai:quota:overrides');
+        $companyId ??= (int) CompanyContext::id();
+
+        if ($companyId === 0) {
+            abort(403, 'A tenant context is required for AI quota settings.');
+        }
+
+        $this->settings->set('ai.quota.overrides', $overrides, [
+            'company_id' => $companyId,
+            'group' => 'ai',
+        ]);
+        Cache::forget("ai:quota:overrides:{$companyId}");
     }
 
     /**
@@ -160,6 +209,9 @@ class AiQuotaService
             'weekly_limit' => 0,
             'daily_used' => 0,
             'weekly_used' => 0,
+            'spend_cap_usd' => $this->spendCap(),
+            'spend_used_usd' => 0.0,
+            'spend_remaining_usd' => null,
             'alerts' => [100],
         ];
     }

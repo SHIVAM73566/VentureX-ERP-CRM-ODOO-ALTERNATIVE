@@ -68,7 +68,7 @@ TECH DUE DILIGENCE READY: public GitHub repo available for buyer inspection unde
 ## STEP 3: DATA ROOM (Upload these)
 ```
 - VentureX-ERP-CRM-v1.3.1-Gumroad.zip (full source)
-- All listing .md files from C:/MY_ERP/release/
+- All listing .md files from `release/`
 - Screenshots pack
 - Test results (verified): `php artisan test` — **582 passed, 2195 assertions, 0 failed / 0 errors** (563.53s). Full report: `release/TEST-VERIFICATION-REPORT-v2.7.txt`.
 - Gumroad analytics export (after first sales)

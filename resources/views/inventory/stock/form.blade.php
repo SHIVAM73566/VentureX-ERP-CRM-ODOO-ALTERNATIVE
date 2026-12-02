@@ -11,6 +11,7 @@
                 <div class="grid gap-4 sm:grid-cols-2">
                     <x-form.select label="Product *" name="product_id" :options="$products->pluck('name', 'id')" :value="request('product_id')" required />
                     <x-form.select label="Warehouse *" name="warehouse_id" :options="$warehouses->pluck('name', 'id')" :value="request('warehouse_id')" required />
+                    <x-form.select label="Transfer To Warehouse" name="to_warehouse_id" :options="$warehouses->pluck('name', 'id')" :value="request('to_warehouse_id')" placeholder="— Destination (transfers only) —" />
                     <x-form.select label="Type *" name="type" :options="\App\Models\StockMovement::TYPES" required />
                     <x-form.input label="Quantity *" name="quantity" type="number" step="0.0001" min="0.0001" required />
                     <x-form.input label="Unit Cost" name="unit_cost" type="number" step="0.01" min="0" />

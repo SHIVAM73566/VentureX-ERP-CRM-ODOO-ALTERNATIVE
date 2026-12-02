@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Services\AuditLogger;
+use App\Support\PlatformAdmin;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -42,6 +43,8 @@ class RoleController extends Controller
             'permissions.*' => ['exists:permissions,id'],
         ]);
 
+        abort_if($data['name'] === 'super_admin' && ! app(PlatformAdmin::class)->is(auth()->user()), 403);
+
         $role = Role::create(['name' => $data['name']]);
         $role->syncPermissions($this->permissionModels($data['permissions'] ?? []));
 
@@ -71,6 +74,8 @@ class RoleController extends Controller
             'permissions' => ['nullable', 'array'],
             'permissions.*' => ['exists:permissions,id'],
         ]);
+
+        abort_if($data['name'] === 'super_admin' && $role->name !== 'super_admin' && ! app(PlatformAdmin::class)->is(auth()->user()), 403);
 
         $old = $role->permissions->pluck('id')->all();
         $role->update(['name' => $data['name']]);

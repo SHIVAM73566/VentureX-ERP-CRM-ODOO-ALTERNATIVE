@@ -162,6 +162,11 @@ class AiGateway
 
             $result = $this->callWithFallback($task, $resolved, $system, $user, $temperature, $maxTokens, $providerOverride);
 
+            // Enforce the currency-based daily cap on the next request.
+            if (config('ai.quota.enabled', true)) {
+                $this->quota->recordSpend(auth()->id(), (float) ($result['cost'] ?? 0));
+            }
+
             // Atomically persist usage metadata (never prompts/responses) for the
             // admin dashboard + quotas. Failures are swallowed so a logger hiccup
             // can never break an AI request or the ERP.

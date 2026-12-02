@@ -1,5 +1,6 @@
 @echo off
-cd /d C:\MY_ERP
+setlocal
+cd /d "%~dp0.."
 echo VentureX local Stripe webhook setup
 echo.
 
@@ -8,7 +9,7 @@ powershell -NoProfile -Command "$o = & stripe config --list 2>&1 | Out-String; i
 
 echo.
 echo Checking app Stripe mode (value is never shown)...
-powershell -NoProfile -Command "$c = Get-Content -LiteralPath 'C:\MY_ERP\.env' -Raw; if ($c -match '(?m)^\s*STRIPE_SECRET\s*=\s*(sk|rk)_live_') { Write-Host 'APP_MODE=LIVE' } elseif ($c -match '(?m)^\s*STRIPE_SECRET\s*=\s*(sk|rk)_test_') { Write-Host 'APP_MODE=TEST' } else { Write-Host 'APP_MODE=UNKNOWN' }"
+powershell -NoProfile -Command "$c = Get-Content -LiteralPath '%CD%\.env' -Raw; if ($c -match '(?m)^\s*STRIPE_SECRET\s*=\s*(sk|rk)_live_') { Write-Host 'APP_MODE=LIVE' } elseif ($c -match '(?m)^\s*STRIPE_SECRET\s*=\s*(sk|rk)_test_') { Write-Host 'APP_MODE=TEST' } else { Write-Host 'APP_MODE=UNKNOWN' }"
 
 echo.
 echo Choose SANDBOX / TEST mode for safe local testing.
@@ -17,7 +18,7 @@ stripe switch
 
 echo.
 echo Checking local Laravel server on port 8000...
-powershell -NoProfile -Command "$ok = Test-NetConnection -ComputerName 127.0.0.1 -Port 8000 -InformationLevel Quiet -WarningAction SilentlyContinue; if (-not $ok) { Write-Host 'Starting local server in a new window...'; Start-Process cmd -ArgumentList '/c','cd /d C:\MY_ERP && php artisan serve'; Start-Sleep -Seconds 3 } else { Write-Host 'Local server is already running.' }"
+powershell -NoProfile -Command "$ok = Test-NetConnection -ComputerName 127.0.0.1 -Port 8000 -InformationLevel Quiet -WarningAction SilentlyContinue; if (-not $ok) { Write-Host 'Starting local server in a new window...'; Start-Process cmd -ArgumentList '/c','php artisan serve' -WorkingDirectory '%CD%'; Start-Sleep -Seconds 3 } else { Write-Host 'Local server is already running.' }"
 
 echo.
 echo If APP_MODE=LIVE above, this sandbox listener is for practice events only.
@@ -28,5 +29,3 @@ echo Starting Stripe webhook forwarding with all required events.
 echo Copy the whsec_ value Stripe prints, then run SET-WEBHOOK-SECRET.bat.
 echo.
 stripe listen --forward-to http://127.0.0.1:8000/billing/stripe/webhook --events checkout.session.completed,checkout.session.async_payment_succeeded,invoice.paid,invoice.payment_failed,customer.subscription.updated,customer.subscription.deleted
-echo.
-pause

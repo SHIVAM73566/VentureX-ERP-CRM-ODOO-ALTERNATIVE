@@ -37,7 +37,7 @@ class OpportunityController extends ApiController
             'stage' => 'nullable|string|in:qualification,needs_analysis,proposal,negotiation,won,lost',
             'probability' => 'nullable|numeric|min:0|max:100',
             'expected_close_date' => 'nullable|date',
-            'assigned_to' => 'nullable|exists:users,id',
+            'assigned_to' => ['nullable', $this->companyExists('users')],
             'source' => 'nullable|string|max:100',
             'notes' => 'nullable|string',
             'branch_id' => 'nullable|integer',
@@ -78,7 +78,7 @@ class OpportunityController extends ApiController
             'stage' => 'nullable|string|in:qualification,needs_analysis,proposal,negotiation,won,lost',
             'probability' => 'nullable|numeric|min:0|max:100',
             'expected_close_date' => 'nullable|date',
-            'assigned_to' => 'nullable|exists:users,id',
+            'assigned_to' => ['nullable', $this->companyExists('users')],
             'source' => 'nullable|string|max:100',
             'notes' => 'nullable|string',
         ]);

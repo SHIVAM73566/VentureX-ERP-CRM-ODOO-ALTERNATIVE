@@ -4,22 +4,40 @@ namespace App\Policies;
 
 use App\Models\Company;
 use App\Models\User;
+use App\Support\PlatformAdmin;
 
 class CompanyPolicy
 {
-    use HasModulePermissions;
-
-    protected function module(): string
+    public function viewAny(User $user): bool
     {
-        return 'companies';
+        return app(PlatformAdmin::class)->is($user)
+            || $user->hasPermissionTo('companies.view');
+    }
+
+    public function view(User $user, Company $company): bool
+    {
+        return $this->ownOrPlatform($user, $company) && $user->hasPermissionTo('companies.view');
+    }
+
+    public function create(User $user): bool
+    {
+        return app(PlatformAdmin::class)->is($user);
+    }
+
+    public function update(User $user, Company $company): bool
+    {
+        return $this->ownOrPlatform($user, $company) && $user->hasPermissionTo('companies.edit');
     }
 
     public function delete(User $user, Company $company): bool
     {
-        if ($user->hasRole('super_admin')) {
-            return $user->hasPermissionTo('companies.delete');
-        }
+        return app(PlatformAdmin::class)->is($user)
+            && $user->hasPermissionTo('companies.delete');
+    }
 
-        return false;
+    protected function ownOrPlatform(User $user, Company $company): bool
+    {
+        return app(PlatformAdmin::class)->is($user)
+            || (int) $company->id === (int) $user->company_id;
     }
 }
