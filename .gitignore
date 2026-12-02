@@ -35,6 +35,9 @@ storage/*.key
 /.phpunit.result.cache
 .phpactor.json
 _ide_helper.php
+__pycache__/
+*.pyc
+AUDIT/backups/
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
