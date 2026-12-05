@@ -1,0 +1,91 @@
+﻿
+   PASS  Tests\Unit\ExampleTest
+  Γ£ô that true is true                                                                                            0.08s  
+
+   PASS  Tests\Feature\AdminRolePermissionSyncTest
+  Γ£ô store resolves permission ids before syncing                                                               162.25s  
+  Γ£ô update resolves permission ids before syncing                                                                7.64s  
+
+   PASS  Tests\Feature\AdminTenantIsolationFixTest
+  Γ£ô tenant admin cannot list users from another tenant                                                         179.82s  
+  Γ£ô tenant admin cannot create user in another tenant                                                          160.14s  
+  Γ£ô tenant admin cannot move own user to another tenant                                                        203.39s  
+  Γ£ô tenant admin cannot rewrite global super admin role                                                        779.92s  
+  Γ£ô tenant admin cannot view or modify another company                                                         843.17s  
+  Γ£ô tenant admin cannot access another tenants support ticket                                                  557.75s  
+  Γ£ô tenant admin cannot access another tenants error report                                                    144.19s  
+  Γ£ô tenant admin cannot access another tenants approval request                                                 75.04s  
+  Γ£ô emergency lockdown is tenant scoped                                                                        100.39s  
+  Γ£ô ai quota overrides are tenant scoped                                                                        57.58s  
+  Γ£ô user cannot revoke another users session                                                                    57.32s  
+  Γ£ô quotation conversion is idempotent                                                                          59.97s  
+  Γ£ô payment journal is reversed with a compensating entry                                                       56.42s  
+  Γ£ô support ticket assignment rejects user from another tenant                                                  56.11s  
+  Γ£ô help center hides announcements targeted to other companies                                                 53.16s  
+  Γ£ô stock transfer creates balanced in and out movements                                                        36.31s  
+
+   PASS  Tests\Feature\AgenticEngineTest
+  Γ£ô default rules are seeded idempotently                                                                        3.09s  
+  Γ£ô disabled rule is skipped without writing                                                                     2.41s  
+  Γ£ô cooldown prevents repeat runs                                                                                2.65s  
+  Γ£ô dry run reports changes without writing                                                                      2.49s  
+  Γ£ô overdue invoices are flagged on a real run                                                                   2.84s  
+  Γ£ô low stock rule drafts purchase orders                                                                        2.71s  
+  Γ£ô unowned support tickets are self assigned                                                                    2.48s  
+  Γ£ô onboarding autopilot seeds checklists for recent hires                                                       2.55s  
+  Γ£ô failed transaction is rolled back and recorded                                                               6.26s  
+
+   PASS  Tests\Feature\AiGatewayFeatureTest
+  Γ£ô landing page for guests                                                                                     27.11s  
+  Γ£ô dashboard redirects guests to login                                                                         29.33s  
+  Γ£ô authenticated dashboard and ai pages render                                                                 82.52s  
+  Γ£ô entity show pages render with ai actions                                                                    44.72s  
+  Γ£ô copilot answers local questions without api key                                                             31.73s  
+  Γ£ô copilot returns friendly error when ai unconfigured                                                         37.84s  
+  Γ£ô ai action requires ai permission                                                                            32.00s  
+  Γ£ô ai insights generate returns friendly error when unconfigured                                               41.12s  
+  Γ£ô unauthenticated ai endpoints redirect                                                                       31.48s  
+  Γ£ô decision engine gate only escalates complex high impact tasks                                               29.73s  
+  Γ£ô simple tasks never route to claude                                                                          28.04s  
+  Γ£ô deep supplier analysis routes to nvidia                                                                     50.91s  
+  Γ£ô deep analysis is cached then reused without new api call                                                    29.14s  
+  Γ£ô deep analysis returns local facts when all providers fail                                                   30.22s  
+  Γ£ô negotiation and opportunity analyses route to nvidia                                                        29.47s  
+  Γ£ô executive review and daily priorities route to nvidia                                                       30.93s  
+  Γ£ô strategic copilot question routes to nvidia                                                                 35.01s  
+  Γ£ô provider health tracks failures                                                                             30.48s  
+  Γ£ô complex tasks are config routed to nvidia                                                                   32.37s  
+  Γ£ô fallback provider uses its own model not the company default model                                          25.47s  
+
+   PASS  Tests\Feature\AiProviderAdminFeatureTest
+  Γ£ô guest is redirected to login                                                                                 7.33s  
+  Γ£ô viewer cannot access ai provider admin                                                                       6.22s  
+  Γ£ô admin of another company cannot access this companys rows                                                    5.11s  
+  Γ£ô index page loads and lists stored providers                                                                  9.49s  
+  Γ£ô security page never returns the plaintext key                                                                8.30s  
+  Γ£ô api key is encrypted at rest and never stored in plaintext                                                   5.52s  
+  Γ£ô rate limits are persisted per provider                                                                       4.96s  
+  Γ£ô enable survives a reload and key stays encrypted after disable                                               5.27s  
+  Γ£ô provider can be soft deleted                                                                                 4.61s  
+
+   PASS  Tests\Feature\AiProviderOnboardingTest
+  Γ£ô guest is redirected to login                                                                                 4.14s  
+  Γ£ô non super admin cannot view or write keys                                                                    4.10s  
+  Γ£ô saving a key requires step up authentication                                                                 3.28s  
+  Γ£ô unknown provider is rejected                                                                                 3.70s  
+  Γ£ô settings page shows one card per provider without endpoint fields                                            4.82s  
+  Γ£ô settings page masks stored keys and is not cacheable                                                         3.73s  
+  Γ£ô each provider can be connected with only a key                                                               3.52s  
+  Γ£ô browser supplied endpoints are ignored                                                                       3.47s  
+  Γ£ô model override is limited to the allowed catalogue                                                           3.56s  
+  Γ£ô each provider rejects another vendors key                                                                    3.53s  
+  Γ£ô short keys are rejected                                                                                      3.36s  
+  Γ£ô secret is never flashed back on validation error                                                             3.28s  
+  Γ£ô response and audit log never contain the plaintext key                                                       4.84s  
+  Γ£ô replacing a key rotates the ciphertext                                                                       4.65s  
+  Γ£ô configuration check reports success without echoing the key                                                  5.68s  
+  Γ£ô configuration check without a key returns an error                                                           3.71s  
+  Γ£ô key can be removed and the row is soft deleted                                                               3.50s  
+  Γ£ô removing a missing key returns an error                                                                      3.67s  
+  Γ£ô keys are scoped to the acting company                                                                        3.65s  
+  Γ£ô anthropic adapter uses native messages contract                                                              4.04s  

@@ -40,7 +40,7 @@ VentureX ERP & CRM is a self-hosted Laravel 13 application that brings CRM, sale
 
 This AppSumo release already contains `vendor/` and `public/build`. Do **not** run `composer install`, `npm install` or `npm run build` for a normal install. Those commands are only for developers rebuilding the app from source.
 
-The shortest instructions are in `START-HERE.md` at the root of this ZIP.
+The shortest instructions are in **[START-HERE.md](START-HERE.md)** at the root of this ZIP — remember **3–2–1**: Docker Desktop, the ZIP, 10 minutes; choose a database password and admin login; use Clean Production Mode.
 
 ### Windows with Docker Desktop
 
@@ -152,6 +152,7 @@ For a manual clean install, use `php artisan migrate --force` and optional non-d
 - [User Guide](documentation/USER_GUIDE.md)
 - [Administrator Guide](documentation/ADMIN_GUIDE.md)
 - [Security Guide](documentation/SECURITY.md)
+- [Rust Security Engine — What Improved](docs/RUST-INTEGRATION-SUMMARY.md)
 - [Deployment Guide](documentation/DEPLOYMENT.md)
 - [cPanel Guide](documentation/CPANEL.md)
 - [VPS Guide](documentation/VPS.md)

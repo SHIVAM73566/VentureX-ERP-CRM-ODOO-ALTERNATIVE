@@ -1,0 +1,24 @@
+﻿=== npm audit --omit=dev --audit-level=high ===
+npm_audit_exit=0
+=== python AUDIT/validate_workflows.py ===
+WORKFLOW_YAML_OK=ci.yml
+WORKFLOW_YAML_OK=pages.yml
+WORKFLOW_YAML_OK=security.yml
+ACTION_WORKFLOW_YAML_OK=ci.yml
+ACTION_NAME_LEN=25
+ACTION_DESCRIPTION_LEN=113
+ACTION_RUNS_USING=composite
+ACTION_INPUTS=14
+ACTION_BRANDING=package/blue
+ALL_WORKFLOW_AND_MARKETPLACE_VALIDATIONS_PASSED
+validate_workflows_exit=0
+=== python AUDIT/validate_github.py ===
+Checks executed: 1593
+Errors: 0
+Warnings: 0
+Errors:
+Warnings:
+validate_github_exit=0
+=== actionlint v1.7.12 (main + action repo workflows) ===
+actionlint skipped: binary or workflow files unavailable
+GITHUB_FIX_VERIFICATION_JOB_DONE

@@ -1,0 +1,3 @@
+﻿tar_exit=0
+crt2=C:\Users\chatu\AppData\Local\WinLibsFull\mingw64\x86_64-w64-mingw32\lib\crt2.o
+libkernel32=C:\Users\chatu\AppData\Local\WinLibsFull\mingw64\x86_64-w64-mingw32\lib\libkernel32.a

@@ -24,7 +24,7 @@ CHECKS = 0
 
 SKIP_DIRS = {
     ".git", "vendor", "node_modules", "public", "storage", "bootstrap",
-    "release_dist", "AUDIT",
+    "release_dist", "AUDIT", "target", ".cargo",
 }
 VALID_COLORS = {"white", "yellow", "blue", "green", "orange", "red", "purple", "gray-dark"}
 VALID_ICONS = {

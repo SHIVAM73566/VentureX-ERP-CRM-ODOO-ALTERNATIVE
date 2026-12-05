@@ -1,0 +1,10 @@
+﻿=== cargo clippy --all-targets -- -D warnings ===
+cargo.exe :     Checking venturex-security-engine v0.1.0 (C:\MY_ERP\rust-core)
+At C:\MY_ERP\AUDIT\run_github_fix_verification.ps1:18 char:5
++     & $exe @arguments 2>&1 | Out-File -Append -FilePath $log -Encodin ...
++     ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (    Checking ve..._ERP\rust-core):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.86s
+exit=0

@@ -175,6 +175,12 @@ class UploadSecurityService
     {
         $commands = (array) config('security.upload.scan_commands', []);
 
+        // Hardened Docker/PHP images disable exec. Fail closed rather than
+        // throwing a fatal error during upload.
+        if (! function_exists('exec')) {
+            return ['status' => 'error', 'output' => 'Shell execution is disabled; configure a scanner in an environment that permits it.'];
+        }
+
         foreach ($commands as $template) {
             if (! is_string($template) || substr_count($template, '{file}') !== 1) {
                 continue;
@@ -191,7 +197,11 @@ class UploadSecurityService
             $output = [];
             $exit = 0;
 
-            @exec($command.' 2>&1', $output, $exit);
+            try {
+                @exec($command.' 2>&1', $output, $exit);
+            } catch (\Throwable $e) {
+                return ['status' => 'error', 'output' => 'Scanner could not run.'];
+            }
 
             $text = implode("\n", $output);
 
