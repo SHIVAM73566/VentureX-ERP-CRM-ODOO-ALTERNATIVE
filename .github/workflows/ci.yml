@@ -149,7 +149,7 @@ jobs:
           DB_PASSWORD: venturex
         run: |
           php artisan migrate:fresh --force
-          php artisan test --configuration=phpunit.mysql.xml tests/Feature/CrossTenantIsolationTest.php --no-coverage
+          php vendor/bin/phpunit --configuration=phpunit.mysql.xml tests/Feature/CrossTenantIsolationTest.php --no-coverage
 
       - name: Capture Laravel log on failure
         if: failure()

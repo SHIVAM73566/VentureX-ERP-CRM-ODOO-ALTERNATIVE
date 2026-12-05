@@ -14,8 +14,8 @@ $headers = @{
 }
 
 $body = @{
-    tag_name         = 'v1.3.1'
-    name             = 'VentureX ERP & CRM Deploy v1.3.1'
+    tag_name         = 'v1.3.2'
+    name             = 'VentureX ERP & CRM Deploy v1.3.2'
     draft            = $false
     prerelease       = $false
     make_latest      = 'true'
