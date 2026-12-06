@@ -41,9 +41,16 @@ class StripeBillingSecurityTest extends TestCase
         $this->admin->assignRole('super_admin');
 
         config([
+            // Keep the suite hermetic: never depend on developer or CI .env
+            // values for Stripe return URLs. These hosts must match app.url so
+            // the URL guard accepts them in every environment.
+            'app.url' => 'https://billing.example.test',
             'services.stripe.secret' => 'sk_test_not_a_real_key',
             'services.stripe.webhook_secret' => 'whsec_test_secret',
             'services.stripe.api_base' => 'https://api.stripe.com',
+            'services.stripe.success_url' => 'https://billing.example.test/admin/settings?tab=plan',
+            'services.stripe.cancel_url' => 'https://billing.example.test/admin/settings?tab=plan',
+            'services.stripe.portal_return_url' => 'https://billing.example.test/admin/settings?tab=plan',
             'services.stripe.prices.granular_rbac' => 'price_test_granular',
             'services.stripe.prices.ai_credits' => 'price_test_ai',
         ]);

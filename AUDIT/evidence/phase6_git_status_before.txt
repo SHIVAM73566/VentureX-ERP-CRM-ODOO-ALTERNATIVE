@@ -1,111 +1,56 @@
 ﻿=== MAIN REPO ===
- M .env.example
  M .github/workflows/ci.yml
- M .gitignore
- M AGENTS.md
+ M AUDIT/create_marketplace_release.ps1
+ M AUDIT/evidence/github_fix_verification.txt
  M AUDIT/evidence/github_validation.txt
+ M AUDIT/evidence/phase2_cargo_clippy.txt
+ M AUDIT/evidence/phase2_cargo_test.txt
+ M AUDIT/evidence/phase4_npm_audit_current.json
+ M AUDIT/evidence/phase6_git_status_before.txt
+ M AUDIT/evidence/secret_scan_current.txt
+ M AUDIT/evidence/secret_scan_history.txt
+ M AUDIT/rebuild_release_zips.py
  M AUDIT/validate_github.py
- M app/Http/Controllers/Admin/RoleController.php
- M app/Http/Controllers/Admin/UserController.php
- M config/session.php
- M package-lock.json
+ M release/VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip.sha256
  M release/venturex-deploy-action
-?? AUDIT/PHASE1_SECURITY_AUDIT.md
-?? AUDIT/_exit_probe.php
-?? AUDIT/evidence/_bgping.txt
-?? AUDIT/evidence/_cleanup.txt
-?? AUDIT/evidence/_phptest_default.out
-?? AUDIT/evidence/_phptest_default.out.err
-?? AUDIT/evidence/_phptest_ini.out
-?? AUDIT/evidence/_phptest_ini.out.err
-?? AUDIT/evidence/_phptest_none_ini.out
-?? AUDIT/evidence/_phptest_none_ini.out.err
-?? AUDIT/evidence/_phpunit_debug.txt
-?? AUDIT/evidence/_phpunit_diag.txt
-?? AUDIT/evidence/_phpunit_diag_err.txt
-?? AUDIT/evidence/_phpunit_run.err
-?? AUDIT/evidence/_phpunit_run.out
-?? AUDIT/evidence/_procs.txt
-?? AUDIT/evidence/github_fix_verification.txt
-?? AUDIT/evidence/phase1_composer_audit.txt
-?? AUDIT/evidence/phase1_config_proof.txt
-?? AUDIT/evidence/phase1_npm_audit.json
-?? AUDIT/evidence/phase1_npm_audit_after.json
-?? AUDIT/evidence/phase1_toolchain.txt
-?? AUDIT/evidence/phase2_cargo_clippy.txt
-?? AUDIT/evidence/phase2_cargo_fmt.txt
-?? AUDIT/evidence/phase2_cargo_test.txt
-?? AUDIT/evidence/phase2_gnu_fmt.txt
-?? AUDIT/evidence/phase2_rustup_gnu.txt
-?? AUDIT/evidence/phase2_security_verify.txt
-?? AUDIT/evidence/phase2_vsbuildtools_install.txt
-?? AUDIT/evidence/phase2_winlibs_install.txt
-?? AUDIT/evidence/phase2_winlibs_reextract.txt
-?? AUDIT/evidence/phase4_npm_audit_current.json
-?? AUDIT/evidence/phase4_workflow_validation.txt
-?? AUDIT/evidence/phase6_git_status_before.txt
-?? AUDIT/evidence/phase7_full_test.txt
-?? AUDIT/evidence/phase7_full_test_final.txt
-?? AUDIT/evidence/phase7_secret_scan.txt
-?? AUDIT/finalize_release_and_commit.ps1
-?? AUDIT/rebuild_release_zips.py
-?? AUDIT/run_github_fix_verification.ps1
-?? AUDIT/validate_workflows.py
-?? app/Console/Commands/RustBuildCommand.php
-?? app/Console/Commands/RustKeysCommand.php
-?? app/Console/Commands/SecurityVerifyCommand.php
-?? app/Services/RustSecurityBridge.php
-?? config/hashing.php
-?? config/rust.php
-?? rust-core/Cargo.lock
-?? rust-core/Cargo.toml
-?? rust-core/src/audit.rs
-?? rust-core/src/crypto.rs
-?? rust-core/src/decimal.rs
-?? rust-core/src/lib.rs
-?? rust-core/src/license.rs
-?? rust-core/src/main.rs
-?? rust-core/src/sanitize.rs
-?? rust-core/tests/integration.rs
-?? venturex-composer
-git.exe : warning: in the working copy of 'AUDIT/evidence/github_validation.txt', CRLF will be replaced by LF the next 
-time Git touches it
+?? AUDIT/evidence/phase5_zip_rebuild_final.txt
+?? AUDIT/evidence/phase7_ci_simulation.txt
+?? AUDIT/evidence/phase7_ci_simulation2.txt
+?? AUDIT/fetch_ci_job.ps1
+?? release/VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip.tmp
+git.exe : warning: in the working copy of 'AUDIT/evidence/github_fix_verification.txt', CRLF will be replaced by LF 
+the next time Git touches it
 At C:\MY_ERP\AUDIT\run_github_fix_verification.ps1:92 char:1
 + & git -C $root diff --stat 2>&1 | Out-File -Append -FilePath $statusL ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
- .env.example                                  | 21 ++++++--
- .github/workflows/ci.yml                      | 57 ++++++++++++++++++++-
- .gitignore                                    |  2 +
- AGENTS.md                                     | 72 +++++++++++++++++++++++++++
- AUDIT/evidence/github_validation.txt          |  2 +-
- AUDIT/validate_github.py                      |  2 +-
- app/Http/Controllers/Admin/RoleController.php |  4 ++
- app/Http/Controllers/Admin/UserController.php |  6 +++
- config/session.php                            |  4 +-
- package-lock.json                             |  6 +--
- release/venturex-deploy-action                |  0
- 11 files changed, 164 insertions(+), 12 deletions(-)
-cd3cc2c chore: refresh post-push audit evidence and ignore local artifacts
-=== ACTION REPO ===
- M .github/workflows/ci.yml
- D .github/workflows/static.yml
- M README.md
- M action.yml
-git.exe : warning: in the working copy of '.github/workflows/ci.yml', LF will be replaced by CRLF the next time Git 
+warning: in the working copy of 'AUDIT/evidence/github_validation.txt', CRLF will be replaced by LF the next time Git 
 touches it
-At C:\MY_ERP\AUDIT\run_github_fix_verification.ps1:97 char:1
-+ & git -C $actionRepo diff --stat 2>&1 | Out-File -Append -FilePath $s ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
- .github/workflows/ci.yml     | 117 ++++++++++++++++++++++++++++++++++++++++++-
- .github/workflows/static.yml |  43 ----------------
- README.md                    |   8 +--
- action.yml                   |   4 +-
- 4 files changed, 122 insertions(+), 50 deletions(-)
-bd82d71 docs: replace stale test claim with verified suite result
+warning: in the working copy of 'AUDIT/evidence/phase2_cargo_clippy.txt', CRLF will be replaced by LF the next time 
+Git touches it
+warning: in the working copy of 'AUDIT/evidence/phase2_cargo_test.txt', CRLF will be replaced by LF the next time Git 
+touches it
+warning: in the working copy of 'AUDIT/evidence/phase4_npm_audit_current.json', CRLF will be replaced by LF the next 
+time Git touches it
+warning: in the working copy of 'AUDIT/evidence/phase6_git_status_before.txt', CRLF will be replaced by LF the next 
+time Git touches it
+ .github/workflows/ci.yml                           |   2 +-
+ AUDIT/create_marketplace_release.ps1               |   4 +-
+ AUDIT/evidence/github_fix_verification.txt         |   7 +-
+ AUDIT/evidence/github_validation.txt               |   2 +-
+ AUDIT/evidence/phase2_cargo_clippy.txt             |   5 +-
+ AUDIT/evidence/phase2_cargo_test.txt               |  33 +++---
+ AUDIT/evidence/phase4_npm_audit_current.json       |  56 ++++++++++
+ AUDIT/evidence/phase6_git_status_before.txt        | 121 +++------------------
+ AUDIT/evidence/secret_scan_current.txt             |  56 ++++++----
+ AUDIT/evidence/secret_scan_history.txt             |   2 +-
+ AUDIT/rebuild_release_zips.py                      |   8 ++
+ AUDIT/validate_github.py                           |   2 +-
+ ...ntureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip.sha256 |   2 +-
+ release/venturex-deploy-action                     |   2 +-
+ 14 files changed, 142 insertions(+), 160 deletions(-)
+a95648d fix: make CI billing tests hermetic and force testing env
+=== ACTION REPO ===
+2442231 docs: refresh test stats and publish v1.3.2 tag references

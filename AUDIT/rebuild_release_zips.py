@@ -71,6 +71,10 @@ def allowed(relative: Path) -> bool:
         return False
     if posix.startswith("storage/app/private/") or posix.startswith("storage/framework/"):
         return False
+    if posix.startswith("storage/logs/") and name != ".gitignore":
+        return False
+    if name == ".phpunit.result.cache":
+        return False
     if posix.startswith("rust-core/target/") or posix.startswith("rust-core/.cargo/"):
         return False
     if name == "database.sqlite":
@@ -92,9 +96,13 @@ def allowed_existing(relative: Path) -> bool:
         return False
     if posix.startswith("storage/app/private/"):
         return False
+    if posix.startswith("storage/logs/") and relative.name.lower() != ".gitignore":
+        return False
 
     name = relative.name.lower()
     if name == ".env" or name == "auth.json" or name == "venturex-composer":
+        return False
+    if name == ".phpunit.result.cache":
         return False
     if name.startswith(".env.") and name != ".env.example":
         return False
@@ -252,8 +260,10 @@ def main() -> None:
     results = [rebuild(RELEASE / name, sources) for name in ZIP_NAMES]
 
     checksum_lines = []
-    for path in sorted(RELEASE.glob("*.zip")):
-        checksum_lines.append(f"{sha256_file(path)}  {path.name}\n")
+    for name in ZIP_NAMES:
+        path = RELEASE / name
+        if path.exists():
+            checksum_lines.append(f"{sha256_file(path)}  {path.name}\n")
     (RELEASE / "SHA256SUMS.txt").write_text("".join(checksum_lines), encoding="utf-8", newline="\n")
 
     for result in results:
