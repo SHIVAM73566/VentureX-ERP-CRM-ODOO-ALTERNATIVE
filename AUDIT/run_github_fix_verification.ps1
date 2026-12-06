@@ -43,8 +43,21 @@ Remove-Item $ghLog -ErrorAction SilentlyContinue
 
 Write-Step 'npm audit --omit=dev --audit-level=high' $ghLog
 Push-Location $root
-& npm audit --omit=dev --audit-level=high --json 2>&1 | Out-File -Append -FilePath (Join-Path $evidence 'phase4_npm_audit_current.json') -Encoding utf8
-"npm_audit_exit=$LASTEXITCODE" | Out-File -Append -FilePath $ghLog -Encoding utf8
+$npmJson = Join-Path $evidence 'phase4_npm_audit_current.json'
+Remove-Item $npmJson -ErrorAction SilentlyContinue
+$npmExit = 1
+for ($attempt = 1; $attempt -le 4; $attempt++) {
+    & npm audit --omit=dev --audit-level=high --json *> $npmJson
+    $npmExit = $LASTEXITCODE
+    $parsed = $false
+    try {
+        $audit = Get-Content $npmJson -Raw | ConvertFrom-Json
+        $parsed = ($null -ne $audit.metadata)
+    } catch { $parsed = $false }
+    if ($npmExit -eq 0 -and $parsed) { break }
+    Start-Sleep -Seconds 3
+}
+"npm_audit_exit=$npmExit" | Out-File -Append -FilePath $ghLog -Encoding utf8
 Pop-Location
 
 Write-Step 'python AUDIT/validate_workflows.py' $ghLog
