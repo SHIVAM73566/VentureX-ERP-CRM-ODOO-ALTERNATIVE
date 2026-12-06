@@ -1,0 +1,29 @@
+﻿=== npm audit --omit=dev --audit-level=high ===
+npm_audit_exit=1
+=== python AUDIT/validate_workflows.py ===
+WORKFLOW_YAML_OK=ci.yml
+WORKFLOW_YAML_OK=pages.yml
+WORKFLOW_YAML_OK=security.yml
+ACTION_WORKFLOW_YAML_OK=ci.yml
+ACTION_NAME_LEN=25
+ACTION_DESCRIPTION_LEN=113
+ACTION_RUNS_USING=composite
+ACTION_INPUTS=14
+ACTION_BRANDING=package/blue
+ALL_WORKFLOW_AND_MARKETPLACE_VALIDATIONS_PASSED
+validate_workflows_exit=0
+=== python AUDIT/validate_github.py ===
+Checks executed: 1382
+Errors: 0
+Warnings: 0
+Errors:
+Warnings:
+validate_github_exit=0
+=== actionlint v1.7.12 (main + action repo workflows) ===
+actionlint_exit=0
+GITHUB_FIX_VERIFICATION_JOB_DONE
+
+=== npm audit retry (transient npm 400 endpoint error resolved) ===
+npm_audit_exit=0
+NPM_VULNERABILITIES_TOTAL=0 (per phase4_npm_audit_current.json)
+

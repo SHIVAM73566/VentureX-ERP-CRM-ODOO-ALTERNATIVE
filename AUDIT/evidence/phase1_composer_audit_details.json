@@ -1,0 +1,352 @@
+﻿{
+    "advisories": {
+        "laravel/framework": [
+            {
+                "advisoryId": "PKSA-7567-ypy7-f3yn",
+                "packageName": "laravel/framework",
+                "affectedVersions": ">=13.0.0,<13.44.1|<12.74.0",
+                "title": "Laravel: Numeric validation can exhaust resources via extreme exponent input",
+                "cve": "CVE-2026-142610",
+                "link": "https://github.com/advisories/GHSA-c25c-x5r7-2v5m",
+                "reportedAt": "2026-12-04T00:07:19+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-c25c-x5r7-2v5m"
+                    }
+                ],
+                "severity": "high"
+            },
+            {
+                "advisoryId": "PKSA-sr9t-nhyt-2gqs",
+                "packageName": "laravel/framework",
+                "affectedVersions": "<12.73.0|>=13.0.0,<13.43.0",
+                "title": "Laravel: Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values",
+                "cve": "CVE-2026-142637",
+                "link": "https://github.com/advisories/GHSA-ch34-gjmh-c4hp",
+                "reportedAt": "2026-12-03T23:00:40+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-ch34-gjmh-c4hp"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-16fm-tg19-kz9f",
+                "packageName": "laravel/framework",
+                "affectedVersions": "<12.73.0|>=13.0.0,<13.43.0",
+                "title": "Laravel: Quadratic regex backtracking in the decimal validation rule can cause denial of service",
+                "cve": "CVE-2026-142644",
+                "link": "https://github.com/advisories/GHSA-h84h-g58v-xg2h",
+                "reportedAt": "2026-12-03T21:08:03+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-h84h-g58v-xg2h"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-nrwf-drgv-dtyn",
+                "packageName": "laravel/framework",
+                "affectedVersions": "<12.73.0|>=13.0.0,<13.43.0",
+                "title": "Laravel: Validation exists rule can be bypassed with integer or boolean input on MySQL/MariaDB",
+                "cve": "CVE-2026-142643",
+                "link": "https://github.com/advisories/GHSA-wwq3-m3j5-wv66",
+                "reportedAt": "2026-12-03T18:54:21+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-wwq3-m3j5-wv66"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-6gnv-zb3x-x4nv",
+                "packageName": "laravel/framework",
+                "affectedVersions": "<12.72.0|>=13.0.0,<13.43.0",
+                "title": " Laravel: Nested sometimes validation rules skipped when value is __missing__",
+                "cve": "CVE-2026-142624",
+                "link": "https://github.com/advisories/GHSA-f3ph-5p6j-34xr",
+                "reportedAt": "2026-12-03T18:53:55+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-f3ph-5p6j-34xr"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-zqv1-wb2k-m778",
+                "packageName": "laravel/framework",
+                "affectedVersions": ">=13.0.0,<13.43.0|<12.73.0",
+                "title": "Laravel: Unbounded $ref chain resolution in Illuminate\\JsonSchema\\Deserializer allows denial of service",
+                "cve": "CVE-2026-142623",
+                "link": "https://github.com/advisories/GHSA-cgwv-q695-mj8g",
+                "reportedAt": "2026-12-03T18:53:09+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-cgwv-q695-mj8g"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-c3qv-pyjx-rn63",
+                "packageName": "laravel/framework",
+                "affectedVersions": "<12.73.0|>=13.0.0,<13.43.0",
+                "title": "Laravel: XSS via unescaped Stringable values in Blade component attribute bag",
+                "cve": "CVE-2026-142642",
+                "link": "https://github.com/advisories/GHSA-hv67-wfqj-w9xv",
+                "reportedAt": "2026-12-03T18:52:18+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-hv67-wfqj-w9xv"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-4zx3-v5y3-4kd2",
+                "packageName": "laravel/framework",
+                "affectedVersions": "<12.73.0|>=13.0.0,<13.43.0",
+                "title": "Laravel: File validation bypass via empty input field colliding with an upload in Request::all()",
+                "cve": "CVE-2026-142641",
+                "link": "https://github.com/advisories/GHSA-hxc4-wvjf-r59p",
+                "reportedAt": "2026-12-03T18:50:55+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-hxc4-wvjf-r59p"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-3x2y-3rbt-8qtd",
+                "packageName": "laravel/framework",
+                "affectedVersions": "<12.73.0|>=13.0.0,<13.43.0",
+                "title": "Laravel: Unescaped bound attributes on Blade dynamic components that resolve to class-based components",
+                "cve": "CVE-2026-142638",
+                "link": "https://github.com/advisories/GHSA-9966-43cq-4mpr",
+                "reportedAt": "2026-12-03T18:45:06+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-9966-43cq-4mpr"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-xggw-63vc-6cjz",
+                "packageName": "laravel/framework",
+                "affectedVersions": ">=13.0.0,<13.43.0|<12.72.0",
+                "title": "Laravel: Denial of service in email validation via oversized Unicode domains",
+                "cve": "CVE-2026-142625",
+                "link": "https://github.com/advisories/GHSA-cvfq-f547-rv2g",
+                "reportedAt": "2026-12-03T18:20:42+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-cvfq-f547-rv2g"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-2jm5-zg8t-gmsk",
+                "packageName": "laravel/framework",
+                "affectedVersions": "<12.73.0|>=13.0.0,<13.43.0",
+                "title": "Laravel: IP Spoofing via Host Header in TrustProxies Middleware Forge/Vapor Auto-Detection",
+                "cve": "CVE-2026-142635",
+                "link": "https://github.com/advisories/GHSA-559m-v249-7qw2",
+                "reportedAt": "2026-12-03T18:17:54+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-559m-v249-7qw2"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-zz6c-99qn-3hnd",
+                "packageName": "laravel/framework",
+                "affectedVersions": "<12.73.0|>=13.0.0,<13.43.0",
+                "title": "Laravel: Markdown secured encoding bypassed when Blade views are cached",
+                "cve": "CVE-2026-142626",
+                "link": "https://github.com/advisories/GHSA-5xc4-gpwg-p8wq",
+                "reportedAt": "2026-12-03T18:16:35+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-5xc4-gpwg-p8wq"
+                    }
+                ],
+                "severity": "low"
+            },
+            {
+                "advisoryId": "PKSA-qvhs-ry2j-51w5",
+                "packageName": "laravel/framework",
+                "affectedVersions": "<12.73.0|>=13.0.0,<13.43.0",
+                "title": "Laravel: Eloquent mass-assignment guard bypass via attribute-name normalization mismatch",
+                "cve": "CVE-2026-142634",
+                "link": "https://github.com/advisories/GHSA-6pxv-c29g-cc5h",
+                "reportedAt": "2026-12-03T18:09:33+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-6pxv-c29g-cc5h"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-ttj4-387d-f4dg",
+                "packageName": "laravel/framework",
+                "affectedVersions": ">=13.0.0,<13.41.0|<12.72.0",
+                "title": "Laravel: Temporary signed URL expiration bypass",
+                "cve": "CVE-2026-142645",
+                "link": "https://github.com/advisories/GHSA-v5ch-g375-82r6",
+                "reportedAt": "2026-12-03T18:06:34+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-v5ch-g375-82r6"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-z7tc-rpn4-1cc2",
+                "packageName": "laravel/framework",
+                "affectedVersions": ">=13.0.0,<13.41.0|<12.72.0",
+                "title": "Laravel: Temporary signed URL expiration bypass via unencoded numeric-keyed route parameters",
+                "cve": "CVE-2026-142647",
+                "link": "https://github.com/advisories/GHSA-6rv8-qj5v-p8ch",
+                "reportedAt": "2026-12-03T18:00:58+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-6rv8-qj5v-p8ch"
+                    }
+                ],
+                "severity": "medium"
+            },
+            {
+                "advisoryId": "PKSA-nbbk-znnv-3y2b",
+                "packageName": "laravel/framework",
+                "affectedVersions": "<12.73.0|>=13.0.0,<13.43.0",
+                "title": "Laravel: Empty array key validation bypass",
+                "cve": "CVE-2026-142611",
+                "link": "https://github.com/advisories/GHSA-cq3g-fj94-c8p3",
+                "reportedAt": "2026-12-03T00:16:13+00:00",
+                "sources": [
+                    {
+                        "name": "GitHub",
+                        "remoteId": "GHSA-cq3g-fj94-c8p3"
+                    }
+                ],
+                "severity": "medium"
+            }
+        ],
+        "symfony/http-kernel": [
+            {
+                "advisoryId": "PKSA-k1tg-4k6j-w4xf",
+                "packageName": "symfony/http-kernel",
+                "affectedVersions": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.51|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-133743: Inline Fragments Let Untrusted Forwarded Headers Change the URLs of asset() and absolute_url(): Incomplete Fix for CVE-2026-123339",
+                "cve": "CVE-2026-133743",
+                "link": "https://symfony.com/cve-2026-133743",
+                "reportedAt": "2026-11-25T09:12:09+00:00",
+                "sources": [
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/http-kernel/CVE-2026-133743.yaml"
+                    }
+                ],
+                "severity": null
+            }
+        ],
+        "symfony/mailer": [
+            {
+                "advisoryId": "PKSA-vqxj-j8fm-1q3k",
+                "packageName": "symfony/mailer",
+                "affectedVersions": ">=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-133751: Mailer's require_tls Can Be Bypassed by a Man in the Middle",
+                "cve": "CVE-2026-133751",
+                "link": "https://symfony.com/cve-2026-133751",
+                "reportedAt": "2026-11-25T09:22:46+00:00",
+                "sources": [
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/mailer/CVE-2026-133751.yaml"
+                    }
+                ],
+                "severity": null
+            },
+            {
+                "advisoryId": "PKSA-9r8k-3vgs-8f3v",
+                "packageName": "symfony/mailer",
+                "affectedVersions": ">=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-133755: Mailer Trusts Replies That a Man in the Middle Injects Right After STARTTLS",
+                "cve": "CVE-2026-133755",
+                "link": "https://symfony.com/cve-2026-133755",
+                "reportedAt": "2026-11-25T09:22:46+00:00",
+                "sources": [
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/mailer/CVE-2026-133755.yaml"
+                    }
+                ],
+                "severity": null
+            }
+        ],
+        "symfony/routing": [
+            {
+                "advisoryId": "PKSA-pbtx-4qgh-mmkh",
+                "packageName": "symfony/routing",
+                "affectedVersions": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.51|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-133746: UrlGenerator Can Still Generate URLs to Another Host: Incomplete Fix for CVE-2026-45065",
+                "cve": "CVE-2026-133746",
+                "link": "https://symfony.com/cve-2026-133746",
+                "reportedAt": "2026-11-25T09:12:09+00:00",
+                "sources": [
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/routing/CVE-2026-133746.yaml"
+                    }
+                ],
+                "severity": null
+            },
+            {
+                "advisoryId": "PKSA-2vy6-qchn-f13r",
+                "packageName": "symfony/routing",
+                "affectedVersions": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.51|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.24|>=8.0.0,<8.1.0|>=8.1.0,<8.1.12",
+                "title": "CVE-2026-133754: UrlGenerator Lets Host Placeholder Values Send Generated URLs to Another Host",
+                "cve": "CVE-2026-133754",
+                "link": "https://symfony.com/cve-2026-133754",
+                "reportedAt": "2026-11-25T09:12:09+00:00",
+                "sources": [
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "symfony/routing/CVE-2026-133754.yaml"
+                    }
+                ],
+                "severity": null
+            }
+        ]
+    },
+    "abandoned": [],
+    "filter": [],
+    "cooldown": []
+}
+audit_details_exit=1

@@ -105,7 +105,16 @@ return [
     */
     'upload' => [
         'max_size_kb' => (int) env('SECURITY_UPLOAD_MAX_KB', 10240),
-        'scan_required' => true,
+        'scan_required' => (bool) env('SECURITY_UPLOAD_SCAN_REQUIRED', true),
+        // Pipe-separated scanner templates. Each template must contain exactly
+        // one {file} placeholder, for example:
+        // SECURITY_UPLOAD_SCAN_COMMANDS="clamdscan --no-summary {file}"
+        // Leave empty to fail closed: uploads are quarantined until a scanner
+        // is configured. See .env.example for the ClamAV example.
+        'scan_commands' => array_values(array_filter(array_map(
+            'trim',
+            explode('|', (string) env('SECURITY_UPLOAD_SCAN_COMMANDS', ''))
+        ))),
         // Blocked executable/script extensions regardless of MIME.
         'blocked_extensions' => [
             'php', 'php3', 'php4', 'php5', 'php7', 'phtml', 'phar', 'cgi', 'pl', 'py', 'pyc',

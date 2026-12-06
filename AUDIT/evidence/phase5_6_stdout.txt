@@ -1,0 +1,30 @@
+﻿powershell.exe : git.exe : fatal: Unable to create 'C:/MY_ERP/.git/index.lock': File exists.
+At line:1 char:1
++ & powershell -NoProfile -ExecutionPolicy Bypass -File 'C:\MY_ERP\AUDI ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (git.exe : fatal...': File exists.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+At C:\MY_ERP\AUDIT\finalize_release_and_commit.ps1:16 char:9
++         & $exe @arguments 2>&1 | Out-File -Append -FilePath $log -Enc ...
++         ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: Unable t...': File exists.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+finalize_wrapper_exit=1
+powershell.exe : git.exe : warning: in the working copy of 'AUDIT/evidence/github_validation.txt', CRLF will be 
+replaced by LF the next 
+At line:1 char:1
++ & powershell -NoProfile -ExecutionPolicy Bypass -File 'C:\MY_ERP\AUDI ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (git.exe : warni...by LF the next :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+time Git touches it
+At C:\MY_ERP\AUDIT\resume_finalize.ps1:15 char:9
++         & $exe @arguments 2>&1 | Out-File -Append -FilePath $log -Enc ...
++         ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+resume_wrapper_exit=1
