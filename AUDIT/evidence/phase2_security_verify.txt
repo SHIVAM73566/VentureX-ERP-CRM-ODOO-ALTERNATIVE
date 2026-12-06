@@ -1,0 +1,16 @@
+﻿+------------------------------------+--------+
+| Check                              | Result |
++------------------------------------+--------+
+| engine-health                      | PASS   |
+| rsa4096-aes256gcm-roundtrip        | PASS   |
+| envelope-has-wrapped-key-and-nonce | PASS   |
+| aes-gcm-tamper-detected            | PASS   |
+| audit-chain-valid                  | PASS   |
+| audit-tamper-detected              | PASS   |
+| csv-formula-injection-blocked      | PASS   |
+| exact-decimal-ledger               | PASS   |
++------------------------------------+--------+
+All cryptographic and financial verification checks passed.
+security_verify_exit=0
+{"tool":"pint","result":"fail","files":[{"path":"AUDIT\\_exit_probe.php","fixers":["blank_line_after_opening_tag","line_ending"]}]}
+pint_exit=1
