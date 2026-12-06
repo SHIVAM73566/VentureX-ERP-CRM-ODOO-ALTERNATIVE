@@ -1,0 +1,117 @@
+﻿php.exe : Loading composer repositories with package information
+At line:3 char:1
++ & php 'C:\MY_ERP\venturex-composer' update laravel/framework symfony/ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Loading compose...age information:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Updating dependencies
+Lock file operations: 1 install, 32 updates, 1 removal
+  - Removing symfony/polyfill-uuid (v1.43.0)
+  - Upgrading egulias/email-validator (4.0.4 => 4.0.5)
+  - Upgrading guzzlehttp/guzzle (8.3.1 => 8.6.2)
+  - Upgrading guzzlehttp/promises (3.1.0 => 3.2.0)
+  - Upgrading guzzlehttp/psr7 (3.2.0 => 3.6.0)
+  - Upgrading laravel/framework (v13.40.0 => v13.45.0)
+  - Upgrading laravel/prompts (v0.3.26 => v0.3.28)
+  - Upgrading laravel/serializable-closure (v2.1.0 => v2.2.0)
+  - Upgrading league/commonmark (2.10.7 => 2.10.11)
+  - Upgrading league/uri (7.10.0 => 7.10.1)
+  - Upgrading league/uri-interfaces (7.10.0 => 7.10.1)
+  - Upgrading monolog/monolog (3.12.1 => 3.13.0)
+  - Upgrading nesbot/carbon (3.15.1 => 3.15.2)
+  - Upgrading nunomaduro/termwind (v2.4.0 => v2.4.1)
+  - Upgrading ramsey/uuid (4.9.4 => 4.10.0)
+  - Upgrading symfony/clock (v8.1.9 => v8.2.0)
+  - Upgrading symfony/console (v8.1.11 => v8.2.0)
+  - Upgrading symfony/css-selector (v8.1.10 => v8.2.0)
+  - Upgrading symfony/error-handler (v8.1.10 => v8.2.0)
+  - Upgrading symfony/event-dispatcher (v8.1.5 => v8.2.0)
+  - Upgrading symfony/finder (v8.1.11 => v8.2.0)
+  - Upgrading symfony/http-foundation (v8.1.11 => v8.2.0)
+  - Upgrading symfony/http-kernel (v8.1.11 => v8.2.0)
+  - Upgrading symfony/mailer (v8.1.10 => v8.2.0)
+  - Upgrading symfony/mime (v8.1.10 => v8.2.0)
+  - Locking symfony/polyfill-deepclone (v1.43.2)
+  - Upgrading symfony/polyfill-php85 (v1.43.0 => v1.44.0)
+  - Upgrading symfony/process (v8.1.10 => v8.2.0)
+  - Upgrading symfony/routing (v8.1.11 => v8.2.0)
+  - Upgrading symfony/string (v8.1.10 => v8.2.0)
+  - Upgrading symfony/translation (v8.1.11 => v8.2.0)
+  - Upgrading symfony/uid (v8.1.9 => v8.2.0)
+  - Upgrading symfony/var-dumper (v8.1.10 => v8.2.0)
+  - Upgrading vlucas/phpdotenv (v5.8.0 => v5.8.1)
+Writing lock file
+Installing dependencies from lock file (including require-dev)
+Package operations: 1 install, 32 updates, 1 removal
+  - Downloading vlucas/phpdotenv (v5.8.1)
+  - Downloading symfony/var-dumper (v8.2.0)
+  - Downloading symfony/uid (v8.2.0)
+  - Downloading symfony/routing (v8.2.0)
+  - Downloading symfony/process (v8.2.0)
+  - Downloading symfony/polyfill-php85 (v1.44.0)
+  - Downloading symfony/mime (v8.2.0)
+  - Downloading symfony/event-dispatcher (v8.2.0)
+  - Downloading egulias/email-validator (4.0.5)
+  - Downloading symfony/mailer (v8.2.0)
+  - Downloading symfony/polyfill-deepclone (v1.43.2)
+  - Downloading symfony/http-foundation (v8.2.0)
+  - Downloading symfony/error-handler (v8.2.0)
+  - Downloading symfony/http-kernel (v8.2.0)
+  - Downloading symfony/finder (v8.2.0)
+  - Downloading symfony/string (v8.2.0)
+  - Downloading symfony/console (v8.2.0)
+  - Downloading ramsey/uuid (4.10.0)
+  - Downloading nunomaduro/termwind (v2.4.1)
+  - Downloading symfony/translation (v8.2.0)
+  - Downloading symfony/clock (v8.2.0)
+  - Downloading nesbot/carbon (3.15.2)
+  - Downloading monolog/monolog (3.13.0)
+  - Downloading league/uri-interfaces (7.10.1)
+  - Downloading league/uri (7.10.1)
+  - Downloading league/commonmark (2.10.11)
+  - Downloading laravel/serializable-closure (v2.2.0)
+  - Downloading laravel/prompts (v0.3.28)
+  - Downloading guzzlehttp/psr7 (3.6.0)
+  - Downloading guzzlehttp/promises (3.2.0)
+  - Downloading guzzlehttp/guzzle (8.6.2)
+  - Downloading laravel/framework (v13.45.0)
+  - Removing symfony/polyfill-uuid (v1.43.0)
+  - Upgrading vlucas/phpdotenv (v5.8.0 => v5.8.1): Extracting archive
+  - Upgrading symfony/css-selector (v8.1.10 => v8.2.0): Extracting archive
+  - Upgrading symfony/var-dumper (v8.1.10 => v8.2.0): Extracting archive
+  - Upgrading symfony/uid (v8.1.9 => v8.2.0): Extracting archive
+  - Upgrading symfony/routing (v8.1.11 => v8.2.0): Extracting archive
+  - Upgrading symfony/process (v8.1.10 => v8.2.0): Extracting archive
+  - Upgrading symfony/polyfill-php85 (v1.43.0 => v1.44.0): Extracting archive
+  - Upgrading symfony/mime (v8.1.10 => v8.2.0): Extracting archive
+  - Upgrading symfony/event-dispatcher (v8.1.5 => v8.2.0): Extracting archive
+  - Upgrading egulias/email-validator (4.0.4 => 4.0.5): Extracting archive
+  - Upgrading symfony/mailer (v8.1.10 => v8.2.0): Extracting archive
+  - Installing symfony/polyfill-deepclone (v1.43.2): Extracting archive
+  - Upgrading symfony/http-foundation (v8.1.11 => v8.2.0): Extracting archive
+  - Upgrading symfony/error-handler (v8.1.10 => v8.2.0): Extracting archive
+  - Upgrading symfony/http-kernel (v8.1.11 => v8.2.0): Extracting archive
+  - Upgrading symfony/finder (v8.1.11 => v8.2.0): Extracting archive
+  - Upgrading symfony/string (v8.1.10 => v8.2.0): Extracting archive
+  - Upgrading symfony/console (v8.1.11 => v8.2.0): Extracting archive
+  - Upgrading ramsey/uuid (4.9.4 => 4.10.0): Extracting archive
+  - Upgrading nunomaduro/termwind (v2.4.0 => v2.4.1): Extracting archive
+  - Upgrading symfony/translation (v8.1.11 => v8.2.0): Extracting archive
+  - Upgrading symfony/clock (v8.1.9 => v8.2.0): Extracting archive
+  - Upgrading nesbot/carbon (3.15.1 => 3.15.2): Extracting archive
+  - Upgrading monolog/monolog (3.12.1 => 3.13.0): Extracting archive
+  - Upgrading league/uri-interfaces (7.10.0 => 7.10.1): Extracting archive
+  - Upgrading league/uri (7.10.0 => 7.10.1): Extracting archive
+  - Upgrading league/commonmark (2.10.7 => 2.10.11): Extracting archive
+  - Upgrading laravel/serializable-closure (v2.1.0 => v2.2.0): Extracting archive
+  - Upgrading laravel/prompts (v0.3.26 => v0.3.28): Extracting archive
+  - Upgrading guzzlehttp/psr7 (3.2.0 => 3.6.0): Extracting archive
+  - Upgrading guzzlehttp/promises (3.1.0 => 3.2.0): Extracting archive
+  - Upgrading guzzlehttp/guzzle (8.3.1 => 8.6.2): Extracting archive
+  - Upgrading laravel/framework (v13.40.0 => v13.45.0): Extracting archive
+1 package suggestions were added by new dependencies, use `composer suggest` to see details.
+Generating optimized autoload files
+composer_update_exit=-1
+No security vulnerability advisories found.
+composer_audit_after_exit=0

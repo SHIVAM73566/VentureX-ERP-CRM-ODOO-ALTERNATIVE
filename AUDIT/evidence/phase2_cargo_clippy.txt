@@ -1,0 +1,9 @@
+﻿=== cargo clippy --all-targets -- -D warnings ===
+cargo.exe :     Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.37s
+At C:\MY_ERP\AUDIT\run_github_fix_verification.ps1:18 char:5
++     & $exe @arguments 2>&1 | Out-File -Append -FilePath $log -Encodin ...
++     ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (    Finished `d...get(s) in 9.37s:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+exit=0

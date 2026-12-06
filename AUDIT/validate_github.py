@@ -24,7 +24,7 @@ CHECKS = 0
 
 SKIP_DIRS = {
     ".git", "vendor", "node_modules", "public", "storage", "bootstrap",
-    "release_dist", "AUDIT",
+    "release_dist", "AUDIT", "target", ".cargo",
 }
 VALID_COLORS = {"white", "yellow", "blue", "green", "orange", "red", "purple", "gray-dark"}
 VALID_ICONS = {
@@ -174,7 +174,7 @@ def validate_action_repo_details() -> None:
             f"Action README missing required input '{name}'",
         )
 
-    check("venturex-deploy-action@v1.3.0" in readme, "Action README must use the published v1.3.0 tag")
+    check("venturex-deploy-action@v1.3.2" in readme, "Action README must use the published v1.3.2 tag")
     check(
         re.search(r"venturex-deploy-action@v1(?![.\w])", readme) is None,
         "Action README still references non-existent floating @v1 tag",

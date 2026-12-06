@@ -255,10 +255,15 @@ class SystemHealthController extends Controller
             'Node.js / NPM',
             'build',
             'Checks if Node.js and npm are available for frontend builds',
-            fn () => [
-                'value' => trim(shell_exec('node --version 2>&1') ?: 'Not found'),
-                'detail' => 'npm: '.trim(shell_exec('npm --version 2>&1') ?: 'Not found'),
-            ],
+            fn () => $this->canRunShellCommands()
+                ? [
+                    'value' => trim(shell_exec('node --version 2>&1') ?: 'Not found'),
+                    'detail' => 'npm: '.trim(shell_exec('npm --version 2>&1') ?: 'Not found'),
+                ]
+                : [
+                    'value' => 'Not checked',
+                    'detail' => 'Shell functions are disabled; Node.js is only required for source builds.',
+                ],
         );
 
         $checks[] = $this->check(
@@ -332,10 +337,15 @@ class SystemHealthController extends Controller
             'Queue Workers',
             'queue',
             'Checks if any queue workers are currently running',
-            fn () => [
-                'value' => $this->getQueueWorkerCount().' workers',
-                'detail' => 'php artisan queue:work',
-            ],
+            fn () => $this->canRunShellCommands()
+                ? [
+                    'value' => $this->getQueueWorkerCount().' workers',
+                    'detail' => 'php artisan queue:work',
+                ]
+                : [
+                    'value' => 'Not checked',
+                    'detail' => 'Shell functions are disabled; monitor workers with Supervisor or systemd.',
+                ],
         );
 
         $checks[] = $this->check(
@@ -435,29 +445,41 @@ class SystemHealthController extends Controller
         }
     }
 
+    /** True when PHP is allowed to spawn processes (disabled in hardened Docker images). */
+    private function canRunShellCommands(): bool
+    {
+        return function_exists('shell_exec');
+    }
+
     private function getServerUptime(): string
     {
         try {
-            $output = shell_exec('uptime -p 2>&1');
-            if ($output && ! str_contains($output, 'not found')) {
-                return trim($output);
-            }
-
-            if (PHP_OS_FAMILY === 'Windows') {
-                $output = shell_exec('net stats workstation 2>&1');
-                if (preg_match('/since\s+(.+)/i', $output ?? '', $m)) {
-                    return trim($m[1]);
+            if ($this->canRunShellCommands()) {
+                $output = shell_exec('uptime -p 2>&1');
+                if ($output && ! str_contains($output, 'not found')) {
+                    return trim($output);
                 }
 
-                return 'N/A (Windows)';
+                if (PHP_OS_FAMILY === 'Windows') {
+                    $output = shell_exec('net stats workstation 2>&1');
+                    if (preg_match('/since\s+(.+)/i', $output ?? '', $m)) {
+                        return trim($m[1]);
+                    }
+
+                    return 'N/A (Windows)';
+                }
             }
 
-            $uptime = (int) file_get_contents('/proc/uptime');
-            $days = floor($uptime / 86400);
-            $hours = floor(($uptime % 86400) / 3600);
-            $mins = floor(($uptime % 3600) / 60);
+            if (@is_readable('/proc/uptime')) {
+                $uptime = (int) file_get_contents('/proc/uptime');
+                $days = floor($uptime / 86400);
+                $hours = floor(($uptime % 86400) / 3600);
+                $mins = floor(($uptime % 3600) / 60);
 
-            return "{$days}d {$hours}h {$mins}m";
+                return "{$days}d {$hours}h {$mins}m";
+            }
+
+            return 'N/A';
         } catch (\Throwable $e) {
             return 'N/A';
         }
@@ -466,6 +488,10 @@ class SystemHealthController extends Controller
     private function getQueueWorkerCount(): int
     {
         try {
+            if (! $this->canRunShellCommands()) {
+                return 0;
+            }
+
             if (PHP_OS_FAMILY === 'Windows') {
                 $output = shell_exec('tasklist /FI "IMAGENAME eq php.exe" /V /FO CSV 2>&1');
                 $lines = array_filter(explode("\n", $output ?? ''), fn ($l) => str_contains($l, 'queue:work'));
