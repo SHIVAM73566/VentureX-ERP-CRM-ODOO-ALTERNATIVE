@@ -3,7 +3,9 @@
 namespace App\Services;
 
 use App\Models\AuditLog;
+use App\Services\Security\AuditChain;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class AuditLogger
 {
@@ -42,7 +44,57 @@ class AuditLogger
             report($e);
         }
 
+        if ($log->exists) {
+            static::sealChain($log);
+        }
+
         return $log;
+    }
+
+    /**
+     * Seal the entry into the global tamper-evident hash chain.
+     *
+     * Fail-safe by design: if the engine is unavailable, the lock cannot be
+     * taken, or anything else fails, the row simply stays unsealed. The chain
+     * still links each sealed entry to the previous *sealed* head, so
+     * verification remains contiguous.
+     */
+    protected static function sealChain(AuditLog $log): void
+    {
+        if (! (bool) config('rust.audit_chain_enabled', true)) {
+            return;
+        }
+
+        try {
+            $chain = app(AuditChain::class);
+            if (! $chain->available()) {
+                return;
+            }
+
+            $lock = Cache::lock('venturex:audit-chain', 10);
+
+            $signed = $lock->block(5, function () use ($chain, $log): ?array {
+                $previous = AuditLog::query()
+                    ->whereNotNull('chain_hash')
+                    ->orderByDesc('id')
+                    ->value('chain_hash');
+
+                return $chain->seal($log, is_string($previous) ? $previous : null);
+            });
+
+            if (! is_array($signed)) {
+                return;
+            }
+
+            $log->forceFill([
+                'chain_hash' => $signed['hash'] ?? null,
+                'chain_mac' => $signed['mac'] ?? null,
+                'chain_prev_hash' => $signed['prev_hash'] ?? null,
+            ])->saveQuietly();
+        } catch (\Throwable $e) {
+            // Never let audit-chain sealing break the request.
+            report($e);
+        }
     }
 
     public static function created(Model $record): AuditLog

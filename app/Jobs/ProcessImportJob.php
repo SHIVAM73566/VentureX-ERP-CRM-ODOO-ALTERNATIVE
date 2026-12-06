@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Models\Import;
 use App\Services\Import\ImportProcessor;
+use App\Services\Import\ImportService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -27,7 +28,7 @@ class ProcessImportJob implements ShouldQueue
         protected int $companyId,
     ) {}
 
-    public function handle(ImportProcessor $processor): void
+    public function handle(ImportProcessor $processor, ImportService $imports): void
     {
         try {
             $import = Import::find($this->importId);
@@ -38,7 +39,12 @@ class ProcessImportJob implements ShouldQueue
                 return;
             }
 
-            $result = $processor->execute($import, $this->rows, $this->mappings, $this->companyId);
+            // Defence in depth: rows normally arrive sanitized from
+            // ImportService, but a queued payload is re-checked before it can
+            // reach the import processor.
+            $rows = $imports->sanitizeRows($this->rows);
+
+            $result = $processor->execute($import, $rows, $this->mappings, $this->companyId);
 
             Log::info('ProcessImportJob completed.', [
                 'import_id' => $this->importId,

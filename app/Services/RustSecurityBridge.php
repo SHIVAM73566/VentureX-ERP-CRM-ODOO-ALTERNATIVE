@@ -23,6 +23,7 @@ class RustSecurityBridge
         'sign-audit',
         'verify-audit',
         'verify-license',
+        'verify-detached-ed25519',
         'sanitize-import',
         'calc-ledger',
     ];
@@ -108,6 +109,15 @@ class RustSecurityBridge
     public function verifyLicense(array $payload): array
     {
         return $this->run('verify-license', $payload)['verification'];
+    }
+
+    /**
+     * @param  array{public_key_hex:string, message:string, signature:string}  $payload
+     * @return array{ok:bool, valid:bool}
+     */
+    public function verifyDetachedEd25519(array $payload): array
+    {
+        return $this->run('verify-detached-ed25519', $payload);
     }
 
     public function sanitizeImport(array $request): array

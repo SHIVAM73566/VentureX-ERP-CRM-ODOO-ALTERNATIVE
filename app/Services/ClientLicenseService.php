@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\LicenseToken;
+use App\Services\Security\RustEngine;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -37,16 +38,9 @@ class ClientLicenseService
             return ['ok' => false, 'message' => 'License public key is not in a supported format.'];
         }
 
-        if (! function_exists('sodium_crypto_sign_verify_detached')) {
-            return ['ok' => false, 'message' => 'libsodium (sodium) is required for Ed25519 verification.'];
-        }
-
-        try {
-            $verified = sodium_crypto_sign_verify_detached($sig, $payloadJson, $pubKeyBin);
-        } catch (\Throwable $e) {
-            Log::warning('License token verification error', ['error' => $e->getMessage()]);
-
-            return ['ok' => false, 'message' => 'Token verification failed.'];
+        $verified = $this->verifySignature($pubKeyBin, $payloadB64, $sigB64, $payloadJson, $sig);
+        if ($verified === null) {
+            return ['ok' => false, 'message' => 'Ed25519 verification is unavailable on this server.'];
         }
 
         if (! $verified) {
@@ -179,6 +173,44 @@ class ClientLicenseService
     }
 
     /**
+     * Verify a detached Ed25519 signature with the Rust engine first, then
+     * fall back to libsodium. Returns null when no verifier is available.
+     */
+    private function verifySignature(
+        string $publicKeyBin,
+        string $payloadB64,
+        string $sigB64,
+        string $payloadJson,
+        string $sig,
+    ): ?bool {
+        try {
+            $result = app(RustEngine::class)->verifyDetachedEd25519(
+                bin2hex($publicKeyBin),
+                $payloadB64,
+                $sigB64,
+            );
+
+            if ($result !== null) {
+                return $result;
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Rust license verification error', ['error' => $e->getMessage()]);
+        }
+
+        if (! function_exists('sodium_crypto_sign_verify_detached')) {
+            return null;
+        }
+
+        try {
+            return sodium_crypto_sign_verify_detached($sig, $payloadJson, $publicKeyBin);
+        } catch (\Throwable $e) {
+            Log::warning('License token verification error', ['error' => $e->getMessage()]);
+
+            return null;
+        }
+    }
+
+    /**
      * Ed25519 verification needs exactly 32 raw bytes. SPKI PEM decodes to a
      * DER wrapper whose final 32 bytes are the public key.
      */
@@ -197,13 +229,17 @@ class ClientLicenseService
             $raw = base64_decode($key, true);
         }
 
-        if ($raw === false || strlen($raw) < SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES) {
+        $keyLength = defined('SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES')
+            ? SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES
+            : 32;
+
+        if ($raw === false || strlen($raw) < $keyLength) {
             return null;
         }
 
         // Raw 32-byte keys stay as-is; SPKI/DER wrappers resolve to the tail.
-        $publicKey = substr($raw, -SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES);
+        $publicKey = substr($raw, -$keyLength);
 
-        return strlen($publicKey) === SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES ? $publicKey : null;
+        return strlen($publicKey) === $keyLength ? $publicKey : null;
     }
 }

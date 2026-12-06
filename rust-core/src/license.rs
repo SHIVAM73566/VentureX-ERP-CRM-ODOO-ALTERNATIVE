@@ -279,6 +279,40 @@ pub fn verify_license_ed25519(
     check_claims("ed25519", claims, expected_domain, now, used_nonces)
 }
 
+/// Verify a detached Ed25519 signature over arbitrary message bytes.
+///
+/// `message` and `signature` are base64url (padding optional). This is the
+/// primitive used by application licence tokens that store the payload and
+/// signature separately instead of the combined `vx1e.payload.sig` form.
+pub fn verify_detached_ed25519_b64(
+    public_key_hex: &str,
+    message_b64: &str,
+    signature_b64: &str,
+) -> Result<bool, String> {
+    let public_bytes =
+        hex::decode(public_key_hex).map_err(|_| "invalid Ed25519 public key hex".to_string())?;
+    let public_array: [u8; 32] = public_bytes
+        .try_into()
+        .map_err(|_| "Ed25519 public key must be 32 bytes".to_string())?;
+    let verifying_key = VerifyingKey::from_bytes(&public_array)
+        .map_err(|_| "invalid Ed25519 public key".to_string())?;
+
+    let message = decode_flexible(message_b64)?;
+    let signature_bytes = decode_flexible(signature_b64)?;
+    let signature = EdSignature::from_slice(&signature_bytes)
+        .map_err(|_| "invalid Ed25519 signature".to_string())?;
+
+    Ok(verifying_key.verify(&message, &signature).is_ok())
+}
+
+/// Decode base64url that may or may not carry `=` padding.
+fn decode_flexible(value: &str) -> Result<Vec<u8>, String> {
+    let trimmed = value.trim_end_matches('=');
+    URL_SAFE_NO_PAD
+        .decode(trimmed.as_bytes())
+        .map_err(|_| "invalid base64url segment".to_string())
+}
+
 /// RSA public key fingerprint for licence-authority pinning.
 pub fn rsa_public_fingerprint(public_key_pem: &str) -> Result<String, String> {
     RsaPublicKey::from_public_key_pem(public_key_pem)
@@ -374,5 +408,36 @@ mod tests {
         let token = sign_license_ed25519(&seed, &claims("n3", 2_000)).expect("sign");
         let result = verify_license_ed25519(&public_hex, &token, "app.example.com", 1_500, &[]);
         assert!(result.valid);
+    }
+
+    #[test]
+    fn detached_ed25519_signature_roundtrip() {
+        let seed = "22".repeat(32);
+        let seed_bytes: [u8; 32] = hex::decode(&seed)
+            .expect("hex")
+            .try_into()
+            .expect("32 bytes");
+        let signing = ed25519_dalek::SigningKey::from_bytes(&seed_bytes);
+        let public_hex = hex::encode(signing.verifying_key().to_bytes());
+
+        let message = b"venturex-detached-license";
+        let signature = signing.sign(message.as_slice());
+        let message_b64 = encode(message);
+        let signature_b64 = encode(&signature.to_bytes());
+
+        assert!(
+            verify_detached_ed25519_b64(&public_hex, &message_b64, &signature_b64).expect("verify")
+        );
+
+        // Padded base64url must also be accepted.
+        let padded = format!("{signature_b64}==");
+        assert!(verify_detached_ed25519_b64(&public_hex, &message_b64, &padded).expect("verify"));
+
+        let mut tampered = signature.to_bytes();
+        tampered[0] ^= 0x01;
+        assert!(
+            !verify_detached_ed25519_b64(&public_hex, &message_b64, &encode(&tampered))
+                .expect("verify")
+        );
     }
 }

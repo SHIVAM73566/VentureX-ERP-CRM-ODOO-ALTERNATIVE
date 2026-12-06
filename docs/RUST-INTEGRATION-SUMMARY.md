@@ -21,27 +21,55 @@ The Rust engine is an **optional hardening layer**. The Laravel application stil
 
 The bridge itself adds defense in depth:
 
-- Only nine named commands are allowed.
+- Only ten named commands are allowed.
 - The binary is executed directly — **no shell string is built**.
 - Input is JSON over stdin and output is validated before use.
 - A hard timeout is enforced.
 - Secret key material is never logged or returned.
 
-## 2. Application reliability improvements
+## 2. Integration into real application flows
+
+The engine is no longer only a self-test surface. Each hook is **fail-safe**:
+when the binary is missing or returns an error, the existing PHP path runs
+unchanged.
+
+| Flow | Integration point | Behaviour |
+|---|---|---|
+| Audit trail | `App\Services\AuditLogger` + `App\Services\Security\AuditChain` | Every new `audit_logs` row is sealed into a global SHA-256/HMAC-SHA512 chain (`chain_hash`, `chain_mac`, `chain_prev_hash`) |
+| Audit verification | `php artisan audit:verify` | Recomputes each payload, verifies every hash/MAC/link, fails non-zero on tampering or reordering |
+| Imports (CSV/XLSX) | `App\Services\Import\ImportService::sanitizeRows` and `ProcessImportJob` | Parsed rows pass through the Rust formula-injection sanitizer before preview, storage or import; genuine negative numbers are restored |
+| Invoice math | `App\Services\FinancialIntegrityService` + `AutoJournalService::recordInvoice` | PHP stays authoritative; the exact-decimal ledger cross-checks persisted totals and logs any drift beyond the rounding tolerance |
+| Financial audit | `php artisan finance:verify` | Re-verifies persisted invoices against the engine and fails non-zero on mismatch |
+| Client licences | `App\Services\ClientLicenseService` | Detached Ed25519 tokens are verified by Rust first, with a libsodium fallback |
+
+Integration flags (all default to enabled):
+
+```dotenv
+VENTUREX_RUST_AUDIT_CHAIN=true
+VENTUREX_RUST_IMPORT_SANITIZER=true
+VENTUREX_RUST_FINANCIAL_ENGINE=true
+# Optional: separate audit HMAC secret (defaults to APP_KEY)
+VENTUREX_RUST_AUDIT_SECRET=
+```
+
+## 3. Application reliability improvements
 
 - `php artisan security:verify` runs an end-to-end self-test: engine health, RSA-4096/AES-256-GCM roundtrip, tamper rejection, audit-chain validity, CSV formula blocking, and exact-decimal totals.
+- `php artisan audit:verify` validates the live audit chain, and `php artisan finance:verify` re-checks persisted invoices.
 - `SystemHealthController` now degrades cleanly when PHP shell functions are disabled (the hardened Docker image), so the health page no longer reports a false failure for Node.js or queue-worker probes.
 - Document uploads fail closed: if no scanner is configured, the file is quarantined rather than silently trusted. A scanner can now be configured with `SECURITY_UPLOAD_SCAN_COMMANDS`.
 - Release packages include the full Rust source, manifests, and lockfile, so buyers can audit and rebuild the engine.
 
-## 3. Measured verification (current run)
+## 4. Measured verification (current run)
 
 ```text
 cargo fmt --check                                  exit 0
 cargo clippy --all-targets -- -D warnings          exit 0, 0 warnings
-cargo test --all-targets                           20 unit + 1 integration passed, 0 failed
+cargo test --all-targets                           21 unit + 1 integration passed, 0 failed
 cargo build --release                              exit 0
 php artisan security:verify                        8/8 PASS, exit 0
+php artisan test tests/Feature/RustIntegrationTest.php
+                                                   5 passed, 19 assertions
 composer validate --no-check-publish               exit 0
 composer audit --locked                            No security vulnerability advisories found, exit 0
 ```
@@ -52,14 +80,14 @@ Evidence files:
 - `AUDIT/evidence/phase2_security_verify.txt`
 - `AUDIT/evidence/phase1_composer_finalize.txt`
 
-## 4. What did **not** change
+## 5. What did **not** change
 
 - No UI redesign, navigation change, or workflow change.
 - No customer, ERP, or CRM data was reset or deleted.
 - No AppSumo code, `.env`, private key, or Stripe secret is included in the source or release ZIP.
 - Rust is not required to boot the app; it strengthens deployments that build it.
 
-## 5. How to verify it yourself
+## 6. How to verify it yourself
 
 ```bash
 # Build and test the engine (GNU toolchain on Windows, default toolchain on Linux/macOS)

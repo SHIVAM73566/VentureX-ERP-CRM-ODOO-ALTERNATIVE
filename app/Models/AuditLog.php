@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable([
     'user_id', 'company_id', 'event', 'module', 'record_type', 'record_id',
     'old_value', 'new_value', 'ip', 'user_agent', 'correlation_id',
+    'chain_hash', 'chain_mac', 'chain_prev_hash',
 ])]
 class AuditLog extends Model
 {

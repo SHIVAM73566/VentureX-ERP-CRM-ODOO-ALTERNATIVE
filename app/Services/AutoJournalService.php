@@ -13,6 +13,10 @@ class AutoJournalService
 {
     public static function recordInvoice(Invoice $invoice): void
     {
+        // Rust exact-decimal guard: log (never block) if the persisted totals
+        // drift from the engine's checked-integer ledger.
+        app(FinancialIntegrityService::class)->guardInvoice($invoice);
+
         $arAccount = Account::ofCompany()->where('code', '1200')->first();
         $revenueAccount = Account::ofCompany()->where('code', '4000')->first();
 

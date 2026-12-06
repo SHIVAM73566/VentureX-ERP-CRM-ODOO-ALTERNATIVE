@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Import;
 
+use App\Services\Security\RustEngine;
 use App\Services\UploadSecurityService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -131,19 +132,48 @@ class ImportService
 
     public function parseFromContent(string $content, string $ext): array
     {
-        return match ($ext) {
+        return $this->sanitizeRows(match ($ext) {
             'csv' => $this->parseCsvContent($content),
             default => [],
-        };
+        });
     }
 
     public function parseFile(string $filePath, string $ext): array
     {
-        return match ($ext) {
+        return $this->sanitizeRows(match ($ext) {
             'csv' => $this->parseCsv($filePath),
             'xlsx' => $this->xlsx->read($filePath),
             default => [],
-        };
+        });
+    }
+
+    /**
+     * Route parsed rows through the Rust CSV/JSON sanitizer (layer 4) before
+     * they are stored, previewed or imported. Formula-injection prefixes are
+     * neutralised; genuine negative numbers keep their original value. Falls
+     * back to the untouched rows when the engine is unavailable.
+     *
+     * @param  array<int, array<string, mixed>>  $rows
+     * @return array<int, array<string, mixed>>
+     */
+    public function sanitizeRows(array $rows): array
+    {
+        if ($rows === [] || ! (bool) config('rust.import_sanitizer_enabled', true)) {
+            return $rows;
+        }
+
+        try {
+            $engine = app(RustEngine::class);
+            if (! $engine->available()) {
+                return $rows;
+            }
+
+            return $engine->sanitizeRows($rows) ?? $rows;
+        } catch (Throwable $e) {
+            report($e);
+
+            return $rows;
+        }
     }
 
     protected function parseCsvContent(string $content): array

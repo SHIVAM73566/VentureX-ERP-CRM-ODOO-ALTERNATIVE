@@ -57,6 +57,7 @@ fn run() -> Result<Value, String> {
         "sign-audit" => sign_audit(&input),
         "verify-audit" => verify_audit(&input),
         "verify-license" => verify_license(&input),
+        "verify-detached-ed25519" => verify_detached_ed25519(&input),
         "sanitize-import" => sanitize_import(&input),
         "calc-ledger" => calc_ledger(&input),
         other => Err(format!("unknown command: {other}")),
@@ -240,6 +241,16 @@ fn verify_license(input: &str) -> Result<Value, String> {
     };
 
     Ok(json!({ "ok": true, "verification": result }))
+}
+
+fn verify_detached_ed25519(input: &str) -> Result<Value, String> {
+    let value = parse(input)?;
+    let public_hex = text(&value, "public_key_hex")?;
+    let message = text(&value, "message")?;
+    let signature = text(&value, "signature")?;
+    let valid = license::verify_detached_ed25519_b64(&public_hex, &message, &signature)?;
+
+    Ok(json!({ "ok": true, "valid": valid }))
 }
 
 fn sanitize_import(input: &str) -> Result<Value, String> {
