@@ -31,10 +31,15 @@ storage/*.key
 # Dependencies and generated files
 /node_modules
 /vendor
+/rust-core/target
+/rust-core/.cargo
 /.phpunit.cache
 /.phpunit.result.cache
 .phpactor.json
 _ide_helper.php
+__pycache__/
+*.pyc
+AUDIT/backups/
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage

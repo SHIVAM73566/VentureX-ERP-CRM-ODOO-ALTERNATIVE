@@ -80,6 +80,10 @@ class RoleController extends Controller
         $old = $role->permissions->pluck('id')->all();
         $role->update(['name' => $data['name']]);
         $role->syncPermissions($this->permissionModels($data['permissions'] ?? []));
+
+        // Permission changes must not leave the editing administrator with a
+        // stale session identity/cache after a privilege change.
+        $request->session()->regenerate();
         AuditLogger::updated($role, ['permissions' => $old]);
 
         return redirect()->route('admin.roles.index')->with('success', 'Role updated.');

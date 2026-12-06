@@ -1,0 +1,18 @@
+﻿WORKFLOW_YAML_OK=ci.yml
+WORKFLOW_YAML_OK=pages.yml
+WORKFLOW_YAML_OK=security.yml
+ACTION_WORKFLOW_YAML_OK=ci.yml
+ACTION_NAME_LEN=25
+ACTION_DESCRIPTION_LEN=113
+ACTION_RUNS_USING=composite
+ACTION_INPUTS=14
+ACTION_BRANDING=package/blue
+ALL_WORKFLOW_AND_MARKETPLACE_VALIDATIONS_PASSED
+workflow_validate_exit=0
+Checks executed: 1320
+Errors: 0
+Warnings: 0
+Errors:
+Warnings:
+github_validate_exit=0
+DONE

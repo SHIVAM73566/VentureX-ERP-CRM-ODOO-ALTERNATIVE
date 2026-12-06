@@ -1,0 +1,264 @@
+﻿
+   PASS  Tests\Unit\ExampleTest
+  Γ£ô that true is true                                                                                            0.04s  
+
+   PASS  Tests\Feature\AdminRolePermissionSyncTest
+  Γ£ô store resolves permission ids before syncing                                                                96.13s  
+  Γ£ô update resolves permission ids before syncing                                                                9.56s  
+
+   FAIL  Tests\Feature\AdminTenantIsolationFixTest
+  Γ£ô tenant admin cannot list users from another tenant                                                          85.65s  
+  Γ£ô tenant admin cannot create user in another tenant                                                           73.86s  
+  Γ£ô tenant admin cannot move own user to another tenant                                                         25.97s  
+  Γ£ô tenant admin cannot rewrite global super admin role                                                         27.28s  
+  Γ£ô tenant admin cannot view or modify another company                                                          29.42s  
+  Γ£ô tenant admin cannot access another tenants support ticket                                                   29.71s  
+  Γ£ô tenant admin cannot access another tenants error report                                                     28.95s  
+  Γ£ô tenant admin cannot access another tenants approval request                                                 25.91s  
+  Γ£ô emergency lockdown is tenant scoped                                                                         19.18s  
+  Γ£ô ai quota overrides are tenant scoped                                                                        22.37s  
+  Γ£ô user cannot revoke another users session                                                                    33.71s  
+  Γ¿» quotation conversion is idempotent
+  Γ¿» payment journal is reversed with a compensating entry
+  Γ¿» support ticket assignment rejects user from another tenant
+  Γ¿» help center hides announcements targeted to other companies
+  Γ¿» stock transfer creates balanced in and out movements
+
+   PASS  Tests\Feature\AgenticEngineTest
+  Γ£ô default rules are seeded idempotently                                                                        4.25s  
+  Γ£ô disabled rule is skipped without writing                                                                     3.64s  
+  Γ£ô cooldown prevents repeat runs                                                                                2.54s  
+  Γ£ô dry run reports changes without writing                                                                      3.43s  
+  Γ£ô overdue invoices are flagged on a real run                                                                   4.57s  
+  Γ£ô low stock rule drafts purchase orders                                                                        5.06s  
+  Γ£ô unowned support tickets are self assigned                                                                    2.32s  
+  Γ£ô onboarding autopilot seeds checklists for recent hires                                                       2.69s  
+  Γ£ô failed transaction is rolled back and recorded                                                               6.18s  
+
+   FAIL  Tests\Feature\AiGatewayFeatureTest
+  Γ¿» landing page for guests
+  Γ¿» dashboard redirects guests to login
+  Γ¿» authenticated dashboard and ai pages render
+  Γ¿» entity show pages render with ai actions
+  Γ¿» copilot answers local questions without api key
+  Γ¿» copilot returns friendly error when ai unconfigured
+  Γ¿» ai action requires ai permission
+  Γ¿» ai insights generate returns friendly error when unconfigured
+  Γ¿» unauthenticated ai endpoints redirect
+  Γ¿» decision engine gate only escalates complex high impact tasks
+  Γ¿» simple tasks never route to claude
+  Γ¿» deep supplier analysis routes to nvidia
+  Γ¿» deep analysis is cached then reused without new api call
+  Γ¿» deep analysis returns local facts when all providers fail
+  Γ¿» negotiation and opportunity analyses route to nvidia
+  Γ¿» executive review and daily priorities route to nvidia
+  Γ¿» strategic copilot question routes to nvidia
+  Γ¿» provider health tracks failures
+  Γ¿» complex tasks are config routed to nvidia
+  Γ¿» fallback provider uses its own model not the company default model
+
+   FAIL  Tests\Feature\AiProviderAdminFeatureTest
+  Γ¿» guest is redirected to login
+  Γ¿» viewer cannot access ai provider admin
+  Γ¿» admin of another company cannot access this companys rows
+  Γ¿» index page loads and lists stored providers
+  Γ¿» security page never returns the plaintext key
+  Γ¿» api key is encrypted at rest and never stored in plaintext
+  Γ¿» rate limits are persisted per provider
+  Γ¿» enable survives a reload and key stays encrypted after disable
+  Γ¿» provider can be soft deleted
+
+   FAIL  Tests\Feature\AiProviderOnboardingTest
+  Γ¿» guest is redirected to login
+  Γ¿» non super admin cannot view or write keys
+  Γ¿» saving a key requires step up authentication
+  Γ¿» unknown provider is rejected
+  Γ¿» settings page shows one card per provider without endpoint fields
+  Γ¿» settings page masks stored keys and is not cacheable
+  Γ¿» each provider can be connected with only a key
+  Γ¿» browser supplied endpoints are ignored
+  Γ¿» model override is limited to the allowed catalogue
+  Γ¿» each provider rejects another vendors key
+  Γ¿» short keys are rejected
+  Γ¿» secret is never flashed back on validation error
+  Γ¿» response and audit log never contain the plaintext key
+  Γ¿» replacing a key rotates the ciphertext
+  Γ¿» configuration check reports success without echoing the key
+  Γ¿» configuration check without a key returns an error
+  Γ¿» key can be removed and the row is soft deleted
+  Γ¿» removing a missing key returns an error
+  Γ¿» keys are scoped to the acting company
+  Γ¿» anthropic adapter uses native messages contract
+
+   FAIL  Tests\Feature\AiSecurityTest
+  Γ¿» copilot requires authentication
+  Γ¿» assistant requires authentication
+  Γ¿» insights generate requires authentication
+  Γ¿» usage dashboard requires authentication
+  Γ¿» quota endpoint requires authentication
+  Γ¿» action endpoints require authentication
+  Γ¿» deep analysis endpoints require authentication
+  Γ¿» executive endpoints require authentication
+  Γ¿» document reader requires authentication
+  Γ¿» procurement ai requires authentication
+  Γ¿» unauthorized user gets redirect or forbidden
+  Γ¿» copilot handles missing api key gracefully
+  Γ¿» assistant handles missing api key gracefully
+  Γ¿» local questions work without any api key
+  Γ¿» local inventory questions work without api key
+  Γ¿» local finance questions work without api key
+  Γ¿» copilot returns friendly error on api failure
+  Γ¿» assistant returns friendly error on api failure
+  Γ¿» action endpoint returns friendly error on api failure
+  Γ¿» deep analysis returns local facts on api failure
+  Γ¿» provider timeout returns friendly error
+  Γ¿» ai response never exposes api keys
+  Γ¿» quota endpoint never exposes api keys
+  Γ¿» usage dashboard never exposes api keys
+  Γ¿» ai error messages dont leak internal details
+  Γ¿» failed ai run records dont expose keys
+  Γ¿» copilot has rate limiting middleware
+  Γ¿» assistant send has rate limiting middleware
+  Γ¿» action endpoints have rate limiting
+  Γ¿» deep analysis endpoints have rate limiting
+  Γ¿» executive endpoints have rate limiting
+  Γ¿» insights generate has rate limiting
+  Γ¿» local copilot answer creates ai run record
+  Γ¿» ai run records company and user
+  Γ¿» quota service tracks usage
+  Γ¿» usage monitor tracks requests
+  Γ¿» usage monitor tracks errors
+  Γ¿» usage monitor tracks cache hits
+  Γ¿» usage monitor tracks costs
+  Γ¿» usage monitor tracks latency
+  Γ¿» copilot local fallback returns value when ai unavailable
+  Γ¿» local intelligence handles overdue invoices
+  Γ¿» local intelligence handles payables
+  Γ¿» local intelligence handles leads due
+  Γ¿» local intelligence returns null for unknown question
+  Γ¿» local intelligence handles top opportunities
+  Γ¿» local intelligence handles open purchase orders
+  Γ¿» local intelligence handles customers owing
+  Γ¿» quota service blocks when exhausted
+  Γ¿» quota service allows within limit
+  Γ¿» copilot rejects empty question
+  Γ¿» copilot rejects missing question
+  Γ¿» assistant rejects empty message
+  Γ¿» action endpoints validate required fields
+  Γ¿» inventory action validates question max length
+  Γ¿» copilot validates question max length
+
+   FAIL  Tests\Feature\AppSumoRedemptionTest
+  Γ¿» first code activates one code tier without storing the raw code
+  Γ¿» second code stacks to two code tier
+  Γ¿» third code is rejected and does not change the tier
+  Γ¿» code redeemed by another company is rejected
+  Γ¿» unknown code is rejected
+  Γ¿» settings page accepts a code without any card field
+  Γ¿» import command never prints raw codes
+  Γ¿» dashboard shows a code field to a non super admin buyer
+  Γ¿» dashboard form redeems without configure permission
+  Γ¿» headerless appsumo csv imports every code without printing codes
+
+   FAIL  Tests\Feature\AuthMfaFlowTest
+  Γ¿» owner without mfa signs in and lands on dashboard
+  Γ¿» enrolled user is challenged even when enforcement is disabled
+  Γ¿» undecryptable secret is reset instead of locking the owner out
+  Γ¿» mandatory role is sent to setup only when enforced
+  Γ¿» owner login is not blocked by stale second factor session keys
+  Γ¿» authenticated user with enrolled mfa is redirected to challenge by middleware
+  Γ¿» authenticated user with broken secret is not trapped
+  Γ¿» valid totp code verifies the session
+
+   FAIL  Tests\Feature\BrandingSettingsTest
+  Γ¿» branding tab renders
+  Γ¿» branding update persists settings
+  Γ¿» branding falls back to company record
+  Γ¿» invalid accent colour is rejected
+  Γ¿» logo can be uploaded and removed
+  Γ¿» invoice pdf view uses saved branding
+  Γ¿» invoice show page surfaces branding preview
+
+   FAIL  Tests\Feature\BugRegressionTest
+  Γ¿» receivables search does not leak other tenants invoices
+  Γ¿» payables search does not leak other tenants purchase orders
+  Γ¿» admin ai skill search does not leak other tenants skills
+  Γ¿» api journal entry search does not leak other tenants entries
+  Γ¿» api payment search does not leak other tenants payments
+  Γ¿» sales payment edit form does not leak other tenants invoices
+  Γ¿» error report deduplication is scoped to the reporting company
+  Γ¿» regular user is allowed to report an error
+  Γ¿» block ip succeeds without a reason and actually blocks
+  Γ¿» blocked ip is rejected by the api protection middleware
+  Γ¿» unblock ip route releases the block
+  Γ¿» security dashboard lists blocked ips
+  Γ¿» api key vault model can be loaded and used
+  Γ¿» login verification model can record a verification attempt
+  Γ¿» user controller uses the spatie role model
+
+   FAIL  Tests\Feature\CodesterResubmissionTest
+  Γ¿» login page loads
+  Γ¿» valid credentials allow login
+  Γ¿» invalid credentials reject login
+  Γ¿» disabled account cannot login
+  Γ¿» logout works
+  Γ¿» dashboard loads for authenticated user
+  Γ¿» unauthenticated user redirected to login
+  Γ¿» customer index loads
+  Γ¿» customer create form loads
+  Γ¿» customer can be created
+  Γ¿» customer show loads
+  Γ¿» customer can be updated
+  Γ¿» customer can be deleted
+  Γ¿» viewer cannot create customer
+  Γ¿» product index loads
+  Γ¿» product can be created
+  Γ¿» product can be updated
+  Γ¿» product can be deleted
+  Γ¿» viewer cannot create product
+  Γ¿» quotation index loads
+  Γ¿» quotation can be created
+  Γ¿» quotation can be updated
+  Γ¿» quotation can be converted to order
+  Γ¿» invoice index loads
+  Γ¿» invoice can be created
+  Γ¿» invoice show loads
+  Γ¿» invoice pdf generation
+  Γ£ô payment index loads                                                                                          7.78s  
+  Γ£ô payment can be created                                                                                       4.71s  
+  Γ£ô payment show loads                                                                                           7.75s  
+  Γ£ô payment can be deleted                                                                                       6.14s  
+  Γ£ô supplier index loads                                                                                         6.11s  
+  Γ£ô supplier can be created                                                                                      5.30s  
+  Γ£ô supplier can be updated                                                                                      5.75s  
+  Γ£ô supplier can be deleted                                                                                      4.85s  
+  Γ£ô viewer cannot create supplier                                                                                6.24s  
+  Γ£ô purchase order index loads                                                                                   8.33s  
+  Γ£ô purchase order create form loads                                                                            11.72s  
+  Γ£ô super admin can access all modules                                                                          17.97s  
+  Γ£ô viewer cannot create in any module                                                                           7.27s  
+  Γ£ô viewer can view modules                                                                                      8.73s  
+  Γ£ô search works with valid query                                                                                6.63s  
+  Γ£ô search returns empty for short query                                                                         5.97s  
+  Γ£ô customer index is paginated                                                                                 10.77s  
+  Γ£ô product index is paginated                                                                                   8.29s  
+  Γ£ô security headers are present                                                                                26.91s  
+  Γ£ô csp header is set                                                                                           28.60s  
+  Γ£ô post without csrf token is rejected                                                                         42.16s  
+  Γ£ô session is regenerated on login                                                                             84.95s  
+  Γ£ô guest cannot access authenticated routes                                                                   425.59s  
+  Γ£ô cross company supplier blocked by controller                                                               234.18s  
+  Γ£ô cross company supplier update blocked                                                                      164.91s  
+  Γ£ô cross company product blocked                                                                              125.47s  
+  Γ£ô cross company account blocked                                                                               14.09s  
+
+   PASS  Tests\Feature\CrossTenantIsolationTest
+  Γ£ô web customer index does not show another company records                                                     4.19s  
+  Γ£ô web user cannot view update or delete another company customer                                               2.73s  
+  Γ£ô web user cannot view or update another company invoice                                                       5.63s  
+  Γ£ô api customer index does not leak another company records                                                    10.99s  
+  Γ£ô api user cannot show update or delete another company customer                                              12.57s  
+  Γ£ô api user cannot show or update another company invoice                                                       7.67s  
+  Γ£ô customer forms only offer branches from the current company                                                516.17s  
+  Γ£ô rag pipeline document count excludes another company                                                        85.48s  
+php_test_exit=-1

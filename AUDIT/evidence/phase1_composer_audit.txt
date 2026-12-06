@@ -1,0 +1,8 @@
+﻿composer_setup_exit=0
+composer_phar_missing
+--- retry ---
+composer_phar_missing_retry
+--- third attempt using repo-root phar ---
+Found 21 security vulnerability advisories affecting 4 packages.
+Run "composer audit" for a full list of advisories.
+composer_audit_exit=1
