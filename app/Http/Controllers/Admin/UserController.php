@@ -144,6 +144,12 @@ class UserController extends Controller
         // scoped to the actor's own company by the company check above.
         $user->syncRoles($data['roles']);
 
+        // A privileged user editing their own roles must not keep a session
+        // whose cached authorization state predates the privilege change.
+        if ($user->is(auth()->user())) {
+            $request->session()->regenerate();
+        }
+
         if ($changingPassword) {
             PasswordPolicyService::remember($user, $user->password);
             $user->forceFill(['password_changed_at' => now()])->save();

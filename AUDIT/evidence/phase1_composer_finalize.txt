@@ -1,0 +1,7 @@
+﻿Generating optimized autoload files
+dump_autoload_exit=-1
+./composer.json is valid
+composer_validate_exit=0
+No security vulnerability advisories found.
+composer_audit_exit=0
+DONE

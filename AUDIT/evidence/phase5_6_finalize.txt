@@ -1,0 +1,1962 @@
+﻿=== Clean temporary probe files ===
+REMOVED=C:\MY_ERP\venturex-composer
+REMOVED=C:\MY_ERP\AUDIT\evidence\_action_repo_state.txt
+REMOVED=C:\MY_ERP\AUDIT\evidence\_bgping.txt
+REMOVED=C:\MY_ERP\AUDIT\evidence\_cleanup.txt
+REMOVED=C:\MY_ERP\AUDIT\evidence\_git_status_snapshot.txt
+REMOVED=C:\MY_ERP\AUDIT\evidence\_phptest_default.out
+REMOVED=C:\MY_ERP\AUDIT\evidence\_phptest_default.out.err
+REMOVED=C:\MY_ERP\AUDIT\evidence\_phptest_ini.out
+REMOVED=C:\MY_ERP\AUDIT\evidence\_phptest_ini.out.err
+REMOVED=C:\MY_ERP\AUDIT\evidence\_phptest_none_ini.out
+REMOVED=C:\MY_ERP\AUDIT\evidence\_phptest_none_ini.out.err
+REMOVED=C:\MY_ERP\AUDIT\evidence\_phpunit_debug.txt
+REMOVED=C:\MY_ERP\AUDIT\evidence\_phpunit_diag.txt
+REMOVED=C:\MY_ERP\AUDIT\evidence\_phpunit_diag_err.txt
+REMOVED=C:\MY_ERP\AUDIT\evidence\_phpunit_run.err
+REMOVED=C:\MY_ERP\AUDIT\evidence\_phpunit_run.out
+REMOVED=C:\MY_ERP\AUDIT\evidence\_process_snapshot.txt
+REMOVED=C:\MY_ERP\AUDIT\evidence\_procs.txt
+REMOVED=C:\MY_ERP\AUDIT\evidence\_stop_stale_jobs.txt
+=== Laravel config clear ===
+
+   INFO  Configuration cache cleared successfully.  
+
+exit=0
+=== Rust bridge end-to-end verification ===
++------------------------------------+--------+
+| Check                              | Result |
++------------------------------------+--------+
+| engine-health                      | PASS   |
+| rsa4096-aes256gcm-roundtrip        | PASS   |
+| envelope-has-wrapped-key-and-nonce | PASS   |
+| aes-gcm-tamper-detected            | PASS   |
+| audit-chain-valid                  | PASS   |
+| audit-tamper-detected              | PASS   |
+| csv-formula-injection-blocked      | PASS   |
+| exact-decimal-ledger               | PASS   |
++------------------------------------+--------+
+All cryptographic and financial verification checks passed.
+exit=0
+=== Laravel code style ===
+{"tool":"pint","result":"passed"}
+exit=0
+=== Rebuild release ZIPs with backups and SHA256SUMS ===
+BACKUP_ALREADY_EXISTS=VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip
+BACKUP_ALREADY_EXISTS=VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip
+SOURCE_FILES=10406
+RUST_SOURCE_FILES_ON_DISK=10
+VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip::NAME=VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip
+VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip::BYTES=55477479
+VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip::SHA256=e5323a333861b0b510a99df60fb7e6c3ae129fe9a12c9151362808a370e10607
+VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip::ENTRIES=10451
+VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip::REPLACED=671
+VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip::ADDED=255
+VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip::REMOVED=9
+VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip::BAD=None
+VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip::REAL_ENV=0
+VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip::FORBIDDEN=0
+VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip::DEBUG_TRUE=0
+VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip::PREFIX=VentureX-ERP-CRM/
+VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip::RUST_SOURCE_FILES=10
+VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip::TARGET_FILES=0
+VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip::NAME=VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip
+VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip::BYTES=48916492
+VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip::SHA256=362e5d264ee5bc37d3881c12bc691353a43ba80650a22160e472d68476fe812f
+VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip::ENTRIES=10565
+VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip::REPLACED=681
+VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip::ADDED=228
+VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip::REMOVED=132
+VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip::BAD=None
+VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip::REAL_ENV=0
+VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip::FORBIDDEN=0
+VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip::DEBUG_TRUE=0
+VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip::PREFIX=VentureX-ERP-CRM/
+VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip::RUST_SOURCE_FILES=10
+VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip::TARGET_FILES=0
+ZIP_REBUILD_AND_SAFETY_CHECKS_PASSED
+exit=0
+=== Stage main repository changes ===
+FINALIZE_FAILED=fatal: Unable to create 'C:/MY_ERP/.git/index.lock': File exists.
+=== Resume: stage main repository changes ===
+FINALIZE_FAILED=warning: in the working copy of 'AUDIT/evidence/github_validation.txt', CRLF will be replaced by LF the next time Git touches it
+=== Resume2: re-stage and check ===
+git : warning: in the working copy of 'AUDIT/evidence/phase5_6_finalize.txt', CRLF will be replaced by LF the next 
+time Git touches it
+At line:1 char:194
++ ... ppend -FilePath $log -Encoding utf8; git -C $root add -A 2>&1 | Out-F ...
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'AUDIT/evidence/phase5_6_stdout.txt', CRLF will be replaced by LF the next time Git 
+touches it
+add_exit=0
+AGENTS.md:155: new blank line at EOF.
+AUDIT/evidence/phase1_composer_dependency_fix.txt:7: trailing whitespace.
++ 
+AUDIT/evidence/phase2_cargo_clippy.txt:8: trailing whitespace.
++ 
+AUDIT/evidence/phase2_cargo_test.txt:8: trailing whitespace.
++ 
+AUDIT/evidence/phase2_cargo_test.txt:45: trailing whitespace.
++     Running tests\integration.rs 
+AUDIT/evidence/phase2_cargo_test.txt:67: trailing whitespace.
++ 
+AUDIT/evidence/phase2_rust_recheck.txt:9: trailing whitespace.
++ 
+AUDIT/evidence/phase2_rust_recheck.txt:17: trailing whitespace.
++ 
+AUDIT/evidence/phase2_rust_recheck.txt:52: trailing whitespace.
++     Running tests\integration.rs 
+AUDIT/evidence/phase2_rust_recheck.txt:67: trailing whitespace.
++ 
+AUDIT/evidence/phase3_focused_checks.txt:2: trailing whitespace.
++   INFO  Configuration cache cleared successfully.  
+AUDIT/evidence/phase3_focused_checks.txt:23: trailing whitespace.
++  ╬ô┬ú├┤ admin audit surfaces are company scoped                                                                     22.09s  
+AUDIT/evidence/phase3_focused_checks.txt:24: trailing whitespace.
++  ╬ô┬ú├┤ ai provider endpoint validation blocks private and non https urls                                            1.60s  
+AUDIT/evidence/phase3_focused_checks.txt:25: trailing whitespace.
++  ╬ô┬ú├┤ password reset returns identical status for known and unknown emails                                         3.02s  
+AUDIT/evidence/phase3_focused_checks.txt:26: trailing whitespace.
++  ╬ô┬ú├┤ login attempt key is global per account not per source ip                                                    1.99s  
+AUDIT/evidence/phase3_focused_checks.txt:27: trailing whitespace.
++  ╬ô┬ú├┤ upload without scanner is quarantined and not downloadable                                                   2.72s  
+AUDIT/evidence/phase3_focused_checks.txt:30: trailing whitespace.
++  ╬ô┬ú├┤ liveness probe is dependency free                                                                            0.28s  
+AUDIT/evidence/phase3_focused_checks.txt:31: trailing whitespace.
++  ╬ô┬ú├┤ readiness probe reports each dependency                                                                      0.53s  
+AUDIT/evidence/phase3_focused_checks.txt:32: trailing whitespace.
++  ╬ô┬ú├┤ request id is generated and echoed                                                                           0.13s  
+AUDIT/evidence/phase3_focused_checks.txt:33: trailing whitespace.
++  ╬ô┬ú├┤ middleware rejects unsafe request id values                                                                  0.12s  
+AUDIT/evidence/phase3_focused_checks.txt:34: trailing whitespace.
++  ╬ô┬ú├┤ cors allows only configured origins                                                                          0.12s  
+AUDIT/evidence/phase3_focused_checks.txt:35: trailing whitespace.
++  ╬ô┬ú├┤ cookie consent banner is injected only when enabled                                                          0.12s  
+AUDIT/evidence/phase3_focused_checks.txt:36: trailing whitespace.
++  ╬ô┬ú├┤ seo metadata is added without reflecting query strings                                                       0.14s  
+AUDIT/evidence/phase3_focused_checks.txt:37: trailing whitespace.
++  ╬ô┬ú├┤ legal pages and sitemap are public                                                                           0.25s  
+AUDIT/evidence/phase3_focused_checks.txt:38: trailing whitespace.
++  ╬ô┬ú├┤ failed job report lists dead letters without payloads                                                        0.11s  
+AUDIT/evidence/phase3_focused_checks.txt:39: trailing whitespace.
++  ╬ô┬ú├┤ scheduler heartbeat records a marker                                                                         0.14s  
+AUDIT/evidence/phase3_focused_checks.txt:40: trailing whitespace.
++  ╬ô┬ú├┤ ai context is trimmed to the configured limit                                                                0.13s  
+AUDIT/evidence/phase3_focused_checks.txt:41: trailing whitespace.
++  ╬ô┬ú├┤ versioned ai eval dataset is deterministic                                                                   0.17s  
+AUDIT/evidence/phase3_focused_checks.txt:42: trailing whitespace.
++  ╬ô┬ú├┤ daily spend cap blocks further ai requests                                                                   0.79s  
+AUDIT/evidence/phase3_focused_checks.txt:43: trailing whitespace.
++  ╬ô┬ú├┤ retry policy is bounded exponential and status aware                                                         0.15s  
+AUDIT/evidence/phase3_focused_checks.txt:44: trailing whitespace.
++  ╬ô┬ú├┤ provider adapter retries transient 429 then succeeds                                                         4.25s  
+AUDIT/evidence/phase3_focused_checks.txt:45: trailing whitespace.
++  ╬ô┬ú├┤ provider adapter stops after bounded attempts                                                                0.88s  
+AUDIT/evidence/phase3_focused_checks.txt:46: trailing whitespace.
++  ╬ô┬ú├┤ tax quotes apply rates and reverse charge                                                                    0.16s  
+AUDIT/evidence/phase5_6_finalize.txt:23: trailing whitespace.
++   INFO  Configuration cache cleared successfully.  
+AUDIT/evidence/phase5_6_stdout.txt:7: trailing whitespace.
++ 
+AUDIT/evidence/phase5_6_stdout.txt:13: trailing whitespace.
++ 
+AUDIT/evidence/phase5_6_stdout.txt:15: trailing whitespace.
++powershell.exe : git.exe : warning: in the working copy of 'AUDIT/evidence/github_validation.txt', CRLF will be 
+AUDIT/evidence/phase5_6_stdout.txt:16: trailing whitespace.
++replaced by LF the next 
+AUDIT/evidence/phase5_6_stdout.txt:22: trailing whitespace.
++ 
+AUDIT/evidence/phase5_6_stdout.txt:29: trailing whitespace.
++ 
+AUDIT/evidence/phase6_git_status_before.txt:71: trailing whitespace.
++git.exe : warning: in the working copy of 'AUDIT/evidence/github_validation.txt', CRLF will be replaced by LF the next 
+AUDIT/evidence/phase6_git_status_before.txt:78: trailing whitespace.
++ 
+AUDIT/evidence/phase6_git_status_before.txt:97: trailing whitespace.
++git.exe : warning: in the working copy of '.github/workflows/ci.yml', LF will be replaced by CRLF the next time Git 
+AUDIT/evidence/phase6_git_status_before.txt:104: trailing whitespace.
++ 
+AUDIT/evidence/phase7_full_test.txt:3: trailing whitespace.
++  ╬ô┬ú├┤ that true is true                                                                                            0.08s  
+AUDIT/evidence/phase7_full_test.txt:6: trailing whitespace.
++  ╬ô┬ú├┤ store resolves permission ids before syncing                                                               162.25s  
+AUDIT/evidence/phase7_full_test.txt:7: trailing whitespace.
++  ╬ô┬ú├┤ update resolves permission ids before syncing                                                                7.64s  
+AUDIT/evidence/phase7_full_test.txt:10: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot list users from another tenant                                                         179.82s  
+AUDIT/evidence/phase7_full_test.txt:11: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot create user in another tenant                                                          160.14s  
+AUDIT/evidence/phase7_full_test.txt:12: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot move own user to another tenant                                                        203.39s  
+AUDIT/evidence/phase7_full_test.txt:13: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot rewrite global super admin role                                                        779.92s  
+AUDIT/evidence/phase7_full_test.txt:14: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot view or modify another company                                                         843.17s  
+AUDIT/evidence/phase7_full_test.txt:15: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot access another tenants support ticket                                                  557.75s  
+AUDIT/evidence/phase7_full_test.txt:16: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot access another tenants error report                                                    144.19s  
+AUDIT/evidence/phase7_full_test.txt:17: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot access another tenants approval request                                                 75.04s  
+AUDIT/evidence/phase7_full_test.txt:18: trailing whitespace.
++  ╬ô┬ú├┤ emergency lockdown is tenant scoped                                                                        100.39s  
+AUDIT/evidence/phase7_full_test.txt:19: trailing whitespace.
++  ╬ô┬ú├┤ ai quota overrides are tenant scoped                                                                        57.58s  
+AUDIT/evidence/phase7_full_test.txt:20: trailing whitespace.
++  ╬ô┬ú├┤ user cannot revoke another users session                                                                    57.32s  
+AUDIT/evidence/phase7_full_test.txt:21: trailing whitespace.
++  ╬ô┬ú├┤ quotation conversion is idempotent                                                                          59.97s  
+AUDIT/evidence/phase7_full_test.txt:22: trailing whitespace.
++  ╬ô┬ú├┤ payment journal is reversed with a compensating entry                                                       56.42s  
+AUDIT/evidence/phase7_full_test.txt:23: trailing whitespace.
++  ╬ô┬ú├┤ support ticket assignment rejects user from another tenant                                                  56.11s  
+AUDIT/evidence/phase7_full_test.txt:24: trailing whitespace.
++  ╬ô┬ú├┤ help center hides announcements targeted to other companies                                                 53.16s  
+AUDIT/evidence/phase7_full_test.txt:25: trailing whitespace.
++  ╬ô┬ú├┤ stock transfer creates balanced in and out movements                                                        36.31s  
+AUDIT/evidence/phase7_full_test.txt:28: trailing whitespace.
++  ╬ô┬ú├┤ default rules are seeded idempotently                                                                        3.09s  
+AUDIT/evidence/phase7_full_test.txt:29: trailing whitespace.
++  ╬ô┬ú├┤ disabled rule is skipped without writing                                                                     2.41s  
+AUDIT/evidence/phase7_full_test.txt:30: trailing whitespace.
++  ╬ô┬ú├┤ cooldown prevents repeat runs                                                                                2.65s  
+AUDIT/evidence/phase7_full_test.txt:31: trailing whitespace.
++  ╬ô┬ú├┤ dry run reports changes without writing                                                                      2.49s  
+AUDIT/evidence/phase7_full_test.txt:32: trailing whitespace.
++  ╬ô┬ú├┤ overdue invoices are flagged on a real run                                                                   2.84s  
+AUDIT/evidence/phase7_full_test.txt:33: trailing whitespace.
++  ╬ô┬ú├┤ low stock rule drafts purchase orders                                                                        2.71s  
+AUDIT/evidence/phase7_full_test.txt:34: trailing whitespace.
++  ╬ô┬ú├┤ unowned support tickets are self assigned                                                                    2.48s  
+AUDIT/evidence/phase7_full_test.txt:35: trailing whitespace.
++  ╬ô┬ú├┤ onboarding autopilot seeds checklists for recent hires                                                       2.55s  
+AUDIT/evidence/phase7_full_test.txt:36: trailing whitespace.
++  ╬ô┬ú├┤ failed transaction is rolled back and recorded                                                               6.26s  
+AUDIT/evidence/phase7_full_test.txt:39: trailing whitespace.
++  ╬ô┬ú├┤ landing page for guests                                                                                     27.11s  
+AUDIT/evidence/phase7_full_test.txt:40: trailing whitespace.
++  ╬ô┬ú├┤ dashboard redirects guests to login                                                                         29.33s  
+AUDIT/evidence/phase7_full_test.txt:41: trailing whitespace.
++  ╬ô┬ú├┤ authenticated dashboard and ai pages render                                                                 82.52s  
+AUDIT/evidence/phase7_full_test.txt:42: trailing whitespace.
++  ╬ô┬ú├┤ entity show pages render with ai actions                                                                    44.72s  
+AUDIT/evidence/phase7_full_test.txt:43: trailing whitespace.
++  ╬ô┬ú├┤ copilot answers local questions without api key                                                             31.73s  
+AUDIT/evidence/phase7_full_test.txt:44: trailing whitespace.
++  ╬ô┬ú├┤ copilot returns friendly error when ai unconfigured                                                         37.84s  
+AUDIT/evidence/phase7_full_test.txt:45: trailing whitespace.
++  ╬ô┬ú├┤ ai action requires ai permission                                                                            32.00s  
+AUDIT/evidence/phase7_full_test.txt:46: trailing whitespace.
++  ╬ô┬ú├┤ ai insights generate returns friendly error when unconfigured                                               41.12s  
+AUDIT/evidence/phase7_full_test.txt:47: trailing whitespace.
++  ╬ô┬ú├┤ unauthenticated ai endpoints redirect                                                                       31.48s  
+AUDIT/evidence/phase7_full_test.txt:48: trailing whitespace.
++  ╬ô┬ú├┤ decision engine gate only escalates complex high impact tasks                                               29.73s  
+AUDIT/evidence/phase7_full_test.txt:49: trailing whitespace.
++  ╬ô┬ú├┤ simple tasks never route to claude                                                                          28.04s  
+AUDIT/evidence/phase7_full_test.txt:50: trailing whitespace.
++  ╬ô┬ú├┤ deep supplier analysis routes to nvidia                                                                     50.91s  
+AUDIT/evidence/phase7_full_test.txt:51: trailing whitespace.
++  ╬ô┬ú├┤ deep analysis is cached then reused without new api call                                                    29.14s  
+AUDIT/evidence/phase7_full_test.txt:52: trailing whitespace.
++  ╬ô┬ú├┤ deep analysis returns local facts when all providers fail                                                   30.22s  
+AUDIT/evidence/phase7_full_test.txt:53: trailing whitespace.
++  ╬ô┬ú├┤ negotiation and opportunity analyses route to nvidia                                                        29.47s  
+AUDIT/evidence/phase7_full_test.txt:54: trailing whitespace.
++  ╬ô┬ú├┤ executive review and daily priorities route to nvidia                                                       30.93s  
+AUDIT/evidence/phase7_full_test.txt:55: trailing whitespace.
++  ╬ô┬ú├┤ strategic copilot question routes to nvidia                                                                 35.01s  
+AUDIT/evidence/phase7_full_test.txt:56: trailing whitespace.
++  ╬ô┬ú├┤ provider health tracks failures                                                                             30.48s  
+AUDIT/evidence/phase7_full_test.txt:57: trailing whitespace.
++  ╬ô┬ú├┤ complex tasks are config routed to nvidia                                                                   32.37s  
+AUDIT/evidence/phase7_full_test.txt:58: trailing whitespace.
++  ╬ô┬ú├┤ fallback provider uses its own model not the company default model                                          25.47s  
+AUDIT/evidence/phase7_full_test.txt:61: trailing whitespace.
++  ╬ô┬ú├┤ guest is redirected to login                                                                                 7.33s  
+AUDIT/evidence/phase7_full_test.txt:62: trailing whitespace.
++  ╬ô┬ú├┤ viewer cannot access ai provider admin                                                                       6.22s  
+AUDIT/evidence/phase7_full_test.txt:63: trailing whitespace.
++  ╬ô┬ú├┤ admin of another company cannot access this companys rows                                                    5.11s  
+AUDIT/evidence/phase7_full_test.txt:64: trailing whitespace.
++  ╬ô┬ú├┤ index page loads and lists stored providers                                                                  9.49s  
+AUDIT/evidence/phase7_full_test.txt:65: trailing whitespace.
++  ╬ô┬ú├┤ security page never returns the plaintext key                                                                8.30s  
+AUDIT/evidence/phase7_full_test.txt:66: trailing whitespace.
++  ╬ô┬ú├┤ api key is encrypted at rest and never stored in plaintext                                                   5.52s  
+AUDIT/evidence/phase7_full_test.txt:67: trailing whitespace.
++  ╬ô┬ú├┤ rate limits are persisted per provider                                                                       4.96s  
+AUDIT/evidence/phase7_full_test.txt:68: trailing whitespace.
++  ╬ô┬ú├┤ enable survives a reload and key stays encrypted after disable                                               5.27s  
+AUDIT/evidence/phase7_full_test.txt:69: trailing whitespace.
++  ╬ô┬ú├┤ provider can be soft deleted                                                                                 4.61s  
+AUDIT/evidence/phase7_full_test.txt:72: trailing whitespace.
++  ╬ô┬ú├┤ guest is redirected to login                                                                                 4.14s  
+AUDIT/evidence/phase7_full_test.txt:73: trailing whitespace.
++  ╬ô┬ú├┤ non super admin cannot view or write keys                                                                    4.10s  
+AUDIT/evidence/phase7_full_test.txt:74: trailing whitespace.
++  ╬ô┬ú├┤ saving a key requires step up authentication                                                                 3.28s  
+AUDIT/evidence/phase7_full_test.txt:75: trailing whitespace.
++  ╬ô┬ú├┤ unknown provider is rejected                                                                                 3.70s  
+AUDIT/evidence/phase7_full_test.txt:76: trailing whitespace.
++  ╬ô┬ú├┤ settings page shows one card per provider without endpoint fields                                            4.82s  
+AUDIT/evidence/phase7_full_test.txt:77: trailing whitespace.
++  ╬ô┬ú├┤ settings page masks stored keys and is not cacheable                                                         3.73s  
+AUDIT/evidence/phase7_full_test.txt:78: trailing whitespace.
++  ╬ô┬ú├┤ each provider can be connected with only a key                                                               3.52s  
+AUDIT/evidence/phase7_full_test.txt:79: trailing whitespace.
++  ╬ô┬ú├┤ browser supplied endpoints are ignored                                                                       3.47s  
+AUDIT/evidence/phase7_full_test.txt:80: trailing whitespace.
++  ╬ô┬ú├┤ model override is limited to the allowed catalogue                                                           3.56s  
+AUDIT/evidence/phase7_full_test.txt:81: trailing whitespace.
++  ╬ô┬ú├┤ each provider rejects another vendors key                                                                    3.53s  
+AUDIT/evidence/phase7_full_test.txt:82: trailing whitespace.
++  ╬ô┬ú├┤ short keys are rejected                                                                                      3.36s  
+AUDIT/evidence/phase7_full_test.txt:83: trailing whitespace.
++  ╬ô┬ú├┤ secret is never flashed back on validation error                                                             3.28s  
+AUDIT/evidence/phase7_full_test.txt:84: trailing whitespace.
++  ╬ô┬ú├┤ response and audit log never contain the plaintext key                                                       4.84s  
+AUDIT/evidence/phase7_full_test.txt:85: trailing whitespace.
++  ╬ô┬ú├┤ replacing a key rotates the ciphertext                                                                       4.65s  
+AUDIT/evidence/phase7_full_test.txt:86: trailing whitespace.
++  ╬ô┬ú├┤ configuration check reports success without echoing the key                                                  5.68s  
+AUDIT/evidence/phase7_full_test.txt:87: trailing whitespace.
++  ╬ô┬ú├┤ configuration check without a key returns an error                                                           3.71s  
+AUDIT/evidence/phase7_full_test.txt:88: trailing whitespace.
++  ╬ô┬ú├┤ key can be removed and the row is soft deleted                                                               3.50s  
+AUDIT/evidence/phase7_full_test.txt:89: trailing whitespace.
++  ╬ô┬ú├┤ removing a missing key returns an error                                                                      3.67s  
+AUDIT/evidence/phase7_full_test.txt:90: trailing whitespace.
++  ╬ô┬ú├┤ keys are scoped to the acting company                                                                        3.65s  
+AUDIT/evidence/phase7_full_test.txt:91: trailing whitespace.
++  ╬ô┬ú├┤ anthropic adapter uses native messages contract                                                              4.04s  
+AUDIT/evidence/phase7_full_test_final.txt:3: trailing whitespace.
++  ╬ô┬ú├┤ that true is true                                                                                            0.04s  
+AUDIT/evidence/phase7_full_test_final.txt:6: trailing whitespace.
++  ╬ô┬ú├┤ store resolves permission ids before syncing                                                                96.13s  
+AUDIT/evidence/phase7_full_test_final.txt:7: trailing whitespace.
++  ╬ô┬ú├┤ update resolves permission ids before syncing                                                                9.56s  
+AUDIT/evidence/phase7_full_test_final.txt:10: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot list users from another tenant                                                          85.65s  
+AUDIT/evidence/phase7_full_test_final.txt:11: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot create user in another tenant                                                           73.86s  
+AUDIT/evidence/phase7_full_test_final.txt:12: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot move own user to another tenant                                                         25.97s  
+AUDIT/evidence/phase7_full_test_final.txt:13: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot rewrite global super admin role                                                         27.28s  
+AUDIT/evidence/phase7_full_test_final.txt:14: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot view or modify another company                                                          29.42s  
+AUDIT/evidence/phase7_full_test_final.txt:15: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot access another tenants support ticket                                                   29.71s  
+AUDIT/evidence/phase7_full_test_final.txt:16: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot access another tenants error report                                                     28.95s  
+AUDIT/evidence/phase7_full_test_final.txt:17: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot access another tenants approval request                                                 25.91s  
+AUDIT/evidence/phase7_full_test_final.txt:18: trailing whitespace.
++  ╬ô┬ú├┤ emergency lockdown is tenant scoped                                                                         19.18s  
+AUDIT/evidence/phase7_full_test_final.txt:19: trailing whitespace.
++  ╬ô┬ú├┤ ai quota overrides are tenant scoped                                                                        22.37s  
+AUDIT/evidence/phase7_full_test_final.txt:20: trailing whitespace.
++  ╬ô┬ú├┤ user cannot revoke another users session                                                                    33.71s  
+AUDIT/evidence/phase7_full_test_final.txt:28: trailing whitespace.
++  ╬ô┬ú├┤ default rules are seeded idempotently                                                                        4.25s  
+AUDIT/evidence/phase7_full_test_final.txt:29: trailing whitespace.
++  ╬ô┬ú├┤ disabled rule is skipped without writing                                                                     3.64s  
+AUDIT/evidence/phase7_full_test_final.txt:30: trailing whitespace.
++  ╬ô┬ú├┤ cooldown prevents repeat runs                                                                                2.54s  
+AUDIT/evidence/phase7_full_test_final.txt:31: trailing whitespace.
++  ╬ô┬ú├┤ dry run reports changes without writing                                                                      3.43s  
+AUDIT/evidence/phase7_full_test_final.txt:32: trailing whitespace.
++  ╬ô┬ú├┤ overdue invoices are flagged on a real run                                                                   4.57s  
+AUDIT/evidence/phase7_full_test_final.txt:33: trailing whitespace.
++  ╬ô┬ú├┤ low stock rule drafts purchase orders                                                                        5.06s  
+AUDIT/evidence/phase7_full_test_final.txt:34: trailing whitespace.
++  ╬ô┬ú├┤ unowned support tickets are self assigned                                                                    2.32s  
+AUDIT/evidence/phase7_full_test_final.txt:35: trailing whitespace.
++  ╬ô┬ú├┤ onboarding autopilot seeds checklists for recent hires                                                       2.69s  
+AUDIT/evidence/phase7_full_test_final.txt:36: trailing whitespace.
++  ╬ô┬ú├┤ failed transaction is rolled back and recorded                                                               6.18s  
+AUDIT/evidence/phase7_full_test_final.txt:227: trailing whitespace.
++  ╬ô┬ú├┤ payment index loads                                                                                          7.78s  
+AUDIT/evidence/phase7_full_test_final.txt:228: trailing whitespace.
++  ╬ô┬ú├┤ payment can be created                                                                                       4.71s  
+AUDIT/evidence/phase7_full_test_final.txt:229: trailing whitespace.
++  ╬ô┬ú├┤ payment show loads                                                                                           7.75s  
+AUDIT/evidence/phase7_full_test_final.txt:230: trailing whitespace.
++  ╬ô┬ú├┤ payment can be deleted                                                                                       6.14s  
+AUDIT/evidence/phase7_full_test_final.txt:231: trailing whitespace.
++  ╬ô┬ú├┤ supplier index loads                                                                                         6.11s  
+AUDIT/evidence/phase7_full_test_final.txt:232: trailing whitespace.
++  ╬ô┬ú├┤ supplier can be created                                                                                      5.30s  
+AUDIT/evidence/phase7_full_test_final.txt:233: trailing whitespace.
++  ╬ô┬ú├┤ supplier can be updated                                                                                      5.75s  
+AUDIT/evidence/phase7_full_test_final.txt:234: trailing whitespace.
++  ╬ô┬ú├┤ supplier can be deleted                                                                                      4.85s  
+AUDIT/evidence/phase7_full_test_final.txt:235: trailing whitespace.
++  ╬ô┬ú├┤ viewer cannot create supplier                                                                                6.24s  
+AUDIT/evidence/phase7_full_test_final.txt:236: trailing whitespace.
++  ╬ô┬ú├┤ purchase order index loads                                                                                   8.33s  
+AUDIT/evidence/phase7_full_test_final.txt:237: trailing whitespace.
++  ╬ô┬ú├┤ purchase order create form loads                                                                            11.72s  
+AUDIT/evidence/phase7_full_test_final.txt:238: trailing whitespace.
++  ╬ô┬ú├┤ super admin can access all modules                                                                          17.97s  
+AUDIT/evidence/phase7_full_test_final.txt:239: trailing whitespace.
++  ╬ô┬ú├┤ viewer cannot create in any module                                                                           7.27s  
+AUDIT/evidence/phase7_full_test_final.txt:240: trailing whitespace.
++  ╬ô┬ú├┤ viewer can view modules                                                                                      8.73s  
+AUDIT/evidence/phase7_full_test_final.txt:241: trailing whitespace.
++  ╬ô┬ú├┤ search works with valid query                                                                                6.63s  
+AUDIT/evidence/phase7_full_test_final.txt:242: trailing whitespace.
++  ╬ô┬ú├┤ search returns empty for short query                                                                         5.97s  
+AUDIT/evidence/phase7_full_test_final.txt:243: trailing whitespace.
++  ╬ô┬ú├┤ customer index is paginated                                                                                 10.77s  
+AUDIT/evidence/phase7_full_test_final.txt:244: trailing whitespace.
++  ╬ô┬ú├┤ product index is paginated                                                                                   8.29s  
+AUDIT/evidence/phase7_full_test_final.txt:245: trailing whitespace.
++  ╬ô┬ú├┤ security headers are present                                                                                26.91s  
+AUDIT/evidence/phase7_full_test_final.txt:246: trailing whitespace.
++  ╬ô┬ú├┤ csp header is set                                                                                           28.60s  
+AUDIT/evidence/phase7_full_test_final.txt:247: trailing whitespace.
++  ╬ô┬ú├┤ post without csrf token is rejected                                                                         42.16s  
+AUDIT/evidence/phase7_full_test_final.txt:248: trailing whitespace.
++  ╬ô┬ú├┤ session is regenerated on login                                                                             84.95s  
+AUDIT/evidence/phase7_full_test_final.txt:249: trailing whitespace.
++  ╬ô┬ú├┤ guest cannot access authenticated routes                                                                   425.59s  
+AUDIT/evidence/phase7_full_test_final.txt:250: trailing whitespace.
++  ╬ô┬ú├┤ cross company supplier blocked by controller                                                               234.18s  
+AUDIT/evidence/phase7_full_test_final.txt:251: trailing whitespace.
++  ╬ô┬ú├┤ cross company supplier update blocked                                                                      164.91s  
+AUDIT/evidence/phase7_full_test_final.txt:252: trailing whitespace.
++  ╬ô┬ú├┤ cross company product blocked                                                                              125.47s  
+AUDIT/evidence/phase7_full_test_final.txt:253: trailing whitespace.
++  ╬ô┬ú├┤ cross company account blocked                                                                               14.09s  
+AUDIT/evidence/phase7_full_test_final.txt:256: trailing whitespace.
++  ╬ô┬ú├┤ web customer index does not show another company records                                                     4.19s  
+AUDIT/evidence/phase7_full_test_final.txt:257: trailing whitespace.
++  ╬ô┬ú├┤ web user cannot view update or delete another company customer                                               2.73s  
+AUDIT/evidence/phase7_full_test_final.txt:258: trailing whitespace.
++  ╬ô┬ú├┤ web user cannot view or update another company invoice                                                       5.63s  
+AUDIT/evidence/phase7_full_test_final.txt:259: trailing whitespace.
++  ╬ô┬ú├┤ api customer index does not leak another company records                                                    10.99s  
+AUDIT/evidence/phase7_full_test_final.txt:260: trailing whitespace.
++  ╬ô┬ú├┤ api user cannot show update or delete another company customer                                              12.57s  
+AUDIT/evidence/phase7_full_test_final.txt:261: trailing whitespace.
++  ╬ô┬ú├┤ api user cannot show or update another company invoice                                                       7.67s  
+AUDIT/evidence/phase7_full_test_final.txt:262: trailing whitespace.
++  ╬ô┬ú├┤ customer forms only offer branches from the current company                                                516.17s  
+AUDIT/evidence/phase7_full_test_final.txt:263: trailing whitespace.
++  ╬ô┬ú├┤ rag pipeline document count excludes another company                                                        85.48s  
+AUDIT/evidence/phase7_full_test_recheck.txt:2: trailing whitespace.
++   INFO  Configuration cache cleared successfully.  
+AUDIT/evidence/phase7_full_test_recheck.txt:10: trailing whitespace.
++  ╬ô┬ú├┤ store resolves permission ids before syncing                                                                 1.24s  
+AUDIT/evidence/phase7_full_test_recheck.txt:11: trailing whitespace.
++  ╬ô┬ú├┤ update resolves permission ids before syncing                                                                0.09s  
+AUDIT/evidence/phase7_full_test_recheck.txt:14: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot list users from another tenant                                                           3.52s  
+AUDIT/evidence/phase7_full_test_recheck.txt:15: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot create user in another tenant                                                            5.08s  
+AUDIT/evidence/phase7_full_test_recheck.txt:16: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot move own user to another tenant                                                          6.83s  
+AUDIT/evidence/phase7_full_test_recheck.txt:17: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot rewrite global super admin role                                                          6.08s  
+AUDIT/evidence/phase7_full_test_recheck.txt:18: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot view or modify another company                                                           5.97s  
+AUDIT/evidence/phase7_full_test_recheck.txt:19: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot access another tenants support ticket                                                    5.67s  
+AUDIT/evidence/phase7_full_test_recheck.txt:20: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot access another tenants error report                                                      5.65s  
+AUDIT/evidence/phase7_full_test_recheck.txt:21: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot access another tenants approval request                                                  5.37s  
+AUDIT/evidence/phase7_full_test_recheck.txt:22: trailing whitespace.
++  ╬ô┬ú├┤ emergency lockdown is tenant scoped                                                                          5.23s  
+AUDIT/evidence/phase7_full_test_recheck.txt:23: trailing whitespace.
++  ╬ô┬ú├┤ ai quota overrides are tenant scoped                                                                         4.60s  
+AUDIT/evidence/phase7_full_test_recheck.txt:24: trailing whitespace.
++  ╬ô┬ú├┤ user cannot revoke another users session                                                                     4.53s  
+AUDIT/evidence/phase7_full_test_recheck.txt:25: trailing whitespace.
++  ╬ô┬ú├┤ quotation conversion is idempotent                                                                           5.27s  
+AUDIT/evidence/phase7_full_test_recheck.txt:26: trailing whitespace.
++  ╬ô┬ú├┤ payment journal is reversed with a compensating entry                                                        6.20s  
+AUDIT/evidence/phase7_full_test_recheck.txt:27: trailing whitespace.
++  ╬ô┬ú├┤ support ticket assignment rejects user from another tenant                                                   5.74s  
+AUDIT/evidence/phase7_full_test_recheck.txt:28: trailing whitespace.
++  ╬ô┬ú├┤ help center hides announcements targeted to other companies                                                  6.31s  
+AUDIT/evidence/phase7_full_test_recheck.txt:29: trailing whitespace.
++  ╬ô┬ú├┤ stock transfer creates balanced in and out movements                                                        13.77s  
+AUDIT/evidence/phase7_full_test_recheck.txt:32: trailing whitespace.
++  ╬ô┬ú├┤ default rules are seeded idempotently                                                                        1.78s  
+AUDIT/evidence/phase7_full_test_recheck.txt:33: trailing whitespace.
++  ╬ô┬ú├┤ disabled rule is skipped without writing                                                                     0.60s  
+AUDIT/evidence/phase7_full_test_recheck.txt:34: trailing whitespace.
++  ╬ô┬ú├┤ cooldown prevents repeat runs                                                                                0.32s  
+AUDIT/evidence/phase7_full_test_recheck.txt:35: trailing whitespace.
++  ╬ô┬ú├┤ dry run reports changes without writing                                                                      1.30s  
+AUDIT/evidence/phase7_full_test_recheck.txt:36: trailing whitespace.
++  ╬ô┬ú├┤ overdue invoices are flagged on a real run                                                                   0.53s  
+AUDIT/evidence/phase7_full_test_recheck.txt:37: trailing whitespace.
++  ╬ô┬ú├┤ low stock rule drafts purchase orders                                                                        1.19s  
+AUDIT/evidence/phase7_full_test_recheck.txt:38: trailing whitespace.
++  ╬ô┬ú├┤ unowned support tickets are self assigned                                                                    0.54s  
+AUDIT/evidence/phase7_full_test_recheck.txt:39: trailing whitespace.
++  ╬ô┬ú├┤ onboarding autopilot seeds checklists for recent hires                                                       0.69s  
+AUDIT/evidence/phase7_full_test_recheck.txt:40: trailing whitespace.
++  ╬ô┬ú├┤ failed transaction is rolled back and recorded                                                               2.46s  
+AUDIT/evidence/phase7_full_test_recheck.txt:43: trailing whitespace.
++  ╬ô┬ú├┤ landing page for guests                                                                                      6.42s  
+AUDIT/evidence/phase7_full_test_recheck.txt:44: trailing whitespace.
++  ╬ô┬ú├┤ dashboard redirects guests to login                                                                          5.45s  
+AUDIT/evidence/phase7_full_test_recheck.txt:45: trailing whitespace.
++  ╬ô┬ú├┤ authenticated dashboard and ai pages render                                                                 31.65s  
+AUDIT/evidence/phase7_full_test_recheck.txt:46: trailing whitespace.
++  ╬ô┬ú├┤ entity show pages render with ai actions                                                                     9.45s  
+AUDIT/evidence/phase7_full_test_recheck.txt:47: trailing whitespace.
++  ╬ô┬ú├┤ copilot answers local questions without api key                                                              6.12s  
+AUDIT/evidence/phase7_full_test_recheck.txt:48: trailing whitespace.
++  ╬ô┬ú├┤ copilot returns friendly error when ai unconfigured                                                          6.91s  
+AUDIT/evidence/phase7_full_test_recheck.txt:49: trailing whitespace.
++  ╬ô┬ú├┤ ai action requires ai permission                                                                             5.86s  
+AUDIT/evidence/phase7_full_test_recheck.txt:50: trailing whitespace.
++  ╬ô┬ú├┤ ai insights generate returns friendly error when unconfigured                                                6.47s  
+AUDIT/evidence/phase7_full_test_recheck.txt:51: trailing whitespace.
++  ╬ô┬ú├┤ unauthenticated ai endpoints redirect                                                                        5.16s  
+AUDIT/evidence/phase7_full_test_recheck.txt:52: trailing whitespace.
++  ╬ô┬ú├┤ decision engine gate only escalates complex high impact tasks                                                5.83s  
+AUDIT/evidence/phase7_full_test_recheck.txt:53: trailing whitespace.
++  ╬ô┬ú├┤ simple tasks never route to claude                                                                           4.93s  
+AUDIT/evidence/phase7_full_test_recheck.txt:54: trailing whitespace.
++  ╬ô┬ú├┤ deep supplier analysis routes to nvidia                                                                      5.89s  
+AUDIT/evidence/phase7_full_test_recheck.txt:55: trailing whitespace.
++  ╬ô┬ú├┤ deep analysis is cached then reused without new api call                                                     5.51s  
+AUDIT/evidence/phase7_full_test_recheck.txt:56: trailing whitespace.
++  ╬ô┬ú├┤ deep analysis returns local facts when all providers fail                                                    5.29s  
+AUDIT/evidence/phase7_full_test_recheck.txt:57: trailing whitespace.
++  ╬ô┬ú├┤ negotiation and opportunity analyses route to nvidia                                                         5.55s  
+AUDIT/evidence/phase7_full_test_recheck.txt:58: trailing whitespace.
++  ╬ô┬ú├┤ executive review and daily priorities route to nvidia                                                        5.43s  
+AUDIT/evidence/phase7_full_test_recheck.txt:59: trailing whitespace.
++  ╬ô┬ú├┤ strategic copilot question routes to nvidia                                                                  5.38s  
+AUDIT/evidence/phase7_full_test_recheck.txt:60: trailing whitespace.
++  ╬ô┬ú├┤ provider health tracks failures                                                                              6.00s  
+AUDIT/evidence/phase7_full_test_recheck.txt:61: trailing whitespace.
++  ╬ô┬ú├┤ complex tasks are config routed to nvidia                                                                    5.03s  
+AUDIT/evidence/phase7_full_test_recheck.txt:62: trailing whitespace.
++  ╬ô┬ú├┤ fallback provider uses its own model not the company default model                                           5.24s  
+AUDIT/evidence/phase7_full_test_recheck.txt:65: trailing whitespace.
++  ╬ô┬ú├┤ guest is redirected to login                                                                                 0.54s  
+AUDIT/evidence/phase7_full_test_recheck.txt:66: trailing whitespace.
++  ╬ô┬ú├┤ viewer cannot access ai provider admin                                                                       0.35s  
+AUDIT/evidence/phase7_full_test_recheck.txt:67: trailing whitespace.
++  ╬ô┬ú├┤ admin of another company cannot access this companys rows                                                    0.38s  
+AUDIT/evidence/phase7_full_test_recheck.txt:68: trailing whitespace.
++  ╬ô┬ú├┤ index page loads and lists stored providers                                                                  1.17s  
+AUDIT/evidence/phase7_full_test_recheck.txt:69: trailing whitespace.
++  ╬ô┬ú├┤ security page never returns the plaintext key                                                                0.32s  
+AUDIT/evidence/phase7_full_test_recheck.txt:70: trailing whitespace.
++  ╬ô┬ú├┤ api key is encrypted at rest and never stored in plaintext                                                   0.22s  
+AUDIT/evidence/phase7_full_test_recheck.txt:71: trailing whitespace.
++  ╬ô┬ú├┤ rate limits are persisted per provider                                                                       0.23s  
+AUDIT/evidence/phase7_full_test_recheck.txt:72: trailing whitespace.
++  ╬ô┬ú├┤ enable survives a reload and key stays encrypted after disable                                               0.22s  
+AUDIT/evidence/phase7_full_test_recheck.txt:73: trailing whitespace.
++  ╬ô┬ú├┤ provider can be soft deleted                                                                                 0.21s  
+AUDIT/evidence/phase7_full_test_recheck.txt:76: trailing whitespace.
++  ╬ô┬ú├┤ guest is redirected to login                                                                                 0.18s  
+AUDIT/evidence/phase7_full_test_recheck.txt:77: trailing whitespace.
++  ╬ô┬ú├┤ non super admin cannot view or write keys                                                                    0.36s  
+AUDIT/evidence/phase7_full_test_recheck.txt:78: trailing whitespace.
++  ╬ô┬ú├┤ saving a key requires step up authentication                                                                 0.24s  
+AUDIT/evidence/phase7_full_test_recheck.txt:79: trailing whitespace.
++  ╬ô┬ú├┤ unknown provider is rejected                                                                                 0.21s  
+AUDIT/evidence/phase7_full_test_recheck.txt:80: trailing whitespace.
++  ╬ô┬ú├┤ settings page shows one card per provider without endpoint fields                                            0.32s  
+AUDIT/evidence/phase7_full_test_recheck.txt:81: trailing whitespace.
++  ╬ô┬ú├┤ settings page masks stored keys and is not cacheable                                                         0.35s  
+AUDIT/evidence/phase7_full_test_recheck.txt:82: trailing whitespace.
++  ╬ô┬ú├┤ each provider can be connected with only a key                                                               0.27s  
+AUDIT/evidence/phase7_full_test_recheck.txt:83: trailing whitespace.
++  ╬ô┬ú├┤ browser supplied endpoints are ignored                                                                       0.20s  
+AUDIT/evidence/phase7_full_test_recheck.txt:84: trailing whitespace.
++  ╬ô┬ú├┤ model override is limited to the allowed catalogue                                                           0.23s  
+AUDIT/evidence/phase7_full_test_recheck.txt:85: trailing whitespace.
++  ╬ô┬ú├┤ each provider rejects another vendors key                                                                    0.27s  
+AUDIT/evidence/phase7_full_test_recheck.txt:86: trailing whitespace.
++  ╬ô┬ú├┤ short keys are rejected                                                                                      0.26s  
+AUDIT/evidence/phase7_full_test_recheck.txt:87: trailing whitespace.
++  ╬ô┬ú├┤ secret is never flashed back on validation error                                                             0.23s  
+AUDIT/evidence/phase7_full_test_recheck.txt:88: trailing whitespace.
++  ╬ô┬ú├┤ response and audit log never contain the plaintext key                                                       0.33s  
+AUDIT/evidence/phase7_full_test_recheck.txt:89: trailing whitespace.
++  ╬ô┬ú├┤ replacing a key rotates the ciphertext                                                                       0.55s  
+AUDIT/evidence/phase7_full_test_recheck.txt:90: trailing whitespace.
++  ╬ô┬ú├┤ configuration check reports success without echoing the key                                                  0.89s  
+AUDIT/evidence/phase7_full_test_recheck.txt:91: trailing whitespace.
++  ╬ô┬ú├┤ configuration check without a key returns an error                                                           1.31s  
+AUDIT/evidence/phase7_full_test_recheck.txt:92: trailing whitespace.
++  ╬ô┬ú├┤ key can be removed and the row is soft deleted                                                               0.33s  
+AUDIT/evidence/phase7_full_test_recheck.txt:93: trailing whitespace.
++  ╬ô┬ú├┤ removing a missing key returns an error                                                                      0.34s  
+AUDIT/evidence/phase7_full_test_recheck.txt:94: trailing whitespace.
++  ╬ô┬ú├┤ keys are scoped to the acting company                                                                        0.34s  
+AUDIT/evidence/phase7_full_test_recheck.txt:95: trailing whitespace.
++  ╬ô┬ú├┤ anthropic adapter uses native messages contract                                                              2.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:98: trailing whitespace.
++  ╬ô┬ú├┤ copilot requires authentication                                                                              4.11s  
+AUDIT/evidence/phase7_full_test_recheck.txt:99: trailing whitespace.
++  ╬ô┬ú├┤ assistant requires authentication                                                                            4.39s  
+AUDIT/evidence/phase7_full_test_recheck.txt:100: trailing whitespace.
++  ╬ô┬ú├┤ insights generate requires authentication                                                                    4.02s  
+AUDIT/evidence/phase7_full_test_recheck.txt:101: trailing whitespace.
++  ╬ô┬ú├┤ usage dashboard requires authentication                                                                      4.17s  
+AUDIT/evidence/phase7_full_test_recheck.txt:102: trailing whitespace.
++  ╬ô┬ú├┤ quota endpoint requires authentication                                                                       4.60s  
+AUDIT/evidence/phase7_full_test_recheck.txt:103: trailing whitespace.
++  ╬ô┬ú├┤ action endpoints require authentication                                                                      5.67s  
+AUDIT/evidence/phase7_full_test_recheck.txt:104: trailing whitespace.
++  ╬ô┬ú├┤ deep analysis endpoints require authentication                                                               4.52s  
+AUDIT/evidence/phase7_full_test_recheck.txt:105: trailing whitespace.
++  ╬ô┬ú├┤ executive endpoints require authentication                                                                   5.05s  
+AUDIT/evidence/phase7_full_test_recheck.txt:106: trailing whitespace.
++  ╬ô┬ú├┤ document reader requires authentication                                                                      4.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:107: trailing whitespace.
++  ╬ô┬ú├┤ procurement ai requires authentication                                                                       4.01s  
+AUDIT/evidence/phase7_full_test_recheck.txt:108: trailing whitespace.
++  ╬ô┬ú├┤ unauthorized user gets redirect or forbidden                                                                 4.58s  
+AUDIT/evidence/phase7_full_test_recheck.txt:109: trailing whitespace.
++  ╬ô┬ú├┤ copilot handles missing api key gracefully                                                                   5.04s  
+AUDIT/evidence/phase7_full_test_recheck.txt:110: trailing whitespace.
++  ╬ô┬ú├┤ assistant handles missing api key gracefully                                                                 4.37s  
+AUDIT/evidence/phase7_full_test_recheck.txt:111: trailing whitespace.
++  ╬ô┬ú├┤ local questions work without any api key                                                                     4.74s  
+AUDIT/evidence/phase7_full_test_recheck.txt:112: trailing whitespace.
++  ╬ô┬ú├┤ local inventory questions work without api key                                                               4.04s  
+AUDIT/evidence/phase7_full_test_recheck.txt:113: trailing whitespace.
++  ╬ô┬ú├┤ local finance questions work without api key                                                                 4.33s  
+AUDIT/evidence/phase7_full_test_recheck.txt:114: trailing whitespace.
++  ╬ô┬ú├┤ copilot returns friendly error on api failure                                                                3.99s  
+AUDIT/evidence/phase7_full_test_recheck.txt:115: trailing whitespace.
++  ╬ô┬ú├┤ assistant returns friendly error on api failure                                                              4.42s  
+AUDIT/evidence/phase7_full_test_recheck.txt:116: trailing whitespace.
++  ╬ô┬ú├┤ action endpoint returns friendly error on api failure                                                        5.43s  
+AUDIT/evidence/phase7_full_test_recheck.txt:117: trailing whitespace.
++  ╬ô┬ú├┤ deep analysis returns local facts on api failure                                                             4.68s  
+AUDIT/evidence/phase7_full_test_recheck.txt:118: trailing whitespace.
++  ╬ô┬ú├┤ provider timeout returns friendly error                                                                      4.41s  
+AUDIT/evidence/phase7_full_test_recheck.txt:119: trailing whitespace.
++  ╬ô┬ú├┤ ai response never exposes api keys                                                                           4.25s  
+AUDIT/evidence/phase7_full_test_recheck.txt:120: trailing whitespace.
++  ╬ô┬ú├┤ quota endpoint never exposes api keys                                                                        4.38s  
+AUDIT/evidence/phase7_full_test_recheck.txt:121: trailing whitespace.
++  ╬ô┬ú├┤ usage dashboard never exposes api keys                                                                       4.57s  
+AUDIT/evidence/phase7_full_test_recheck.txt:122: trailing whitespace.
++  ╬ô┬ú├┤ ai error messages dont leak internal details                                                                 4.22s  
+AUDIT/evidence/phase7_full_test_recheck.txt:123: trailing whitespace.
++  ╬ô┬ú├┤ failed ai run records dont expose keys                                                                       3.84s  
+AUDIT/evidence/phase7_full_test_recheck.txt:124: trailing whitespace.
++  ╬ô┬ú├┤ copilot has rate limiting middleware                                                                         3.42s  
+AUDIT/evidence/phase7_full_test_recheck.txt:125: trailing whitespace.
++  ╬ô┬ú├┤ assistant send has rate limiting middleware                                                                  3.80s  
+AUDIT/evidence/phase7_full_test_recheck.txt:126: trailing whitespace.
++  ╬ô┬ú├┤ action endpoints have rate limiting                                                                          4.09s  
+AUDIT/evidence/phase7_full_test_recheck.txt:127: trailing whitespace.
++  ╬ô┬ú├┤ deep analysis endpoints have rate limiting                                                                   4.17s  
+AUDIT/evidence/phase7_full_test_recheck.txt:128: trailing whitespace.
++  ╬ô┬ú├┤ executive endpoints have rate limiting                                                                       3.82s  
+AUDIT/evidence/phase7_full_test_recheck.txt:129: trailing whitespace.
++  ╬ô┬ú├┤ insights generate has rate limiting                                                                          3.97s  
+AUDIT/evidence/phase7_full_test_recheck.txt:130: trailing whitespace.
++  ╬ô┬ú├┤ local copilot answer creates ai run record                                                                   5.22s  
+AUDIT/evidence/phase7_full_test_recheck.txt:131: trailing whitespace.
++  ╬ô┬ú├┤ ai run records company and user                                                                              4.83s  
+AUDIT/evidence/phase7_full_test_recheck.txt:132: trailing whitespace.
++  ╬ô┬ú├┤ quota service tracks usage                                                                                   4.00s  
+AUDIT/evidence/phase7_full_test_recheck.txt:133: trailing whitespace.
++  ╬ô┬ú├┤ usage monitor tracks requests                                                                                3.42s  
+AUDIT/evidence/phase7_full_test_recheck.txt:134: trailing whitespace.
++  ╬ô┬ú├┤ usage monitor tracks errors                                                                                  3.52s  
+AUDIT/evidence/phase7_full_test_recheck.txt:135: trailing whitespace.
++  ╬ô┬ú├┤ usage monitor tracks cache hits                                                                              3.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:136: trailing whitespace.
++  ╬ô┬ú├┤ usage monitor tracks costs                                                                                   3.54s  
+AUDIT/evidence/phase7_full_test_recheck.txt:137: trailing whitespace.
++  ╬ô┬ú├┤ usage monitor tracks latency                                                                                 3.24s  
+AUDIT/evidence/phase7_full_test_recheck.txt:138: trailing whitespace.
++  ╬ô┬ú├┤ copilot local fallback returns value when ai unavailable                                                     3.51s  
+AUDIT/evidence/phase7_full_test_recheck.txt:139: trailing whitespace.
++  ╬ô┬ú├┤ local intelligence handles overdue invoices                                                                  4.09s  
+AUDIT/evidence/phase7_full_test_recheck.txt:140: trailing whitespace.
++  ╬ô┬ú├┤ local intelligence handles payables                                                                          3.84s  
+AUDIT/evidence/phase7_full_test_recheck.txt:141: trailing whitespace.
++  ╬ô┬ú├┤ local intelligence handles leads due                                                                         3.32s  
+AUDIT/evidence/phase7_full_test_recheck.txt:142: trailing whitespace.
++  ╬ô┬ú├┤ local intelligence returns null for unknown question                                                         3.44s  
+AUDIT/evidence/phase7_full_test_recheck.txt:143: trailing whitespace.
++  ╬ô┬ú├┤ local intelligence handles top opportunities                                                                 3.57s  
+AUDIT/evidence/phase7_full_test_recheck.txt:144: trailing whitespace.
++  ╬ô┬ú├┤ local intelligence handles open purchase orders                                                              3.60s  
+AUDIT/evidence/phase7_full_test_recheck.txt:145: trailing whitespace.
++  ╬ô┬ú├┤ local intelligence handles customers owing                                                                   3.20s  
+AUDIT/evidence/phase7_full_test_recheck.txt:146: trailing whitespace.
++  ╬ô┬ú├┤ quota service blocks when exhausted                                                                          3.91s  
+AUDIT/evidence/phase7_full_test_recheck.txt:147: trailing whitespace.
++  ╬ô┬ú├┤ quota service allows within limit                                                                            4.11s  
+AUDIT/evidence/phase7_full_test_recheck.txt:148: trailing whitespace.
++  ╬ô┬ú├┤ copilot rejects empty question                                                                               3.63s  
+AUDIT/evidence/phase7_full_test_recheck.txt:149: trailing whitespace.
++  ╬ô┬ú├┤ copilot rejects missing question                                                                             3.60s  
+AUDIT/evidence/phase7_full_test_recheck.txt:150: trailing whitespace.
++  ╬ô┬ú├┤ assistant rejects empty message                                                                              3.31s  
+AUDIT/evidence/phase7_full_test_recheck.txt:151: trailing whitespace.
++  ╬ô┬ú├┤ action endpoints validate required fields                                                                    3.30s  
+AUDIT/evidence/phase7_full_test_recheck.txt:152: trailing whitespace.
++  ╬ô┬ú├┤ inventory action validates question max length                                                               3.31s  
+AUDIT/evidence/phase7_full_test_recheck.txt:153: trailing whitespace.
++  ╬ô┬ú├┤ copilot validates question max length                                                                        3.41s  
+AUDIT/evidence/phase7_full_test_recheck.txt:156: trailing whitespace.
++  ╬ô┬ú├┤ first code activates one code tier without storing the raw code                                              3.66s  
+AUDIT/evidence/phase7_full_test_recheck.txt:157: trailing whitespace.
++  ╬ô┬ú├┤ second code stacks to two code tier                                                                          3.54s  
+AUDIT/evidence/phase7_full_test_recheck.txt:158: trailing whitespace.
++  ╬ô┬ú├┤ third code is rejected and does not change the tier                                                          3.35s  
+AUDIT/evidence/phase7_full_test_recheck.txt:159: trailing whitespace.
++  ╬ô┬ú├┤ code redeemed by another company is rejected                                                                 3.47s  
+AUDIT/evidence/phase7_full_test_recheck.txt:160: trailing whitespace.
++  ╬ô┬ú├┤ unknown code is rejected                                                                                     3.21s  
+AUDIT/evidence/phase7_full_test_recheck.txt:161: trailing whitespace.
++  ╬ô┬ú├┤ settings page accepts a code without any card field                                                          3.68s  
+AUDIT/evidence/phase7_full_test_recheck.txt:162: trailing whitespace.
++  ╬ô┬ú├┤ import command never prints raw codes                                                                        3.34s  
+AUDIT/evidence/phase7_full_test_recheck.txt:163: trailing whitespace.
++  ╬ô┬ú├┤ dashboard shows a code field to a non super admin buyer                                                      3.69s  
+AUDIT/evidence/phase7_full_test_recheck.txt:164: trailing whitespace.
++  ╬ô┬ú├┤ dashboard form redeems without configure permission                                                          3.56s  
+AUDIT/evidence/phase7_full_test_recheck.txt:165: trailing whitespace.
++  ╬ô┬ú├┤ headerless appsumo csv imports every code without printing codes                                             3.85s  
+AUDIT/evidence/phase7_full_test_recheck.txt:168: trailing whitespace.
++  ╬ô┬ú├┤ owner without mfa signs in and lands on dashboard                                                            0.57s  
+AUDIT/evidence/phase7_full_test_recheck.txt:169: trailing whitespace.
++  ╬ô┬ú├┤ enrolled user is challenged even when enforcement is disabled                                                0.49s  
+AUDIT/evidence/phase7_full_test_recheck.txt:170: trailing whitespace.
++  ╬ô┬ú├┤ undecryptable secret is reset instead of locking the owner out                                               0.54s  
+AUDIT/evidence/phase7_full_test_recheck.txt:171: trailing whitespace.
++  ╬ô┬ú├┤ mandatory role is sent to setup only when enforced                                                           0.50s  
+AUDIT/evidence/phase7_full_test_recheck.txt:172: trailing whitespace.
++  ╬ô┬ú├┤ owner login is not blocked by stale second factor session keys                                               0.49s  
+AUDIT/evidence/phase7_full_test_recheck.txt:173: trailing whitespace.
++  ╬ô┬ú├┤ authenticated user with enrolled mfa is redirected to challenge by middleware                                0.55s  
+AUDIT/evidence/phase7_full_test_recheck.txt:174: trailing whitespace.
++  ╬ô┬ú├┤ authenticated user with broken secret is not trapped                                                         0.81s  
+AUDIT/evidence/phase7_full_test_recheck.txt:175: trailing whitespace.
++  ╬ô┬ú├┤ valid totp code verifies the session                                                                         0.50s  
+AUDIT/evidence/phase7_full_test_recheck.txt:178: trailing whitespace.
++  ╬ô┬ú├┤ branding tab renders                                                                                         0.30s  
+AUDIT/evidence/phase7_full_test_recheck.txt:179: trailing whitespace.
++  ╬ô┬ú├┤ branding update persists settings                                                                            0.21s  
+AUDIT/evidence/phase7_full_test_recheck.txt:180: trailing whitespace.
++  ╬ô┬ú├┤ branding falls back to company record                                                                        0.12s  
+AUDIT/evidence/phase7_full_test_recheck.txt:181: trailing whitespace.
++  ╬ô┬ú├┤ invalid accent colour is rejected                                                                            0.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:182: trailing whitespace.
++  ╬ô┬ú├┤ logo can be uploaded and removed                                                                             0.32s  
+AUDIT/evidence/phase7_full_test_recheck.txt:183: trailing whitespace.
++  ╬ô┬ú├┤ invoice pdf view uses saved branding                                                                         1.36s  
+AUDIT/evidence/phase7_full_test_recheck.txt:184: trailing whitespace.
++  ╬ô┬ú├┤ invoice show page surfaces branding preview                                                                  0.92s  
+AUDIT/evidence/phase7_full_test_recheck.txt:187: trailing whitespace.
++  ╬ô┬ú├┤ receivables search does not leak other tenants invoices                                                      4.39s  
+AUDIT/evidence/phase7_full_test_recheck.txt:188: trailing whitespace.
++  ╬ô┬ú├┤ payables search does not leak other tenants purchase orders                                                  4.61s  
+AUDIT/evidence/phase7_full_test_recheck.txt:189: trailing whitespace.
++  ╬ô┬ú├┤ admin ai skill search does not leak other tenants skills                                                     3.64s  
+AUDIT/evidence/phase7_full_test_recheck.txt:190: trailing whitespace.
++  ╬ô┬ú├┤ api journal entry search does not leak other tenants entries                                                 3.75s  
+AUDIT/evidence/phase7_full_test_recheck.txt:191: trailing whitespace.
++  ╬ô┬ú├┤ api payment search does not leak other tenants payments                                                      3.46s  
+AUDIT/evidence/phase7_full_test_recheck.txt:192: trailing whitespace.
++  ╬ô┬ú├┤ sales payment edit form does not leak other tenants invoices                                                 4.80s  
+AUDIT/evidence/phase7_full_test_recheck.txt:193: trailing whitespace.
++  ╬ô┬ú├┤ error report deduplication is scoped to the reporting company                                                3.48s  
+AUDIT/evidence/phase7_full_test_recheck.txt:194: trailing whitespace.
++  ╬ô┬ú├┤ regular user is allowed to report an error                                                                   3.69s  
+AUDIT/evidence/phase7_full_test_recheck.txt:195: trailing whitespace.
++  ╬ô┬ú├┤ block ip succeeds without a reason and actually blocks                                                       3.48s  
+AUDIT/evidence/phase7_full_test_recheck.txt:196: trailing whitespace.
++  ╬ô┬ú├┤ blocked ip is rejected by the api protection middleware                                                      3.73s  
+AUDIT/evidence/phase7_full_test_recheck.txt:197: trailing whitespace.
++  ╬ô┬ú├┤ unblock ip route releases the block                                                                          3.67s  
+AUDIT/evidence/phase7_full_test_recheck.txt:198: trailing whitespace.
++  ╬ô┬ú├┤ security dashboard lists blocked ips                                                                         4.24s  
+AUDIT/evidence/phase7_full_test_recheck.txt:199: trailing whitespace.
++  ╬ô┬ú├┤ api key vault model can be loaded and used                                                                   3.43s  
+AUDIT/evidence/phase7_full_test_recheck.txt:200: trailing whitespace.
++  ╬ô┬ú├┤ login verification model can record a verification attempt                                                   4.00s  
+AUDIT/evidence/phase7_full_test_recheck.txt:201: trailing whitespace.
++  ╬ô┬ú├┤ user controller uses the spatie role model                                                                   3.78s  
+AUDIT/evidence/phase7_full_test_recheck.txt:204: trailing whitespace.
++  ╬ô┬ú├┤ login page loads                                                                                             0.68s  
+AUDIT/evidence/phase7_full_test_recheck.txt:205: trailing whitespace.
++  ╬ô┬ú├┤ valid credentials allow login                                                                                0.67s  
+AUDIT/evidence/phase7_full_test_recheck.txt:206: trailing whitespace.
++  ╬ô┬ú├┤ invalid credentials reject login                                                                             0.77s  
+AUDIT/evidence/phase7_full_test_recheck.txt:207: trailing whitespace.
++  ╬ô┬ú├┤ disabled account cannot login                                                                                0.53s  
+AUDIT/evidence/phase7_full_test_recheck.txt:208: trailing whitespace.
++  ╬ô┬ú├┤ logout works                                                                                                 0.50s  
+AUDIT/evidence/phase7_full_test_recheck.txt:209: trailing whitespace.
++  ╬ô┬ú├┤ dashboard loads for authenticated user                                                                       0.73s  
+AUDIT/evidence/phase7_full_test_recheck.txt:210: trailing whitespace.
++  ╬ô┬ú├┤ unauthenticated user redirected to login                                                                     0.48s  
+AUDIT/evidence/phase7_full_test_recheck.txt:211: trailing whitespace.
++  ╬ô┬ú├┤ customer index loads                                                                                         1.08s  
+AUDIT/evidence/phase7_full_test_recheck.txt:212: trailing whitespace.
++  ╬ô┬ú├┤ customer create form loads                                                                                   3.21s  
+AUDIT/evidence/phase7_full_test_recheck.txt:213: trailing whitespace.
++  ╬ô┬ú├┤ customer can be created                                                                                      0.57s  
+AUDIT/evidence/phase7_full_test_recheck.txt:214: trailing whitespace.
++  ╬ô┬ú├┤ customer show loads                                                                                          0.80s  
+AUDIT/evidence/phase7_full_test_recheck.txt:215: trailing whitespace.
++  ╬ô┬ú├┤ customer can be updated                                                                                      0.59s  
+AUDIT/evidence/phase7_full_test_recheck.txt:216: trailing whitespace.
++  ╬ô┬ú├┤ customer can be deleted                                                                                      0.55s  
+AUDIT/evidence/phase7_full_test_recheck.txt:217: trailing whitespace.
++  ╬ô┬ú├┤ viewer cannot create customer                                                                                0.57s  
+AUDIT/evidence/phase7_full_test_recheck.txt:218: trailing whitespace.
++  ╬ô┬ú├┤ product index loads                                                                                          1.56s  
+AUDIT/evidence/phase7_full_test_recheck.txt:219: trailing whitespace.
++  ╬ô┬ú├┤ product can be created                                                                                       0.55s  
+AUDIT/evidence/phase7_full_test_recheck.txt:220: trailing whitespace.
++  ╬ô┬ú├┤ product can be updated                                                                                       0.59s  
+AUDIT/evidence/phase7_full_test_recheck.txt:221: trailing whitespace.
++  ╬ô┬ú├┤ product can be deleted                                                                                       0.62s  
+AUDIT/evidence/phase7_full_test_recheck.txt:222: trailing whitespace.
++  ╬ô┬ú├┤ viewer cannot create product                                                                                 0.58s  
+AUDIT/evidence/phase7_full_test_recheck.txt:223: trailing whitespace.
++  ╬ô┬ú├┤ quotation index loads                                                                                        1.65s  
+AUDIT/evidence/phase7_full_test_recheck.txt:224: trailing whitespace.
++  ╬ô┬ú├┤ quotation can be created                                                                                     0.59s  
+AUDIT/evidence/phase7_full_test_recheck.txt:225: trailing whitespace.
++  ╬ô┬ú├┤ quotation can be updated                                                                                     0.56s  
+AUDIT/evidence/phase7_full_test_recheck.txt:226: trailing whitespace.
++  ╬ô┬ú├┤ quotation can be converted to order                                                                          0.61s  
+AUDIT/evidence/phase7_full_test_recheck.txt:227: trailing whitespace.
++  ╬ô┬ú├┤ invoice index loads                                                                                          1.62s  
+AUDIT/evidence/phase7_full_test_recheck.txt:228: trailing whitespace.
++  ╬ô┬ú├┤ invoice can be created                                                                                       0.58s  
+AUDIT/evidence/phase7_full_test_recheck.txt:229: trailing whitespace.
++  ╬ô┬ú├┤ invoice show loads                                                                                           0.69s  
+AUDIT/evidence/phase7_full_test_recheck.txt:230: trailing whitespace.
++  ╬ô┬ú├┤ invoice pdf generation                                                                                       0.64s  
+AUDIT/evidence/phase7_full_test_recheck.txt:231: trailing whitespace.
++  ╬ô┬ú├┤ payment index loads                                                                                          1.54s  
+AUDIT/evidence/phase7_full_test_recheck.txt:232: trailing whitespace.
++  ╬ô┬ú├┤ payment can be created                                                                                       0.54s  
+AUDIT/evidence/phase7_full_test_recheck.txt:233: trailing whitespace.
++  ╬ô┬ú├┤ payment show loads                                                                                           0.96s  
+AUDIT/evidence/phase7_full_test_recheck.txt:234: trailing whitespace.
++  ╬ô┬ú├┤ payment can be deleted                                                                                       0.56s  
+AUDIT/evidence/phase7_full_test_recheck.txt:235: trailing whitespace.
++  ╬ô┬ú├┤ supplier index loads                                                                                         0.99s  
+AUDIT/evidence/phase7_full_test_recheck.txt:236: trailing whitespace.
++  ╬ô┬ú├┤ supplier can be created                                                                                      0.55s  
+AUDIT/evidence/phase7_full_test_recheck.txt:237: trailing whitespace.
++  ╬ô┬ú├┤ supplier can be updated                                                                                      0.64s  
+AUDIT/evidence/phase7_full_test_recheck.txt:238: trailing whitespace.
++  ╬ô┬ú├┤ supplier can be deleted                                                                                      0.54s  
+AUDIT/evidence/phase7_full_test_recheck.txt:239: trailing whitespace.
++  ╬ô┬ú├┤ viewer cannot create supplier                                                                                0.53s  
+AUDIT/evidence/phase7_full_test_recheck.txt:240: trailing whitespace.
++  ╬ô┬ú├┤ purchase order index loads                                                                                   2.06s  
+AUDIT/evidence/phase7_full_test_recheck.txt:241: trailing whitespace.
++  ╬ô┬ú├┤ purchase order create form loads                                                                             2.48s  
+AUDIT/evidence/phase7_full_test_recheck.txt:242: trailing whitespace.
++  ╬ô┬ú├┤ super admin can access all modules                                                                           1.57s  
+AUDIT/evidence/phase7_full_test_recheck.txt:243: trailing whitespace.
++  ╬ô┬ú├┤ viewer cannot create in any module                                                                           0.68s  
+AUDIT/evidence/phase7_full_test_recheck.txt:244: trailing whitespace.
++  ╬ô┬ú├┤ viewer can view modules                                                                                      1.37s  
+AUDIT/evidence/phase7_full_test_recheck.txt:245: trailing whitespace.
++  ╬ô┬ú├┤ search works with valid query                                                                                0.95s  
+AUDIT/evidence/phase7_full_test_recheck.txt:246: trailing whitespace.
++  ╬ô┬ú├┤ search returns empty for short query                                                                         0.65s  
+AUDIT/evidence/phase7_full_test_recheck.txt:247: trailing whitespace.
++  ╬ô┬ú├┤ customer index is paginated                                                                                  0.67s  
+AUDIT/evidence/phase7_full_test_recheck.txt:248: trailing whitespace.
++  ╬ô┬ú├┤ product index is paginated                                                                                   0.63s  
+AUDIT/evidence/phase7_full_test_recheck.txt:249: trailing whitespace.
++  ╬ô┬ú├┤ security headers are present                                                                                 0.98s  
+AUDIT/evidence/phase7_full_test_recheck.txt:250: trailing whitespace.
++  ╬ô┬ú├┤ csp header is set                                                                                            0.84s  
+AUDIT/evidence/phase7_full_test_recheck.txt:251: trailing whitespace.
++  ╬ô┬ú├┤ post without csrf token is rejected                                                                          0.70s  
+AUDIT/evidence/phase7_full_test_recheck.txt:252: trailing whitespace.
++  ╬ô┬ú├┤ session is regenerated on login                                                                              0.49s  
+AUDIT/evidence/phase7_full_test_recheck.txt:253: trailing whitespace.
++  ╬ô┬ú├┤ guest cannot access authenticated routes                                                                     0.49s  
+AUDIT/evidence/phase7_full_test_recheck.txt:254: trailing whitespace.
++  ╬ô┬ú├┤ cross company supplier blocked by controller                                                                 0.58s  
+AUDIT/evidence/phase7_full_test_recheck.txt:255: trailing whitespace.
++  ╬ô┬ú├┤ cross company supplier update blocked                                                                        0.52s  
+AUDIT/evidence/phase7_full_test_recheck.txt:256: trailing whitespace.
++  ╬ô┬ú├┤ cross company product blocked                                                                                0.52s  
+AUDIT/evidence/phase7_full_test_recheck.txt:257: trailing whitespace.
++  ╬ô┬ú├┤ cross company account blocked                                                                                0.69s  
+AUDIT/evidence/phase7_full_test_recheck.txt:260: trailing whitespace.
++  ╬ô┬ú├┤ web customer index does not show another company records                                                     0.27s  
+AUDIT/evidence/phase7_full_test_recheck.txt:261: trailing whitespace.
++  ╬ô┬ú├┤ web user cannot view update or delete another company customer                                               0.18s  
+AUDIT/evidence/phase7_full_test_recheck.txt:262: trailing whitespace.
++  ╬ô┬ú├┤ web user cannot view or update another company invoice                                                       0.17s  
+AUDIT/evidence/phase7_full_test_recheck.txt:263: trailing whitespace.
++  ╬ô┬ú├┤ api customer index does not leak another company records                                                     0.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:264: trailing whitespace.
++  ╬ô┬ú├┤ api user cannot show update or delete another company customer                                               0.16s  
+AUDIT/evidence/phase7_full_test_recheck.txt:265: trailing whitespace.
++  ╬ô┬ú├┤ api user cannot show or update another company invoice                                                       0.16s  
+AUDIT/evidence/phase7_full_test_recheck.txt:266: trailing whitespace.
++  ╬ô┬ú├┤ customer forms only offer branches from the current company                                                  0.30s  
+AUDIT/evidence/phase7_full_test_recheck.txt:267: trailing whitespace.
++  ╬ô┬ú├┤ rag pipeline document count excludes another company                                                         0.32s  
+AUDIT/evidence/phase7_full_test_recheck.txt:270: trailing whitespace.
++  ╬ô┬ú├┤ import requires auth                                                                                         0.26s  
+AUDIT/evidence/phase7_full_test_recheck.txt:271: trailing whitespace.
++  ╬ô┬ú├┤ import requires super admin                                                                                  0.21s  
+AUDIT/evidence/phase7_full_test_recheck.txt:272: trailing whitespace.
++  ╬ô┬ú├┤ import index loads                                                                                           0.55s  
+AUDIT/evidence/phase7_full_test_recheck.txt:273: trailing whitespace.
++  ╬ô┬ú├┤ import create page loads                                                                                     0.56s  
+AUDIT/evidence/phase7_full_test_recheck.txt:274: trailing whitespace.
++  ╬ô┬ú├┤ upload requires file                                                                                         0.21s  
+AUDIT/evidence/phase7_full_test_recheck.txt:275: trailing whitespace.
++  ╬ô┬ú├┤ upload csv creates import                                                                                    0.77s  
+AUDIT/evidence/phase7_full_test_recheck.txt:276: trailing whitespace.
++  ╬ô┬ú├┤ upload rejects json files                                                                                    0.22s  
+AUDIT/evidence/phase7_full_test_recheck.txt:277: trailing whitespace.
++  ╬ô┬ú├┤ upload rejects invalid extension                                                                             0.22s  
+AUDIT/evidence/phase7_full_test_recheck.txt:278: trailing whitespace.
++  ╬ô┬ú├┤ destination auto detection                                                                                   0.37s  
+AUDIT/evidence/phase7_full_test_recheck.txt:279: trailing whitespace.
++  ╬ô┬ú├┤ mapping save creates validation results                                                                      0.92s  
+AUDIT/evidence/phase7_full_test_recheck.txt:280: trailing whitespace.
++  ╬ô┬ú├┤ execute import creates records                                                                               0.93s  
+AUDIT/evidence/phase7_full_test_recheck.txt:281: trailing whitespace.
++  ╬ô┬ú├┤ import with skip duplicate strategy                                                                          0.63s  
+AUDIT/evidence/phase7_full_test_recheck.txt:282: trailing whitespace.
++  ╬ô┬ú├┤ import with update duplicate strategy                                                                        0.61s  
+AUDIT/evidence/phase7_full_test_recheck.txt:283: trailing whitespace.
++  ╬ô┬ú├┤ import history page loads                                                                                    0.71s  
+AUDIT/evidence/phase7_full_test_recheck.txt:284: trailing whitespace.
++  ╬ô┬ú├┤ import show page loads                                                                                       0.73s  
+AUDIT/evidence/phase7_full_test_recheck.txt:285: trailing whitespace.
++  ╬ô┬ú├┤ import delete                                                                                                0.23s  
+AUDIT/evidence/phase7_full_test_recheck.txt:286: trailing whitespace.
++  ╬ô┬ú├┤ cross company import blocked                                                                                 0.25s  
+AUDIT/evidence/phase7_full_test_recheck.txt:287: trailing whitespace.
++  ╬ô┬ú├┤ import template store                                                                                        0.26s  
+AUDIT/evidence/phase7_full_test_recheck.txt:288: trailing whitespace.
++  ╬ô┬ú├┤ import template delete                                                                                       0.26s  
+AUDIT/evidence/phase7_full_test_recheck.txt:289: trailing whitespace.
++  ╬ô┬ú├┤ error report download                                                                                        0.24s  
+AUDIT/evidence/phase7_full_test_recheck.txt:290: trailing whitespace.
++  ╬ô┬ú├┤ import creates row records                                                                                   0.58s  
+AUDIT/evidence/phase7_full_test_recheck.txt:293: trailing whitespace.
++  ╬ô┬ú├┤ summary counts and cache hit are reported                                                                    0.14s  
+AUDIT/evidence/phase7_full_test_recheck.txt:294: trailing whitespace.
++  ╬ô┬ú├┤ model events invalidate the tenant cache                                                                     0.11s  
+AUDIT/evidence/phase7_full_test_recheck.txt:295: trailing whitespace.
++  ╬ô┬ú├┤ cache is isolated between tenants                                                                            0.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:298: trailing whitespace.
++  ╬ô┬ú├┤ employee scale indexes exist with tenant first                                                               0.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:299: trailing whitespace.
++  ╬ô┬ú├┤ email lookup is indexed for tenant scoped queries                                                            0.12s  
+AUDIT/evidence/phase7_full_test_recheck.txt:302: trailing whitespace.
++  ╬ô┬ú├┤ grouped stock lookup avoids n plus one queries                                                               0.18s  
+AUDIT/evidence/phase7_full_test_recheck.txt:303: trailing whitespace.
++  ╬ô┬ú├┤ direct stock writes invalidate the grouped snapshot                                                          0.11s  
+AUDIT/evidence/phase7_full_test_recheck.txt:304: trailing whitespace.
++  ╬ô┬ú├┤ parallel number attempts yield unique numbers                                                                0.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:305: trailing whitespace.
++  ╬ô┬ú├┤ number sequences are isolated per company                                                                    0.11s  
+AUDIT/evidence/phase7_full_test_recheck.txt:306: trailing whitespace.
++  ╬ô┬ú├┤ enterprise load test command runs for 30 users                                                               0.20s  
+AUDIT/evidence/phase7_full_test_recheck.txt:309: trailing whitespace.
++  ╬ô┬ú├┤ root redirects to login                                                                                      0.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:310: trailing whitespace.
++  ╬ô┬ú├┤ authenticated user is redirected from root                                                                   3.37s  
+AUDIT/evidence/phase7_full_test_recheck.txt:313: trailing whitespace.
++  ╬ô┬ú├┤ guests are redirected from the getting started page                                                          3.08s  
+AUDIT/evidence/phase7_full_test_recheck.txt:314: trailing whitespace.
++  ╬ô┬ú├┤ authenticated user sees the product tour and examples                                                        3.91s  
+AUDIT/evidence/phase7_full_test_recheck.txt:315: trailing whitespace.
++  ╬ô┬ú├┤ getting started is linked from the sidebar                                                                   3.45s  
+AUDIT/evidence/phase7_full_test_recheck.txt:316: trailing whitespace.
++  ╬ô┬ú├┤ dashboard shows the onboarding banner                                                                        3.37s  
+AUDIT/evidence/phase7_full_test_recheck.txt:317: trailing whitespace.
++  ╬ô┬ú├┤ help center links to getting started                                                                         3.64s  
+AUDIT/evidence/phase7_full_test_recheck.txt:318: trailing whitespace.
++  ╬ô┬ú├┤ dashboard cache stores only scalar ids not model objects                                                     3.39s  
+AUDIT/evidence/phase7_full_test_recheck.txt:321: trailing whitespace.
++  ╬ô┬ú├┤ hr dashboard renders for authorized users                                                                    1.37s  
+AUDIT/evidence/phase7_full_test_recheck.txt:322: trailing whitespace.
++  ╬ô┬ú├┤ hr module is blocked for users without hr permission                                                         0.23s  
+AUDIT/evidence/phase7_full_test_recheck.txt:323: trailing whitespace.
++  ╬ô┬ú├┤ employee directory and create form load                                                                      4.43s  
+AUDIT/evidence/phase7_full_test_recheck.txt:324: trailing whitespace.
++  ╬ô┬ú├┤ employee store creates record and onboarding checklist                                                       0.19s  
+AUDIT/evidence/phase7_full_test_recheck.txt:325: trailing whitespace.
++  ╬ô┬ú├┤ employee store validates required fields                                                                     0.18s  
+AUDIT/evidence/phase7_full_test_recheck.txt:326: trailing whitespace.
++  ╬ô┬ú├┤ employee update and show work                                                                                0.93s  
+AUDIT/evidence/phase7_full_test_recheck.txt:327: trailing whitespace.
++  ╬ô┬ú├┤ attendance is recorded and duplicates are rejected                                                           0.25s  
+AUDIT/evidence/phase7_full_test_recheck.txt:328: trailing whitespace.
++  ╬ô┬ú├┤ leave request lifecycle approve and reject                                                                   0.24s  
+AUDIT/evidence/phase7_full_test_recheck.txt:329: trailing whitespace.
++  ╬ô┬ú├┤ payroll run generates items and can be approved                                                              0.22s  
+AUDIT/evidence/phase7_full_test_recheck.txt:330: trailing whitespace.
++  ╬ô┬ú├┤ performance review is created with computed overall score                                                    0.66s  
+AUDIT/evidence/phase7_full_test_recheck.txt:331: trailing whitespace.
++  ╬ô┬ú├┤ onboarding task can be completed and reopened                                                                0.23s  
+AUDIT/evidence/phase7_full_test_recheck.txt:332: trailing whitespace.
++  ╬ô┬ú├┤ onboarding seed is idempotent for existing employees                                                         0.20s  
+AUDIT/evidence/phase7_full_test_recheck.txt:333: trailing whitespace.
++  ╬ô┬ú├┤ departments can be created and listed                                                                        0.99s  
+AUDIT/evidence/phase7_full_test_recheck.txt:334: trailing whitespace.
++  ╬ô┬ú├┤ department with employees cannot be deleted                                                                  0.20s  
+AUDIT/evidence/phase7_full_test_recheck.txt:335: trailing whitespace.
++  ╬ô┬ú├┤ every hr screen renders without errors                                                                      13.94s  
+AUDIT/evidence/phase7_full_test_recheck.txt:338: trailing whitespace.
++  ╬ô┬ú├┤ installer saves the industry selected by a new company                                                       3.35s  
+AUDIT/evidence/phase7_full_test_recheck.txt:341: trailing whitespace.
++  ╬ô┬ú├┤ config has the full addon catalog                                                                            0.12s  
+AUDIT/evidence/phase7_full_test_recheck.txt:342: trailing whitespace.
++  ╬ô┬ú├┤ middleware blocks without entitlement                                                                        0.16s  
+AUDIT/evidence/phase7_full_test_recheck.txt:343: trailing whitespace.
++  ╬ô┬ú├┤ middleware allows with active entitlement                                                                    0.24s  
+AUDIT/evidence/phase7_full_test_recheck.txt:346: trailing whitespace.
++  ╬ô┬ú├┤ rotating email addresses from one ip is throttled                                                            4.74s  
+AUDIT/evidence/phase7_full_test_recheck.txt:349: trailing whitespace.
++  ╬ô┬ú├┤ admin audit surfaces are company scoped                                                                      0.36s  
+AUDIT/evidence/phase7_full_test_recheck.txt:350: trailing whitespace.
++  ╬ô┬ú├┤ ai provider endpoint validation blocks private and non https urls                                            0.18s  
+AUDIT/evidence/phase7_full_test_recheck.txt:351: trailing whitespace.
++  ╬ô┬ú├┤ password reset returns identical status for known and unknown emails                                         0.60s  
+AUDIT/evidence/phase7_full_test_recheck.txt:352: trailing whitespace.
++  ╬ô┬ú├┤ login attempt key is global per account not per source ip                                                    0.19s  
+AUDIT/evidence/phase7_full_test_recheck.txt:353: trailing whitespace.
++  ╬ô┬ú├┤ upload without scanner is quarantined and not downloadable                                                   0.32s  
+AUDIT/evidence/phase7_full_test_recheck.txt:356: trailing whitespace.
++  ╬ô┬ú├┤ password history table is singular and reuse detection works                                                 0.21s  
+AUDIT/evidence/phase7_full_test_recheck.txt:359: trailing whitespace.
++  ╬ô┬ú├┤ wipe demo data is not a default agentic engine action                                                        0.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:360: trailing whitespace.
++  ╬ô┬ú├┤ aero x rejects wrong current password                                                                        0.18s  
+AUDIT/evidence/phase7_full_test_recheck.txt:361: trailing whitespace.
++  ╬ô┬ú├┤ aero x rejects wrong confirmation phrase                                                                     0.14s  
+AUDIT/evidence/phase7_full_test_recheck.txt:362: trailing whitespace.
++  ╬ô┬ú├┤ aero x returns confirmation payload without writing                                                          0.23s  
+AUDIT/evidence/phase7_full_test_recheck.txt:363: trailing whitespace.
++  ╬ô┬ú├┤ aero x executes only after confirmation payload                                                              0.26s  
+AUDIT/evidence/phase7_full_test_recheck.txt:366: trailing whitespace.
++  ╬ô┬ú├┤ demo data page requires auth super admin and step up                                                         0.55s  
+AUDIT/evidence/phase7_full_test_recheck.txt:367: trailing whitespace.
++  ╬ô┬ú├┤ manual wipe requires current password                                                                        0.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:368: trailing whitespace.
++  ╬ô┬ú├┤ manual wipe requires exact phrase                                                                            0.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:369: trailing whitespace.
++  ╬ô┬ú├┤ manual wipe removes demo rows and preserves structure                                                        0.21s  
+AUDIT/evidence/phase7_full_test_recheck.txt:370: trailing whitespace.
++  ╬ô┬ú├┤ wipe removes demo accounts but preserves the buyer admin                                                     0.23s  
+AUDIT/evidence/phase7_full_test_recheck.txt:371: trailing whitespace.
++  ╬ô┬ú├┤ wipe service is idempotent and never touches protected tables                                                0.26s  
+AUDIT/evidence/phase7_full_test_recheck.txt:374: trailing whitespace.
++  ╬ô┬ú├┤ create page links all five templates and demo panel                                                          0.19s  
+AUDIT/evidence/phase7_full_test_recheck.txt:375: trailing whitespace.
++  ╬ô┬ú├┤ template download returns csv headers for opening balances                                                   0.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:376: trailing whitespace.
++  ╬ô┬ú├┤ csv upload is stored privately and json txt are rejected                                                     0.28s  
+AUDIT/evidence/phase7_full_test_recheck.txt:377: trailing whitespace.
++  ╬ô┬ú├┤ csv with embedded php is rejected by upload security                                                         0.16s  
+AUDIT/evidence/phase7_full_test_recheck.txt:378: trailing whitespace.
++  ╬ô┬ú├┤ xlsx upload is parsed with native reader                                                                     0.26s  
+AUDIT/evidence/phase7_full_test_recheck.txt:379: trailing whitespace.
++  ╬ô┬ú├┤ saved template id is applied to upload mapping                                                               0.25s  
+AUDIT/evidence/phase7_full_test_recheck.txt:380: trailing whitespace.
++  ╬ô┬ú├┤ balanced opening balances create one posted journal                                                          0.19s  
+AUDIT/evidence/phase7_full_test_recheck.txt:381: trailing whitespace.
++  ╬ô┬ú├┤ unbalanced opening balances roll back the whole batch                                                        0.20s  
+AUDIT/evidence/phase7_full_test_recheck.txt:382: trailing whitespace.
++  ╬ô┬ú├┤ product import creates opening stock movement                                                                0.18s  
+AUDIT/evidence/phase7_full_test_recheck.txt:383: trailing whitespace.
++  ╬ô┬ú├┤ execute revalidates rows before writing                                                                      0.14s  
+AUDIT/evidence/phase7_full_test_recheck.txt:386: trailing whitespace.
++  ╬ô┬ú├┤ all six installer steps render when unlocked                                                                 3.34s  
+AUDIT/evidence/phase7_full_test_recheck.txt:387: trailing whitespace.
++  ╬ô┬ú├┤ installer is locked by flag even when database says not installed                                            0.16s  
+AUDIT/evidence/phase7_full_test_recheck.txt:388: trailing whitespace.
++  ╬ô┬ú├┤ installer is locked by database even when flag file is missing                                               0.18s  
+AUDIT/evidence/phase7_full_test_recheck.txt:389: trailing whitespace.
++  ╬ô┬ú├┤ mode step persists install mode to env and database                                                          0.18s  
+AUDIT/evidence/phase7_full_test_recheck.txt:390: trailing whitespace.
++  ╬ô┬ú├┤ environment step never renders stored api keys                                                               0.17s  
+AUDIT/evidence/phase7_full_test_recheck.txt:391: trailing whitespace.
++  ╬ô┬ú├┤ installer post without csrf token returns json 419                                                           0.17s  
+AUDIT/evidence/phase7_full_test_recheck.txt:392: trailing whitespace.
++  ╬ô┬ú├┤ env writer quotes values and rejects newline injection                                                       0.14s  
+AUDIT/evidence/phase7_full_test_recheck.txt:393: trailing whitespace.
++  ╬ô┬ú├┤ env writer rejects tabs and other control characters                                                         0.12s  
+AUDIT/evidence/phase7_full_test_recheck.txt:394: trailing whitespace.
++  ╬ô┬ú├┤ missing extension hint and database privilege message are friendly                                           2.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:395: trailing whitespace.
++  ╬ô┬ú├┤ seed chain is mode aware and permissions precede super admin creation                                        0.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:396: trailing whitespace.
++  ╬ô┬ú├┤ production mode purges demo credentials and auth artifacts                                                   0.16s  
+AUDIT/evidence/phase7_full_test_recheck.txt:397: trailing whitespace.
++  ╬ô┬ú├┤ company name is explicit and never derived from admin name                                                   0.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:398: trailing whitespace.
++  ╬ô┬ú├┤ company step accepts a valid logo in private storage                                                         0.18s  
+AUDIT/evidence/phase7_full_test_recheck.txt:399: trailing whitespace.
++  ╬ô┬ú├┤ complete step remains reachable after lockout                                                                0.26s  
+AUDIT/evidence/phase7_full_test_recheck.txt:402: trailing whitespace.
++  ╬ô┬ú├┤ liveness probe is dependency free                                                                            0.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:403: trailing whitespace.
++  ╬ô┬ú├┤ readiness probe reports each dependency                                                                      0.14s  
+AUDIT/evidence/phase7_full_test_recheck.txt:404: trailing whitespace.
++  ╬ô┬ú├┤ request id is generated and echoed                                                                           0.11s  
+AUDIT/evidence/phase7_full_test_recheck.txt:405: trailing whitespace.
++  ╬ô┬ú├┤ middleware rejects unsafe request id values                                                                  0.10s  
+AUDIT/evidence/phase7_full_test_recheck.txt:406: trailing whitespace.
++  ╬ô┬ú├┤ cors allows only configured origins                                                                          0.10s  
+AUDIT/evidence/phase7_full_test_recheck.txt:407: trailing whitespace.
++  ╬ô┬ú├┤ cookie consent banner is injected only when enabled                                                          0.11s  
+AUDIT/evidence/phase7_full_test_recheck.txt:408: trailing whitespace.
++  ╬ô┬ú├┤ seo metadata is added without reflecting query strings                                                       0.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:409: trailing whitespace.
++  ╬ô┬ú├┤ legal pages and sitemap are public                                                                           0.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:410: trailing whitespace.
++  ╬ô┬ú├┤ failed job report lists dead letters without payloads                                                        0.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:411: trailing whitespace.
++  ╬ô┬ú├┤ scheduler heartbeat records a marker                                                                         0.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:412: trailing whitespace.
++  ╬ô┬ú├┤ ai context is trimmed to the configured limit                                                                0.12s  
+AUDIT/evidence/phase7_full_test_recheck.txt:413: trailing whitespace.
++  ╬ô┬ú├┤ versioned ai eval dataset is deterministic                                                                   0.14s  
+AUDIT/evidence/phase7_full_test_recheck.txt:414: trailing whitespace.
++  ╬ô┬ú├┤ daily spend cap blocks further ai requests                                                                   0.11s  
+AUDIT/evidence/phase7_full_test_recheck.txt:415: trailing whitespace.
++  ╬ô┬ú├┤ retry policy is bounded exponential and status aware                                                         0.10s  
+AUDIT/evidence/phase7_full_test_recheck.txt:416: trailing whitespace.
++  ╬ô┬ú├┤ provider adapter retries transient 429 then succeeds                                                         0.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:417: trailing whitespace.
++  ╬ô┬ú├┤ provider adapter stops after bounded attempts                                                                0.10s  
+AUDIT/evidence/phase7_full_test_recheck.txt:418: trailing whitespace.
++  ╬ô┬ú├┤ tax quotes apply rates and reverse charge                                                                    0.10s  
+AUDIT/evidence/phase7_full_test_recheck.txt:421: trailing whitespace.
++  ╬ô┬ú├┤ ai cache keys are isolated by tenant user and model                                                          0.14s  
+AUDIT/evidence/phase7_full_test_recheck.txt:422: trailing whitespace.
++  ╬ô┬ú├┤ provider circuit breaker opens and resets                                                                    0.10s  
+AUDIT/evidence/phase7_full_test_recheck.txt:423: trailing whitespace.
++  ╬ô┬ú├┤ grounding guard requires source overlap                                                                      0.11s  
+AUDIT/evidence/phase7_full_test_recheck.txt:424: trailing whitespace.
++  ╬ô┬ú├┤ public pages do not load third party analytics                                                               0.11s  
+AUDIT/evidence/phase7_full_test_recheck.txt:425: trailing whitespace.
++  ╬ô┬ú├┤ public pages have basic accessibility structure                                                              0.11s  
+AUDIT/evidence/phase7_full_test_recheck.txt:426: trailing whitespace.
++  ╬ô┬ú├┤ frontend error boundary is registered                                                                        0.12s  
+AUDIT/evidence/phase7_full_test_recheck.txt:427: trailing whitespace.
++  ╬ô┬ú├┤ five thousand five hundred fifty six determinism iterations                                                  0.27s  
+AUDIT/evidence/phase7_full_test_recheck.txt:428: trailing whitespace.
++  ╬ô┬ú├┤ incident and failed job documents have required sections                                                     0.10s  
+AUDIT/evidence/phase7_full_test_recheck.txt:431: trailing whitespace.
++  ╬ô┬ú├┤ plan tab loads for authorized admin                                                                          0.22s  
+AUDIT/evidence/phase7_full_test_recheck.txt:432: trailing whitespace.
++  ╬ô┬ú├┤ configured price enables checkout without rendering secret values                                            0.21s  
+AUDIT/evidence/phase7_full_test_recheck.txt:435: trailing whitespace.
++  ╬ô┬ú├┤ product guide has working open and close controls                                                            3.49s  
+AUDIT/evidence/phase7_full_test_recheck.txt:436: trailing whitespace.
++  ╬ô┬ú├┤ close control is not buried behind the backdrop                                                              3.43s  
+AUDIT/evidence/phase7_full_test_recheck.txt:437: trailing whitespace.
++  ╬ô┬ú├┤ built assets include the native close fallback                                                               2.94s  
+AUDIT/evidence/phase7_full_test_recheck.txt:438: trailing whitespace.
++  ╬ô┬ú├┤ every x and dismiss control has a wired close hook                                                           3.04s  
+AUDIT/evidence/phase7_full_test_recheck.txt:439: trailing whitespace.
++  ╬ô┬ú├┤ api csp never allows unsafe eval                                                                             3.11s  
+AUDIT/evidence/phase7_full_test_recheck.txt:442: trailing whitespace.
++  ╬ô┬ú├┤ guide is available on every major page with data set "dashboard"                                             0.75s  
+AUDIT/evidence/phase7_full_test_recheck.txt:443: trailing whitespace.
++  ╬ô┬ú├┤ guide is available on every major page with data set "getting started"                                       0.65s  
+AUDIT/evidence/phase7_full_test_recheck.txt:444: trailing whitespace.
++  ╬ô┬ú├┤ guide is available on every major page with data set "customers"                                             0.67s  
+AUDIT/evidence/phase7_full_test_recheck.txt:445: trailing whitespace.
++  ╬ô┬ú├┤ guide is available on every major page with data set "leads"                                                 0.91s  
+AUDIT/evidence/phase7_full_test_recheck.txt:446: trailing whitespace.
++  ╬ô┬ú├┤ guide is available on every major page with data set "quotations"                                            0.66s  
+AUDIT/evidence/phase7_full_test_recheck.txt:447: trailing whitespace.
++  ╬ô┬ú├┤ guide is available on every major page with data set "purchase orders"                                       0.81s  
+AUDIT/evidence/phase7_full_test_recheck.txt:448: trailing whitespace.
++  ╬ô┬ú├┤ guide is available on every major page with data set "products"                                              0.66s  
+AUDIT/evidence/phase7_full_test_recheck.txt:449: trailing whitespace.
++  ╬ô┬ú├┤ guide is available on every major page with data set "shipments"                                             1.54s  
+AUDIT/evidence/phase7_full_test_recheck.txt:450: trailing whitespace.
++  ╬ô┬ú├┤ guide is available on every major page with data set "finance"                                               1.60s  
+AUDIT/evidence/phase7_full_test_recheck.txt:451: trailing whitespace.
++  ╬ô┬ú├┤ guide is available on every major page with data set "support"                                               0.67s  
+AUDIT/evidence/phase7_full_test_recheck.txt:452: trailing whitespace.
++  ╬ô┬ú├┤ guide is available on every major page with data set "users"                                                 0.67s  
+AUDIT/evidence/phase7_full_test_recheck.txt:453: trailing whitespace.
++  ╬ô┬ú├┤ guide is available on every major page with data set "audit logs"                                            0.61s  
+AUDIT/evidence/phase7_full_test_recheck.txt:454: trailing whitespace.
++  ╬ô┬ú├┤ guide lists all eighty four pipelines on a single page                                                       0.78s  
+AUDIT/evidence/phase7_full_test_recheck.txt:455: trailing whitespace.
++  ╬ô┬ú├┤ guide introduction explains the product and process                                                          0.73s  
+AUDIT/evidence/phase7_full_test_recheck.txt:456: trailing whitespace.
++  ╬ô┬ú├┤ guide is page aware on finance pages                                                                         0.64s  
+AUDIT/evidence/phase7_full_test_recheck.txt:457: trailing whitespace.
++  ╬ô┬ú├┤ guide is page aware on crm pages                                                                             0.72s  
+AUDIT/evidence/phase7_full_test_recheck.txt:458: trailing whitespace.
++  ╬ô┬ú├┤ page guide service maps routes and paths to domains                                                          0.42s  
+AUDIT/evidence/phase7_full_test_recheck.txt:459: trailing whitespace.
++  ╬ô┬ú├┤ page guide service builds labels and questions                                                               0.43s  
+AUDIT/evidence/phase7_full_test_recheck.txt:462: trailing whitespace.
++  ╬ô┬ú├┤ local development keeps http return urls                                                                     0.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:463: trailing whitespace.
++  ╬ô┬ú├┤ production falls back to https app url when env has stale localhost url                                      0.10s  
+AUDIT/evidence/phase7_full_test_recheck.txt:464: trailing whitespace.
++  ╬ô┬ú├┤ production rejects http app url for stripe return urls                                                       0.10s  
+AUDIT/evidence/phase7_full_test_recheck.txt:465: trailing whitespace.
++  ╬ô┬ú├┤ force https redirects http in production but exempts webhook and health                                      0.10s  
+AUDIT/evidence/phase7_full_test_recheck.txt:466: trailing whitespace.
++  ╬ô┬ú├┤ force https does not redirect local development                                                              0.10s  
+AUDIT/evidence/phase7_full_test_recheck.txt:469: trailing whitespace.
++  ╬ô┬ú├┤ 500 stock iterations stay within query budget                                                                2.88s  
+AUDIT/evidence/phase7_full_test_recheck.txt:470: trailing whitespace.
++  ╬ô┬ú├┤ dashboard aggregates are cached and invalidated                                                              0.12s  
+AUDIT/evidence/phase7_full_test_recheck.txt:471: trailing whitespace.
++  ╬ô┬ú├┤ api pagination is clamped centrally                                                                          0.10s  
+AUDIT/evidence/phase7_full_test_recheck.txt:472: trailing whitespace.
++  ╬ô┬ú├┤ enterprise load test 500 iteration query budget                                                              0.75s  
+AUDIT/evidence/phase7_full_test_recheck.txt:475: trailing whitespace.
++  ╬ô┬ú├┤ another companys documents are never returned                                                                0.30s  
+AUDIT/evidence/phase7_full_test_recheck.txt:476: trailing whitespace.
++  ╬ô┬ú├┤ null company documents are never returned to a tenant                                                        0.31s  
+AUDIT/evidence/phase7_full_test_recheck.txt:477: trailing whitespace.
++  ╬ô┬ú├┤ finance hr and admin pipelines require module permission                                                     0.33s  
+AUDIT/evidence/phase7_full_test_recheck.txt:478: trailing whitespace.
++  ╬ô┬ú├┤ restricted source models are filtered even inside an allowed domain                                          0.26s  
+AUDIT/evidence/phase7_full_test_recheck.txt:479: trailing whitespace.
++  ╬ô┬ú├┤ stats and domains are company scoped                                                                         0.28s  
+AUDIT/evidence/phase7_full_test_recheck.txt:480: trailing whitespace.
++  ╬ô┬ú├┤ retrieved snippets are sanitized before return                                                               0.25s  
+AUDIT/evidence/phase7_full_test_recheck.txt:483: trailing whitespace.
++  ╬ô┬ú├┤ registry defines exactly eighty four pipelines                                                               0.23s  
+AUDIT/evidence/phase7_full_test_recheck.txt:484: trailing whitespace.
++  ╬ô┬ú├┤ vector store registers eighty four unique pipelines                                                          0.31s  
+AUDIT/evidence/phase7_full_test_recheck.txt:485: trailing whitespace.
++  ╬ô┬ú├┤ embeddings rank related text higher                                                                          0.22s  
+AUDIT/evidence/phase7_full_test_recheck.txt:486: trailing whitespace.
++  ╬ô┬ú├┤ dashboard renders for super admin                                                                            0.73s  
+AUDIT/evidence/phase7_full_test_recheck.txt:487: trailing whitespace.
++  ╬ô┬ú├┤ query endpoint returns local answer with sources                                                             0.47s  
+AUDIT/evidence/phase7_full_test_recheck.txt:488: trailing whitespace.
++  ╬ô┬ú├┤ unknown pipeline is rejected                                                                                 0.30s  
+AUDIT/evidence/phase7_full_test_recheck.txt:489: trailing whitespace.
++  ╬ô┬ú├┤ sync endpoint indexes pipeline documents                                                                     0.36s  
+AUDIT/evidence/phase7_full_test_recheck.txt:490: trailing whitespace.
++  ╬ô┬ú├┤ api lists all pipelines                                                                                      0.31s  
+AUDIT/evidence/phase7_full_test_recheck.txt:493: trailing whitespace.
++  ╬ô┬ú├┤ guests are redirected from the tour                                                                          0.18s  
+AUDIT/evidence/phase7_full_test_recheck.txt:494: trailing whitespace.
++  ╬ô┬ú├┤ tour renders all seven domains and their pipelines                                                           0.72s  
+AUDIT/evidence/phase7_full_test_recheck.txt:495: trailing whitespace.
++  ╬ô┬ú├┤ tour explains live usage benefits and governance                                                             0.32s  
+AUDIT/evidence/phase7_full_test_recheck.txt:496: trailing whitespace.
++  ╬ô┬ú├┤ tour route is not shadowed by the pipeline json route                                                        0.29s  
+AUDIT/evidence/phase7_full_test_recheck.txt:497: trailing whitespace.
++  ╬ô┬ú├┤ rag workspace links to the tour                                                                              0.24s  
+AUDIT/evidence/phase7_full_test_recheck.txt:500: trailing whitespace.
++  ╬ô┬ú├┤ security headers present on dashboard                                                                        5.31s  
+AUDIT/evidence/phase7_full_test_recheck.txt:501: trailing whitespace.
++  ╬ô┬ú├┤ security headers present on login page                                                                       3.56s  
+AUDIT/evidence/phase7_full_test_recheck.txt:502: trailing whitespace.
++  ╬ô┬ú├┤ content security policy header present                                                                       3.82s  
+AUDIT/evidence/phase7_full_test_recheck.txt:503: trailing whitespace.
++  ╬ô┬ú├┤ permissions policy restricts dangerous features                                                              3.79s  
+AUDIT/evidence/phase7_full_test_recheck.txt:504: trailing whitespace.
++  ╬ô┬ú├┤ x permitted cross domain policies                                                                            3.86s  
+AUDIT/evidence/phase7_full_test_recheck.txt:505: trailing whitespace.
++  ╬ô┬ú├┤ security headers on api endpoints                                                                            3.71s  
+AUDIT/evidence/phase7_full_test_recheck.txt:506: trailing whitespace.
++  ╬ô┬ú├┤ login form has csrf token                                                                                    3.49s  
+AUDIT/evidence/phase7_full_test_recheck.txt:507: trailing whitespace.
++  ╬ô┬ú├┤ csrf middleware is registered                                                                                3.36s  
+AUDIT/evidence/phase7_full_test_recheck.txt:508: trailing whitespace.
++  ╬ô┬ú├┤ logout requires post with csrf                                                                               3.44s  
+AUDIT/evidence/phase7_full_test_recheck.txt:509: trailing whitespace.
++  ╬ô┬ú├┤ session regenerated on login                                                                                 3.78s  
+AUDIT/evidence/phase7_full_test_recheck.txt:510: trailing whitespace.
++  ╬ô┬ú├┤ database session driver used in production                                                                   3.38s  
+AUDIT/evidence/phase7_full_test_recheck.txt:511: trailing whitespace.
++  ╬ô┬ú├┤ session encryption configured                                                                                3.43s  
+AUDIT/evidence/phase7_full_test_recheck.txt:512: trailing whitespace.
++  ╬ô┬ú├┤ session http only cookie                                                                                     3.55s  
+AUDIT/evidence/phase7_full_test_recheck.txt:513: trailing whitespace.
++  ╬ô┬ú├┤ session same site cookie configured                                                                          3.55s  
+AUDIT/evidence/phase7_full_test_recheck.txt:514: trailing whitespace.
++  ╬ô┬ú├┤ session serialization is json                                                                                3.62s  
+AUDIT/evidence/phase7_full_test_recheck.txt:515: trailing whitespace.
++  ╬ô┬ú├┤ bcrypt or argon2 hashing configured                                                                          4.03s  
+AUDIT/evidence/phase7_full_test_recheck.txt:516: trailing whitespace.
++  ╬ô┬ú├┤ bcrypt rounds configured in env example                                                                      4.09s  
+AUDIT/evidence/phase7_full_test_recheck.txt:517: trailing whitespace.
++  ╬ô┬ú├┤ password hash is not reversible                                                                              4.19s  
+AUDIT/evidence/phase7_full_test_recheck.txt:518: trailing whitespace.
++  ╬ô┬ú├┤ reset password uses strong validation                                                                        3.74s  
+AUDIT/evidence/phase7_full_test_recheck.txt:519: trailing whitespace.
++  ╬ô┬ú├┤ login has throttle protection                                                                                3.80s  
+AUDIT/evidence/phase7_full_test_recheck.txt:520: trailing whitespace.
++  ╬ô┬ú├┤ forgot password has rate limiting                                                                            5.77s  
+AUDIT/evidence/phase7_full_test_recheck.txt:521: trailing whitespace.
++  ╬ô┬ú├┤ login throttle service blocks after max attempts                                                             4.44s  
+AUDIT/evidence/phase7_full_test_recheck.txt:522: trailing whitespace.
++  ╬ô┬ú├┤ login throttle clears on success                                                                             4.22s  
+AUDIT/evidence/phase7_full_test_recheck.txt:523: trailing whitespace.
++  ╬ô┬ú├┤ throttle provides delay seconds when blocked                                                                 3.49s  
+AUDIT/evidence/phase7_full_test_recheck.txt:524: trailing whitespace.
++  ╬ô┬ú├┤ sql injection in login email blocked                                                                         4.30s  
+AUDIT/evidence/phase7_full_test_recheck.txt:525: trailing whitespace.
++  ╬ô┬ú├┤ sql injection in search blocked                                                                              4.42s  
+AUDIT/evidence/phase7_full_test_recheck.txt:526: trailing whitespace.
++  ╬ô┬ú├┤ api protection detects sql injection patterns                                                                4.27s  
+AUDIT/evidence/phase7_full_test_recheck.txt:527: trailing whitespace.
++  ╬ô┬ú├┤ api protection detects xss in request                                                                        3.95s  
+AUDIT/evidence/phase7_full_test_recheck.txt:528: trailing whitespace.
++  ╬ô┬ú├┤ xss in login email not reflected                                                                             3.85s  
+AUDIT/evidence/phase7_full_test_recheck.txt:529: trailing whitespace.
++  ╬ô┬ú├┤ dashboard has security headers against xss                                                                   4.84s  
+AUDIT/evidence/phase7_full_test_recheck.txt:530: trailing whitespace.
++  ╬ô┬ú├┤ api protection detects multiple xss patterns                                                                 5.62s  
+AUDIT/evidence/phase7_full_test_recheck.txt:531: trailing whitespace.
++  ╬ô┬ú├┤ selfie upload validates file type                                                                            6.03s  
+AUDIT/evidence/phase7_full_test_recheck.txt:532: trailing whitespace.
++  ╬ô┬ú├┤ selfie upload validates file size                                                                            7.33s  
+AUDIT/evidence/phase7_full_test_recheck.txt:533: trailing whitespace.
++  ╬ô┬ú├┤ session lifetime configured                                                                                  5.01s  
+AUDIT/evidence/phase7_full_test_recheck.txt:534: trailing whitespace.
++  ╬ô┬ú├┤ session expire on close configured                                                                           3.56s  
+AUDIT/evidence/phase7_full_test_recheck.txt:535: trailing whitespace.
++  ╬ô┬ú├┤ session secure cookie config                                                                                 3.27s  
+AUDIT/evidence/phase7_full_test_recheck.txt:536: trailing whitespace.
++  ╬ô┬ú├┤ 500 errors dont expose stack traces                                                                          3.12s  
+AUDIT/evidence/phase7_full_test_recheck.txt:537: trailing whitespace.
++  ╬ô┬ú├┤ api error responses dont expose internal paths                                                               3.50s  
+AUDIT/evidence/phase7_full_test_recheck.txt:538: trailing whitespace.
++  ╬ô┬ú├┤ validation errors dont expose db details                                                                     4.12s  
+AUDIT/evidence/phase7_full_test_recheck.txt:539: trailing whitespace.
++  ╬ô┬ú├┤ disabled account error is generic                                                                            4.63s  
+AUDIT/evidence/phase7_full_test_recheck.txt:540: trailing whitespace.
++  ╬ô┬ú├┤ env example has no real api keys                                                                             4.09s  
+AUDIT/evidence/phase7_full_test_recheck.txt:541: trailing whitespace.
++  ╬ô┬ú├┤ env example api keys are empty                                                                               4.16s  
+AUDIT/evidence/phase7_full_test_recheck.txt:542: trailing whitespace.
++  ╬ô┬ú├┤ env example password is placeholder                                                                          4.95s  
+AUDIT/evidence/phase7_full_test_recheck.txt:543: trailing whitespace.
++  ╬ô┬ú├┤ session cookie name is custom                                                                                5.17s  
+AUDIT/evidence/phase7_full_test_recheck.txt:544: trailing whitespace.
++  ╬ô┬ú├┤ password validation requires minimum length                                                                  4.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:545: trailing whitespace.
++  ╬ô┬ú├┤ login controller prevents user enumeration                                                                   5.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:546: trailing whitespace.
++  ╬ô┬ú├┤ step up auth middleware exists                                                                               4.35s  
+AUDIT/evidence/phase7_full_test_recheck.txt:547: trailing whitespace.
++  ╬ô┬ú├┤ emergency lockdown middleware exists                                                                         4.75s  
+AUDIT/evidence/phase7_full_test_recheck.txt:548: trailing whitespace.
++  ╬ô┬ú├┤ force https middleware exists                                                                                4.86s  
+AUDIT/evidence/phase7_full_test_recheck.txt:549: trailing whitespace.
++  ╬ô┬ú├┤ two factor middleware exists                                                                                 5.85s  
+AUDIT/evidence/phase7_full_test_recheck.txt:550: trailing whitespace.
++  ╬ô┬ú├┤ security headers middleware exists                                                                           5.71s  
+AUDIT/evidence/phase7_full_test_recheck.txt:551: trailing whitespace.
++  ╬ô┬ú├┤ api protection middleware exists                                                                             4.68s  
+AUDIT/evidence/phase7_full_test_recheck.txt:552: trailing whitespace.
++  ╬ô┬ú├┤ session controller allows viewing sessions                                                                   7.14s  
+AUDIT/evidence/phase7_full_test_recheck.txt:553: trailing whitespace.
++  ╬ô┬ú├┤ data deletion requires password confirmation                                                                 8.17s  
+AUDIT/evidence/phase7_full_test_recheck.txt:554: trailing whitespace.
++  ╬ô┬ú├┤ data deletion requires exact confirmation                                                                    6.96s  
+AUDIT/evidence/phase7_full_test_recheck.txt:555: trailing whitespace.
++  ╬ô┬ú├┤ user model has expected fields                                                                               4.37s  
+AUDIT/evidence/phase7_full_test_recheck.txt:556: trailing whitespace.
++  ╬ô┬ú├┤ api protection blocks known attack paths                                                                     5.60s  
+AUDIT/evidence/phase7_full_test_recheck.txt:557: trailing whitespace.
++  ╬ô┬ú├┤ api protection ip block works                                                                                6.20s  
+AUDIT/evidence/phase7_full_test_recheck.txt:558: trailing whitespace.
++  ╬ô┬ú├┤ registration steps have rate limiting                                                                        5.03s  
+AUDIT/evidence/phase7_full_test_recheck.txt:559: trailing whitespace.
++  ╬ô┬ú├┤ password reset has rate limiting                                                                             6.03s  
+AUDIT/evidence/phase7_full_test_recheck.txt:560: trailing whitespace.
++  ╬ô┬ú├┤ login success returns csrf token                                                                             5.25s  
+AUDIT/evidence/phase7_full_test_recheck.txt:563: trailing whitespace.
++  ╬ô┬ú├┤ of company fails closed without a company context                                                            4.36s  
+AUDIT/evidence/phase7_full_test_recheck.txt:564: trailing whitespace.
++  ╬ô┬ú├┤ user of company also fails closed                                                                            4.47s  
+AUDIT/evidence/phase7_full_test_recheck.txt:565: trailing whitespace.
++  ╬ô┬ú├┤ of company still works with an explicit company id                                                           3.77s  
+AUDIT/evidence/phase7_full_test_recheck.txt:566: trailing whitespace.
++  ╬ô┬ú├┤ self registration without invitation is rejected                                                             6.35s  
+AUDIT/evidence/phase7_full_test_recheck.txt:567: trailing whitespace.
++  ╬ô┬ú├┤ tampered or expired invitation is rejected                                                                   5.32s  
+AUDIT/evidence/phase7_full_test_recheck.txt:568: trailing whitespace.
++  ╬ô┬ú├┤ verified registration creates a company bound user without logging in                                        5.94s  
+AUDIT/evidence/phase7_full_test_recheck.txt:569: trailing whitespace.
++  ╬ô┬ú├┤ registration step3 cannot create a null company user                                                         4.84s  
+AUDIT/evidence/phase7_full_test_recheck.txt:570: trailing whitespace.
++  ╬ô┬ú├┤ api responses carry the full security header set without unsafe eval                                         4.74s  
+AUDIT/evidence/phase7_full_test_recheck.txt:571: trailing whitespace.
++  ╬ô┬ú├┤ user preference mass assignment is fillable only                                                             4.72s  
+AUDIT/evidence/phase7_full_test_recheck.txt:572: trailing whitespace.
++  ╬ô┬ú├┤ ai key test flash never contains any part of the key                                                         5.19s  
+AUDIT/evidence/phase7_full_test_recheck.txt:575: trailing whitespace.
++  ╬ô┬ú├┤ capture records error report and audit log                                                                   0.23s  
+AUDIT/evidence/phase7_full_test_recheck.txt:576: trailing whitespace.
++  ╬ô┬ú├┤ request data is sanitised                                                                                    0.50s  
+AUDIT/evidence/phase7_full_test_recheck.txt:577: trailing whitespace.
++  ╬ô┬ú├┤ secret shaped fields and query strings are redacted                                                          0.20s  
+AUDIT/evidence/phase7_full_test_recheck.txt:578: trailing whitespace.
++  ╬ô┬ú├┤ middleware renders safe fallback outside debug                                                               0.35s  
+AUDIT/evidence/phase7_full_test_recheck.txt:579: trailing whitespace.
++  ╬ô┬ú├┤ middleware rethrows validation exceptions                                                                    0.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:580: trailing whitespace.
++  ╬ô┬ú├┤ csrf exceptions are never swallowed                                                                          0.14s  
+AUDIT/evidence/phase7_full_test_recheck.txt:581: trailing whitespace.
++  ╬ô┬ú├┤ duplicate errors are deduplicated into one report                                                            0.16s  
+AUDIT/evidence/phase7_full_test_recheck.txt:584: trailing whitespace.
++  ╬ô┬ú├┤ crm customers index loads                                                                                    3.88s  
+AUDIT/evidence/phase7_full_test_recheck.txt:585: trailing whitespace.
++  ╬ô┬ú├┤ inventory products index loads                                                                               3.93s  
+AUDIT/evidence/phase7_full_test_recheck.txt:586: trailing whitespace.
++  ╬ô┬ú├┤ finance invoices index loads                                                                                 4.86s  
+AUDIT/evidence/phase7_full_test_recheck.txt:587: trailing whitespace.
++  ╬ô┬ú├┤ logistics shipments index loads                                                                              5.36s  
+AUDIT/evidence/phase7_full_test_recheck.txt:588: trailing whitespace.
++  ╬ô┬ú├┤ procurement purchase orders index loads                                                                      6.02s  
+AUDIT/evidence/phase7_full_test_recheck.txt:591: trailing whitespace.
++  ╬ô┬ú├┤ settings pages return 200 for authorized admin                                                               6.30s  
+AUDIT/evidence/phase7_full_test_recheck.txt:592: trailing whitespace.
++  ╬ô┬ú├┤ settings pages reject unauthorized users and guests                                                          4.83s  
+AUDIT/evidence/phase7_full_test_recheck.txt:593: trailing whitespace.
++  ╬ô┬ú├┤ checkout uses server side price and never exposes secrets                                                    6.11s  
+AUDIT/evidence/phase7_full_test_recheck.txt:594: trailing whitespace.
++  ╬ô┬ú├┤ checkout requires step up and rejects unconfigured layers                                                    6.82s  
+AUDIT/evidence/phase7_full_test_recheck.txt:595: trailing whitespace.
++  ╬ô┬ú├┤ webhook rejects invalid and stale signatures                                                                 4.72s  
+AUDIT/evidence/phase7_full_test_recheck.txt:596: trailing whitespace.
++  ╬ô┬ú├┤ webhook activates and is idempotent                                                                          9.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:597: trailing whitespace.
++  ╬ô┬ú├┤ subscription cancellation revokes only the paid layer                                                        5.37s  
+AUDIT/evidence/phase7_full_test_recheck.txt:598: trailing whitespace.
++  ╬ô┬ú├┤ billing portal uses the stored customer id                                                                   6.00s  
+AUDIT/evidence/phase7_full_test_recheck.txt:599: trailing whitespace.
++  ╬ô┬ú├┤ plan tab shows billing portal action when a customer exists                                                 10.19s  
+AUDIT/evidence/phase7_full_test_recheck.txt:600: trailing whitespace.
++  ╬ô┬ú├┤ billing portal fails closed without a stripe customer                                                        4.38s  
+AUDIT/evidence/phase7_full_test_recheck.txt:601: trailing whitespace.
++  ╬ô┬ú├┤ super admin cannot access another tenants record by id                                                       5.12s  
+AUDIT/evidence/phase7_full_test_recheck.txt:602: trailing whitespace.
++  ╬ô┬ú├┤ step up rejects protocol relative open redirect                                                              4.62s  
+AUDIT/evidence/phase7_full_test_recheck.txt:603: trailing whitespace.
++  ╬ô┬ú├┤ unpaid checkout does not activate entitlement                                                                4.24s  
+AUDIT/evidence/phase7_full_test_recheck.txt:604: trailing whitespace.
++  ╬ô┬ú├┤ stale event cannot reactivate revoked entitlement                                                            4.30s  
+AUDIT/evidence/phase7_full_test_recheck.txt:605: trailing whitespace.
++  ╬ô┬ú├┤ stuck processing claim is retried                                                                            3.75s  
+AUDIT/evidence/phase7_full_test_recheck.txt:606: trailing whitespace.
++  ╬ô┬ú├┤ conflicting metadata cannot move subscription to another tenant                                              3.81s  
+AUDIT/evidence/phase7_full_test_recheck.txt:607: trailing whitespace.
++  ╬ô┬ú├┤ empty customer id does not wipe stored customer                                                              3.18s  
+AUDIT/evidence/phase7_full_test_recheck.txt:608: trailing whitespace.
++  ╬ô┬ú├┤ checkout rejects unsafe api base without sending request                                                     3.25s  
+AUDIT/evidence/phase7_full_test_recheck.txt:609: trailing whitespace.
++  ╬ô┬ú├┤ checkout rejects session url from unexpected host                                                            2.87s  
+AUDIT/evidence/phase7_full_test_recheck.txt:610: trailing whitespace.
++  ╬ô┬ú├┤ portal rejects return url on another host                                                                    3.92s  
+AUDIT/evidence/phase7_full_test_recheck.txt:611: trailing whitespace.
++  ╬ô┬ú├┤ async payment succeeded activates entitlement                                                                3.74s  
+AUDIT/evidence/phase7_full_test_recheck.txt:612: trailing whitespace.
++  ╬ô┬ú├┤ invoice paid activates entitlement with period end                                                           3.29s  
+AUDIT/evidence/phase7_full_test_recheck.txt:613: trailing whitespace.
++  ╬ô┬ú├┤ invoice payment failed sets bounded grace                                                                    3.31s  
+AUDIT/evidence/phase7_full_test_recheck.txt:614: trailing whitespace.
++  ╬ô┬ú├┤ cancellation never deletes business records                                                                  3.38s  
+AUDIT/evidence/phase7_full_test_recheck.txt:615: trailing whitespace.
++  ╬ô┬ú├┤ full refund revokes entitlement and preserves business records                                               4.03s  
+AUDIT/evidence/phase7_full_test_recheck.txt:616: trailing whitespace.
++  ╬ô┬ú├┤ partial refund does not revoke entitlement                                                                   3.50s  
+AUDIT/evidence/phase7_full_test_recheck.txt:617: trailing whitespace.
++  ╬ô┬ú├┤ dispute created revokes entitlement                                                                          4.11s  
+AUDIT/evidence/phase7_full_test_recheck.txt:618: trailing whitespace.
++  ╬ô┬ú├┤ reconciliation revokes canceled subscription                                                                 4.68s  
+AUDIT/evidence/phase7_full_test_recheck.txt:619: trailing whitespace.
++  ╬ô┬ú├┤ reconciliation fails closed without stripe secret                                                            3.92s  
+AUDIT/evidence/phase7_full_test_recheck.txt:622: trailing whitespace.
++  ╬ô┬ú├┤ sanitize redacts secrets and personal data                                                                   1.33s  
+AUDIT/evidence/phase7_full_test_recheck.txt:623: trailing whitespace.
++  ╬ô┬ú├┤ sanitize neutralises prompt injection instructions                                                           0.16s  
+AUDIT/evidence/phase7_full_test_recheck.txt:624: trailing whitespace.
++  ╬ô┬ú├┤ sanitize prompt merges system and user counts                                                                0.17s  
+AUDIT/evidence/phase7_full_test_recheck.txt:625: trailing whitespace.
++  ╬ô┬ú├┤ sanitize prompt is a no op when the shield is disabled                                                       0.29s  
+AUDIT/evidence/phase7_full_test_recheck.txt:626: trailing whitespace.
++  ╬ô┬ú├┤ pii redaction can be disabled without disabling secret redaction                                             0.27s  
+AUDIT/evidence/phase7_full_test_recheck.txt:627: trailing whitespace.
++  ╬ô┬ú├┤ redaction telemetry is recorded without prompt text                                                          0.16s  
+AUDIT/evidence/phase7_full_test_recheck.txt:628: trailing whitespace.
++  ╬ô┬ú├┤ injection telemetry is recorded at medium severity                                                           0.19s  
+AUDIT/evidence/phase7_full_test_recheck.txt:629: trailing whitespace.
++  ╬ô┬ú├┤ clean prompts write no security events                                                                       0.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:630: trailing whitespace.
++  ╬ô┬ú├┤ inspect request blocks sql injection                                                                         0.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:631: trailing whitespace.
++  ╬ô┬ú├┤ inspect request blocks path traversal and scanner signatures                                                 0.20s  
+AUDIT/evidence/phase7_full_test_recheck.txt:632: trailing whitespace.
++  ╬ô┬ú├┤ inspect request allows normal business questions                                                             0.16s  
+AUDIT/evidence/phase7_full_test_recheck.txt:633: trailing whitespace.
++  ╬ô┬ú├┤ inspect request rate limits a single user                                                                    0.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:634: trailing whitespace.
++  ╬ô┬ú├┤ middleware blocks an attack before it reaches the ai controller                                              0.23s  
+AUDIT/evidence/phase7_full_test_recheck.txt:635: trailing whitespace.
++  ╬ô┬ú├┤ status reports four layers and activation state                                                              0.14s  
+AUDIT/evidence/phase7_full_test_recheck.txt:636: trailing whitespace.
++  ╬ô┬ú├┤ gateway redacts pii before the prompt reaches the provider                                                   0.16s  
+AUDIT/evidence/phase7_full_test_recheck.txt:639: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot publish a global product update                                                          5.02s  
+AUDIT/evidence/phase7_full_test_recheck.txt:640: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot delete a global announcement                                                             4.17s  
+AUDIT/evidence/phase7_full_test_recheck.txt:641: trailing whitespace.
++  ╬ô┬ú├┤ tenant admin cannot delete a global product update                                                           4.07s  
+AUDIT/evidence/phase7_full_test_recheck.txt:642: trailing whitespace.
++  ╬ô┬ú├┤ web lead rejects a foreign assignee                                                                          3.85s  
+AUDIT/evidence/phase7_full_test_recheck.txt:643: trailing whitespace.
++  ╬ô┬ú├┤ web opportunity rejects foreign customer and assignee                                                        3.68s  
+AUDIT/evidence/phase7_full_test_recheck.txt:644: trailing whitespace.
++  ╬ô┬ú├┤ web activity rejects a foreign assignee                                                                      4.50s  
+AUDIT/evidence/phase7_full_test_recheck.txt:645: trailing whitespace.
++  ╬ô┬ú├┤ web product rejects a foreign supplier                                                                       6.56s  
+AUDIT/evidence/phase7_full_test_recheck.txt:646: trailing whitespace.
++  ╬ô┬ú├┤ web warehouse rejects a foreign manager                                                                      4.53s  
+AUDIT/evidence/phase7_full_test_recheck.txt:647: trailing whitespace.
++  ╬ô┬ú├┤ web journal rejects a foreign account                                                                        7.70s  
+AUDIT/evidence/phase7_full_test_recheck.txt:648: trailing whitespace.
++  ╬ô┬ú├┤ web account rejects a foreign parent                                                                         4.77s  
+AUDIT/evidence/phase7_full_test_recheck.txt:649: trailing whitespace.
++  ╬ô┬ú├┤ api lead rejects a foreign assignee                                                                          6.25s  
+AUDIT/evidence/phase7_full_test_recheck.txt:650: trailing whitespace.
++  ╬ô┬ú├┤ api opportunity rejects a foreign assignee                                                                   4.65s  
+AUDIT/evidence/phase7_full_test_recheck.txt:651: trailing whitespace.
++  ╬ô┬ú├┤ api warehouse rejects a foreign manager                                                                      3.96s  
+AUDIT/evidence/phase7_full_test_recheck.txt:654: trailing whitespace.
++  ╬ô┬ú├┤ read only token can read but not mutate                                                                      0.20s  
+AUDIT/evidence/phase7_full_test_recheck.txt:655: trailing whitespace.
++  ╬ô┬ú├┤ write token cannot be used for unrelated modules                                                             0.59s  
+AUDIT/evidence/phase7_full_test_recheck.txt:656: trailing whitespace.
++  ╬ô┬ú├┤ ai and rag routes require ai abilities                                                                       0.25s  
+AUDIT/evidence/phase7_full_test_recheck.txt:657: trailing whitespace.
++  ╬ô┬ú├┤ limited token cannot manage tokens                                                                           0.12s  
+AUDIT/evidence/phase7_full_test_recheck.txt:658: trailing whitespace.
++  ╬ô┬ú├┤ rag scoped ability is accepted on rag routes                                                                 0.13s  
+AUDIT/evidence/phase7_full_test_recheck.txt:659: trailing whitespace.
++  ╬ô┬ú├┤ session and first party requests are not blocked by abilities                                                0.14s  
+AUDIT/evidence/phase7_full_test_recheck.txt:662: trailing whitespace.
++  ╬ô┬ú├┤ validate image accepts a real png                                                                            3.57s  
+AUDIT/evidence/phase7_full_test_recheck.txt:663: trailing whitespace.
++  ╬ô┬ú├┤ validate image rejects svg and script polyglots                                                              2.98s  
+AUDIT/evidence/phase7_full_test_recheck.txt:664: trailing whitespace.
++  ╬ô┬ú├┤ logo upload rejects svg                                                                                      3.40s  
+AUDIT/evidence/phase7_full_test_recheck.txt:665: trailing whitespace.
++  ╬ô┬ú├┤ logo upload accepts valid raster and uses uuid name                                                          3.33s  
+AUDIT/evidence/phase7_full_test_recheck.txt:666: trailing whitespace.
++  ╬ô┬ú├┤ support screenshot is private and uses uuid filename                                                        29.01s  
+AUDIT/evidence/phase7_full_test_recheck.txt:667: trailing whitespace.
++  ╬ô┬ú├┤ support screenshot rejects svg                                                                               5.03s  
+AUDIT/evidence/phase7_full_test_recheck.txt:670: trailing whitespace.
++  ╬ô┬ú├┤ crm full workflow                                                                                            3.34s  
+AUDIT/evidence/phase7_full_test_recheck.txt:671: trailing whitespace.
++  ╬ô┬ú├┤ crm customer create requires name                                                                            0.85s  
+AUDIT/evidence/phase7_full_test_recheck.txt:672: trailing whitespace.
++  ╬ô┬ú├┤ crm lead create requires contact name                                                                        0.87s  
+AUDIT/evidence/phase7_full_test_recheck.txt:673: trailing whitespace.
++  ╬ô┬ú├┤ crm opportunity requires name                                                                                1.23s  
+AUDIT/evidence/phase7_full_test_recheck.txt:674: trailing whitespace.
++  ╬ô┬ú├┤ crm viewer cannot create customer                                                                            1.02s  
+AUDIT/evidence/phase7_full_test_recheck.txt:675: trailing whitespace.
++  ╬ô┬ú├┤ crm viewer cannot create lead                                                                                0.94s  
+AUDIT/evidence/phase7_full_test_recheck.txt:676: trailing whitespace.
++  ╬ô┬ú├┤ crm sales user can create customer and lead                                                                  1.14s  
+AUDIT/evidence/phase7_full_test_recheck.txt:677: trailing whitespace.
++  ╬ô┬ú├┤ crm other company cannot see customers                                                                       0.91s  
+AUDIT/evidence/phase7_full_test_recheck.txt:678: trailing whitespace.
++  ╬ô┬ú├┤ crm company isolation contacts                                                                               1.79s  
+AUDIT/evidence/phase7_full_test_recheck.txt:679: trailing whitespace.
++  ╬ô┬ú├┤ sales full workflow                                                                                          1.10s  
+AUDIT/evidence/phase7_full_test_recheck.txt:680: trailing whitespace.
++  ╬ô┬ú├┤ sales quotation create requires customer                                                                     1.99s  
+AUDIT/evidence/phase7_full_test_recheck.txt:681: trailing whitespace.
++  ╬ô┬ú├┤ sales invoice create requires issue date                                                                     2.96s  
+AUDIT/evidence/phase7_full_test_recheck.txt:682: trailing whitespace.
++  ╬ô┬ú├┤ sales viewer cannot create quotation                                                                         0.98s  
+AUDIT/evidence/phase7_full_test_recheck.txt:683: trailing whitespace.
++  ╬ô┬ú├┤ sales other company cannot see quotations                                                                    1.64s  
+AUDIT/evidence/phase7_full_test_recheck.txt:684: trailing whitespace.
++  ╬ô┬ú├┤ sales payment methods are valid                                                                              0.71s  
+AUDIT/evidence/phase7_full_test_recheck.txt:685: trailing whitespace.
++  ╬ô┬ú├┤ sales payment status transitions                                                                             0.92s  
+AUDIT/evidence/phase7_full_test_recheck.txt:686: trailing whitespace.
++  ╬ô┬ú├┤ procurement full workflow                                                                                    0.89s  
+AUDIT/evidence/phase7_full_test_recheck.txt:687: trailing whitespace.
++  ╬ô┬ú├┤ procurement requisition requires status                                                                      1.08s  
+AUDIT/evidence/phase7_full_test_recheck.txt:688: trailing whitespace.
++  ╬ô┬ú├┤ procurement viewer cannot create supplier                                                                    1.95s  
+AUDIT/evidence/phase7_full_test_recheck.txt:689: trailing whitespace.
++  ╬ô┬ú├┤ procurement other company cannot see suppliers                                                               1.23s  
+AUDIT/evidence/phase7_full_test_recheck.txt:690: trailing whitespace.
++  ╬ô┬ú├┤ procurement supplier status transitions                                                                      3.02s  
+AUDIT/evidence/phase7_full_test_recheck.txt:691: trailing whitespace.
++  ╬ô┬ú├┤ inventory full workflow                                                                                      1.80s  
+AUDIT/evidence/phase7_full_test_recheck.txt:692: trailing whitespace.
++  ╬ô┬ú├┤ inventory stock service available stock                                                                      0.76s  
+AUDIT/evidence/phase7_full_test_recheck.txt:693: trailing whitespace.
++  ╬ô┬ú├┤ inventory warehouse isolation                                                                                0.63s  
+AUDIT/evidence/phase7_full_test_recheck.txt:694: trailing whitespace.
++  ╬ô┬ú├┤ inventory viewer cannot create product                                                                       1.28s  
+AUDIT/evidence/phase7_full_test_recheck.txt:695: trailing whitespace.
++  ╬ô┬ú├┤ inventory other company cannot see products                                                                  1.22s  
+AUDIT/evidence/phase7_full_test_recheck.txt:696: trailing whitespace.
++  ╬ô┬ú├┤ inventory product requires name                                                                              0.83s  
+AUDIT/evidence/phase7_full_test_recheck.txt:697: trailing whitespace.
++  ╬ô┬ú├┤ inventory stock movements track reference                                                                    0.90s  
+AUDIT/evidence/phase7_full_test_recheck.txt:698: trailing whitespace.
++  ╬ô┬ú├┤ finance full workflow                                                                                        1.52s  
+AUDIT/evidence/phase7_full_test_recheck.txt:699: trailing whitespace.
++  ╬ô┬ú├┤ finance auto journal on invoice                                                                              0.90s  
+AUDIT/evidence/phase7_full_test_recheck.txt:700: trailing whitespace.
++  ╬ô┬ú├┤ finance auto journal on payment                                                                              0.77s  
+AUDIT/evidence/phase7_full_test_recheck.txt:701: trailing whitespace.
++  ╬ô┬ú├┤ finance account requires code and name                                                                       5.36s  
+AUDIT/evidence/phase7_full_test_recheck.txt:702: trailing whitespace.
++  ╬ô┬ú├┤ finance journal entry requires balanced lines                                                                0.68s  
+AUDIT/evidence/phase7_full_test_recheck.txt:703: trailing whitespace.
++  ╬ô┬ú├┤ finance viewer can view but not create accounts                                                              2.49s  
+AUDIT/evidence/phase7_full_test_recheck.txt:704: trailing whitespace.
++  ╬ô┬ú├┤ finance other company cannot see accounts                                                                    0.78s  
+AUDIT/evidence/phase7_full_test_recheck.txt:705: trailing whitespace.
++  ╬ô┬ú├┤ logistics full workflow                                                                                      0.81s  
+AUDIT/evidence/phase7_full_test_recheck.txt:706: trailing whitespace.
++  ╬ô┬ú├┤ logistics landed cost types are valid                                                                        0.98s  
+AUDIT/evidence/phase7_full_test_recheck.txt:707: trailing whitespace.
++  ╬ô┬ú├┤ logistics viewer can view but not create                                                                     3.03s  
+AUDIT/evidence/phase7_full_test_recheck.txt:708: trailing whitespace.
++  ╬ô┬ú├┤ logistics other company cannot see shipments                                                                 1.24s  
+AUDIT/evidence/phase7_full_test_recheck.txt:709: trailing whitespace.
++  ╬ô┬ú├┤ logistics shipment modes are valid                                                                           4.53s  
+AUDIT/evidence/phase7_full_test_recheck.txt:710: trailing whitespace.
++  ╬ô┬ú├┤ logistics container status transitions                                                                       1.65s  
+AUDIT/evidence/phase7_full_test_recheck.txt:711: trailing whitespace.
++  ╬ô┬ú├┤ user management full workflow                                                                                0.81s  
+AUDIT/evidence/phase7_full_test_recheck.txt:712: trailing whitespace.
++  ╬ô┬ú├┤ user cannot be created by viewer                                                                             0.84s  
+AUDIT/evidence/phase7_full_test_recheck.txt:713: trailing whitespace.
++  ╬ô┬ú├┤ user permissions are enforced                                                                                0.88s  
+AUDIT/evidence/phase7_full_test_recheck.txt:714: trailing whitespace.
++  ╬ô┬ú├┤ viewer role has view permissions                                                                             2.38s  
+AUDIT/evidence/phase7_full_test_recheck.txt:715: trailing whitespace.
++  ╬ô┬ú├┤ settings full workflow                                                                                       0.81s  
+AUDIT/evidence/phase7_full_test_recheck.txt:716: trailing whitespace.
++  ╬ô┬ú├┤ settings are company isolated                                                                                0.70s  
+AUDIT/evidence/phase7_full_test_recheck.txt:717: trailing whitespace.
++  ╬ô┬ú├┤ settings default value when missing                                                                          0.64s  
+AUDIT/evidence/phase7_full_test_recheck.txt:718: trailing whitespace.
++  ╬ô┬ú├┤ settings json value storage                                                                                  0.69s  
+AUDIT/evidence/phase7_full_test_recheck.txt:719: trailing whitespace.
++  ╬ô┬ú├┤ search finds customers                                                                                       1.85s  
+AUDIT/evidence/phase7_full_test_recheck.txt:720: trailing whitespace.
++  ╬ô┬ú├┤ search requires minimum 2 characters                                                                         1.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:721: trailing whitespace.
++  ╬ô┬ú├┤ search finds leads                                                                                           0.92s  
+AUDIT/evidence/phase7_full_test_recheck.txt:722: trailing whitespace.
++  ╬ô┬ú├┤ search finds suppliers                                                                                       0.77s  
+AUDIT/evidence/phase7_full_test_recheck.txt:723: trailing whitespace.
++  ╬ô┬ú├┤ search isolation between companies                                                                           0.90s  
+AUDIT/evidence/phase7_full_test_recheck.txt:724: trailing whitespace.
++  ╬ô┬ú├┤ customers index is paginated                                                                                 1.49s  
+AUDIT/evidence/phase7_full_test_recheck.txt:725: trailing whitespace.
++  ╬ô┬ú├┤ products index is paginated                                                                                  1.04s  
+AUDIT/evidence/phase7_full_test_recheck.txt:726: trailing whitespace.
++  ╬ô┬ú├┤ suppliers index is paginated                                                                                 1.15s  
+AUDIT/evidence/phase7_full_test_recheck.txt:727: trailing whitespace.
++  ╬ô┬ú├┤ quotations index is paginated                                                                                1.54s  
+AUDIT/evidence/phase7_full_test_recheck.txt:728: trailing whitespace.
++  ╬ô┬ú├┤ invoices index is paginated                                                                                  1.14s  
+AUDIT/evidence/phase7_full_test_recheck.txt:729: trailing whitespace.
++  ╬ô┬ú├┤ payments index is paginated                                                                                  1.02s  
+AUDIT/evidence/phase7_full_test_recheck.txt:730: trailing whitespace.
++  ╬ô┬ú├┤ accounts index is paginated                                                                                  0.99s  
+AUDIT/evidence/phase7_full_test_recheck.txt:731: trailing whitespace.
++  ╬ô┬ú├┤ export page loads                                                                                            1.38s  
+AUDIT/evidence/phase7_full_test_recheck.txt:732: trailing whitespace.
++  ╬ô┬ú├┤ leads index loads                                                                                            0.96s  
+AUDIT/evidence/phase7_full_test_recheck.txt:733: trailing whitespace.
++  ╬ô┬ú├┤ opportunities index loads                                                                                    1.18s  
+AUDIT/evidence/phase7_full_test_recheck.txt:734: trailing whitespace.
++  ╬ô┬ú├┤ activities index loads                                                                                       1.91s  
+AUDIT/evidence/phase7_full_test_recheck.txt:735: trailing whitespace.
++  ╬ô┬ú├┤ contacts index loads                                                                                         1.66s  
+AUDIT/evidence/phase7_full_test_recheck.txt:736: trailing whitespace.
++  ╬ô┬ú├┤ purchase requisitions index loads                                                                            1.76s  
+AUDIT/evidence/phase7_full_test_recheck.txt:737: trailing whitespace.
++  ╬ô┬ú├┤ rfqs index loads                                                                                             1.88s  
+AUDIT/evidence/phase7_full_test_recheck.txt:738: trailing whitespace.
++  ╬ô┬ú├┤ purchase orders index loads                                                                                  1.05s  
+AUDIT/evidence/phase7_full_test_recheck.txt:739: trailing whitespace.
++  ╬ô┬ú├┤ warehouses index loads                                                                                       2.17s  
+AUDIT/evidence/phase7_full_test_recheck.txt:740: trailing whitespace.
++  ╬ô┬ú├┤ stock movements index loads                                                                                  1.96s  
+AUDIT/evidence/phase7_full_test_recheck.txt:741: trailing whitespace.
++  ╬ô┬ú├┤ finance dashboard loads                                                                                      1.52s  
+AUDIT/evidence/phase7_full_test_recheck.txt:742: trailing whitespace.
++  ╬ô┬ú├┤ finance receivables loads                                                                                    1.01s  
+AUDIT/evidence/phase7_full_test_recheck.txt:743: trailing whitespace.
++  ╬ô┬ú├┤ finance payables loads                                                                                       0.82s  
+AUDIT/evidence/phase7_full_test_recheck.txt:744: trailing whitespace.
++  ╬ô┬ú├┤ journal entries index loads                                                                                  1.67s  
+AUDIT/evidence/phase7_full_test_recheck.txt:745: trailing whitespace.
++  ╬ô┬ú├┤ sales orders index loads                                                                                     1.87s  
+AUDIT/evidence/phase7_full_test_recheck.txt:746: trailing whitespace.
++  ╬ô┬ú├┤ pipeline index loads                                                                                         1.79s  
+AUDIT/evidence/phase7_full_test_recheck.txt:747: trailing whitespace.
++  ╬ô┬ú├┤ dashboard loads for admin                                                                                    0.88s  
+AUDIT/evidence/phase7_full_test_recheck.txt:748: trailing whitespace.
++  ╬ô┬ú├┤ dashboard loads for viewer                                                                                   0.94s  
+AUDIT/evidence/phase7_full_test_recheck.txt:749: trailing whitespace.
++  ╬ô┬ú├┤ dashboard loads for sales user                                                                               0.90s  
+AUDIT/evidence/phase7_full_test_recheck.txt:750: trailing whitespace.
++  ╬ô┬ú├┤ dashboard loads for procurement user                                                                         1.28s  
+AUDIT/evidence/phase7_full_test_recheck.txt:751: trailing whitespace.
++  ╬ô┬ú├┤ of company scope filters correctly                                                                           0.77s  
+AUDIT/evidence/phase7_full_test_recheck.txt:752: trailing whitespace.
++  ╬ô┬ú├┤ supplier of company scope                                                                                    0.82s  
+AUDIT/evidence/phase7_full_test_recheck.txt:753: trailing whitespace.
++  ╬ô┬ú├┤ lead of company scope                                                                                        0.82s  
+AUDIT/evidence/phase7_full_test_recheck.txt:754: trailing whitespace.
++  ╬ô┬ú├┤ product of company scope                                                                                     0.82s  
+AUDIT/evidence/phase7_full_test_recheck.txt:755: trailing whitespace.
++  ╬ô┬ú├┤ account of company scope                                                                                     0.88s  
+AUDIT/evidence/phase7_full_test_recheck.txt:756: trailing whitespace.
++  ╬ô┬ú├┤ customer can be deleted                                                                                      0.78s  
+AUDIT/evidence/phase7_full_test_recheck.txt:757: trailing whitespace.
++  ╬ô┬ú├┤ supplier can be deleted                                                                                      0.83s  
+AUDIT/evidence/phase7_full_test_recheck.txt:758: trailing whitespace.
++  ╬ô┬ú├┤ product can be deleted                                                                                       0.63s  
+AUDIT/evidence/phase7_full_test_recheck.txt:759: trailing whitespace.
++  ╬ô┬ú├┤ quotation can be deleted                                                                                     0.73s  
+AUDIT/evidence/phase7_full_test_recheck.txt:760: trailing whitespace.
++  ╬ô┬ú├┤ payment can be deleted                                                                                       0.75s  
+AUDIT/evidence/phase7_full_test_recheck.txt:761: trailing whitespace.
++  ╬ô┬ú├┤ invoice can be deleted                                                                                       0.76s  
+AUDIT/evidence/phase7_full_test_recheck.txt:762: trailing whitespace.
++  ╬ô┬ú├┤ viewer cannot delete customer                                                                                0.71s  
+AUDIT/evidence/phase7_full_test_recheck.txt:763: trailing whitespace.
++  ╬ô┬ú├┤ customer can be updated                                                                                      0.70s  
+AUDIT/evidence/phase7_full_test_recheck.txt:764: trailing whitespace.
++  ╬ô┬ú├┤ product can be updated                                                                                       0.67s  
+AUDIT/evidence/phase7_full_test_recheck.txt:765: trailing whitespace.
++  ╬ô┬ú├┤ supplier can be updated                                                                                      0.72s  
+AUDIT/evidence/phase7_full_test_recheck.txt:766: trailing whitespace.
++  ╬ô┬ú├┤ product reorder level boundary                                                                               0.67s  
+AUDIT/evidence/phase7_full_test_recheck.txt:767: trailing whitespace.
++  ╬ô┬ú├┤ invoice outstanding balance calculation                                                                      0.63s  
+AUDIT/evidence/phase7_full_test_recheck.txt:768: trailing whitespace.
++  ╬ô┬ú├┤ purchase order outstanding balance                                                                           0.73s  
+AUDIT/evidence/phase7_full_test_recheck.txt:769: trailing whitespace.
++  ╬ô┬ú├┤ sales user full crm workflow                                                                                 1.01s  
+AUDIT/evidence/phase7_full_test_recheck.txt:770: trailing whitespace.
++  ╬ô┬ú├┤ procurement user can manage suppliers                                                                        0.81s  
+AUDIT/evidence/phase7_full_test_recheck.txt:771: trailing whitespace.
++  ╬ô┬ú├┤ activity complete and reopen                                                                                 0.79s  
+AUDIT/evidence/phase7_full_test_recheck.txt:772: trailing whitespace.
++  ╬ô┬ú├┤ activity types are valid                                                                                     0.63s  
+AUDIT/evidence/phase7_full_test_recheck.txt:773: trailing whitespace.
++  ╬ô┬ú├┤ quotation status constants                                                                                   0.75s  
+AUDIT/evidence/phase7_full_test_recheck.txt:774: trailing whitespace.
++  ╬ô┬ú├┤ sales order status constants                                                                                 0.80s  
+AUDIT/evidence/phase7_full_test_recheck.txt:775: trailing whitespace.
++  ╬ô┬ú├┤ invoice status constants                                                                                     0.79s  
+AUDIT/evidence/phase7_full_test_recheck.txt:776: trailing whitespace.
++  ╬ô┬ú├┤ lead status constants                                                                                        0.73s  
+AUDIT/evidence/phase7_full_test_recheck.txt:777: trailing whitespace.
++  ╬ô┬ú├┤ opportunity stage constants                                                                                  0.71s  
+AUDIT/evidence/phase7_full_test_recheck.txt:778: trailing whitespace.
++  ╬ô┬ú├┤ purchase requisition status constants                                                                        0.70s  
+AUDIT/evidence/phase7_full_test_recheck.txt:779: trailing whitespace.
++  ╬ô┬ú├┤ purchase requisition priority constants                                                                      0.66s  
+AUDIT/evidence/phase7_full_test_recheck.txt:780: trailing whitespace.
++  ╬ô┬ú├┤ rfq status constants                                                                                         0.73s  
+AUDIT/evidence/phase7_full_test_recheck.txt:781: trailing whitespace.
++  ╬ô┬ú├┤ container status constants                                                                                   0.75s  
+AUDIT/evidence/phase7_full_test_recheck.txt:782: trailing whitespace.
++  ╬ô┬ú├┤ account type constants                                                                                       0.72s  
+AUDIT/evidence/phase7_full_test_recheck.txt:783: trailing whitespace.
++  ╬ô┬ú├┤ account balance calculation                                                                                  0.68s  
+AUDIT/evidence/phase7_full_test_recheck.txt:784: trailing whitespace.
++  ╬ô┬ú├┤ warehouse can be created                                                                                     0.79s  
+AUDIT/evidence/phase7_full_test_recheck.txt:785: trailing whitespace.
++  ╬ô┬ú├┤ warehouse can be deleted                                                                                     0.70s  
+AUDIT/evidence/phase7_full_test_recheck.txt:786: trailing whitespace.
++  ╬ô┬ú├┤ viewer cannot create warehouse                                                                               0.55s  
+AUDIT/evidence/phase7_full_test_recheck.txt:787: trailing whitespace.
++  ╬ô┬ú├┤ landing page redirects to login                                                                              0.59s  
+AUDIT/evidence/phase7_full_test_recheck.txt:788: trailing whitespace.
++  ╬ô┬ú├┤ stock service record purchase receipt                                                                        0.63s  
+AUDIT/evidence/phase7_full_test_recheck.txt:789: trailing whitespace.
++  ╬ô┬ú├┤ company context resolves from auth                                                                           0.66s  
+AUDIT/evidence/phase7_full_test_recheck.txt:790: trailing whitespace.
++  ╬ô┬ú├┤ company context set and clear                                                                                0.64s  
+AUDIT/evidence/phase7_full_test_recheck.txt:791: trailing whitespace.
++  ╬ô┬ú├┤ company context current                                                                                      1.26s  
+AUDIT/evidence/phase7_full_test_recheck.txt:792: trailing whitespace.
++  ╬ô┬ú├┤ settings encrypted value                                                                                     0.73s  
+AUDIT/evidence/phase7_full_test_recheck.txt:793: trailing whitespace.
++  ╬ô┬ú├┤ quotation to order data integrity                                                                            0.80s  
+AUDIT/evidence/phase7_full_test_recheck.txt:794: trailing whitespace.
++  ╬ô┬ú├┤ auto journal invoice payment cycle                                                                           0.72s  
+START-HERE.md:127: trailing whitespace.
++**Support:** chaturvedishivam179@gmail.com  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:37: trailing whitespace.
++**Objective:** Leads  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:38: trailing whitespace.
++**Audience:** US company size 200ΓÇô5,000; job titles: VP Operations, COO, CFO, CIO, IT Director, ERP Program Manager; interests: enterprise resource planning, supply chain management, business process automation, digital transformation.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:39: trailing whitespace.
++**Exclusions:** students, freelancers, job seekers, existing customers.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:40: trailing whitespace.
++**Placements:** Facebook feed, Instagram feed, Marketplace, Audience Network off.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:41: trailing whitespace.
++**Budget:** $50/day.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:44: trailing whitespace.
++**Primary text:**  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:47: trailing whitespace.
++**Headline:** One workspace. Every business process.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:48: trailing whitespace.
++**Description:** Built for complex operations. Deploy on your infrastructure or ours.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:59: trailing whitespace.
++**Objective:** Leads  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:60: trailing whitespace.
++**Audience:** US manufacturing, wholesale, and distribution companies, 100ΓÇô2,000 employees; titles: Plant Manager, Operations Director, Supply Chain Director, Inventory Manager, COO; interests: manufacturing software, inventory management, warehouse management, distribution software.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:61: trailing whitespace.
++**Exclusions:** retail-only stores, students, job seekers.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:62: trailing whitespace.
++**Placements:** Facebook feed, Instagram feed, LinkedIn-style professional interest targeting inside Meta.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:63: trailing whitespace.
++**Budget:** $45/day.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:66: trailing whitespace.
++**Primary text:**  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:69: trailing whitespace.
++**Headline:** See stock, suppliers, and margin in one place.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:70: trailing whitespace.
++**Description:** Manufacturing and distribution teams use VentureX to replace spreadsheet handoffs.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:81: trailing whitespace.
++**Objective:** Leads  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:82: trailing whitespace.
++**Audience:** US finance leaders at 100ΓÇô5,000 employee companies; titles: CFO, Controller, VP Finance, Finance Director, Head of Accounting; interests: financial close, audit readiness, accounts receivable, spend management, ERP finance.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:83: trailing whitespace.
++**Exclusions:** bookkeepers, students, individual tax preparers.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:84: trailing whitespace.
++**Placements:** Facebook feed, Instagram feed.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:85: trailing whitespace.
++**Budget:** $45/day.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:88: trailing whitespace.
++**Primary text:**  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:91: trailing whitespace.
++**Headline:** A cleaner close. A traceable audit trail.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:92: trailing whitespace.
++**Description:** Finance-grade controls without rebuilding your whole stack on day one.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:103: trailing whitespace.
++**Objective:** Leads  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:104: trailing whitespace.
++**Audience:** US IT and security leaders at 200ΓÇô10,000 employee companies; titles: CIO, CTO, CISO, IT Director, Security Architect, Infrastructure Manager; interests: self-hosted software, data sovereignty, application security, enterprise architecture, zero trust.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:105: trailing whitespace.
++**Exclusions:** students, consumer antivirus shoppers, job seekers.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:106: trailing whitespace.
++**Placements:** Facebook feed, Instagram feed; no Audience Network.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:107: trailing whitespace.
++**Budget:** $50/day.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:110: trailing whitespace.
++**Primary text:**  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:113: trailing whitespace.
++**Headline:** Enterprise ERP. Your infrastructure. Your control.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:114: trailing whitespace.
++**Description:** Self-hosted deployment, tenant isolation, and an auditable security model.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:125: trailing whitespace.
++**Objective:** Leads  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:126: trailing whitespace.
++**Audience:** US sales and revenue leaders at 50ΓÇô2,000 employee B2B companies; titles: VP Sales, Sales Director, Revenue Operations, Head of Sales, Commercial Director; interests: CRM software, sales pipeline, quote-to-cash, revenue operations.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:127: trailing whitespace.
++**Exclusions:** B2C retail, students, recruiters.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:128: trailing whitespace.
++**Placements:** Facebook feed, Instagram feed, Instagram Reels.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:129: trailing whitespace.
++**Budget:** $40/day.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:132: trailing whitespace.
++**Primary text:**  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:135: trailing whitespace.
++**Headline:** From first touch to paid invoice ΓÇö connected.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:136: trailing whitespace.
++**Description:** CRM and quote-to-cash in one workspace, not two disconnected subscriptions.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:147: trailing whitespace.
++**Objective:** Leads  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:148: trailing whitespace.
++**Audience:** US importers, exporters, freight-forwarding-adjacent companies, and distributors, 50ΓÇô1,000 employees; titles: Logistics Manager, Import/Export Manager, Supply Chain Manager, Operations Director; interests: freight forwarding, customs brokerage, landed cost, container shipping, international trade.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:149: trailing whitespace.
++**Exclusions:** individual travelers, students, job seekers.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:150: trailing whitespace.
++**Placements:** Facebook feed, Instagram feed.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:151: trailing whitespace.
++**Budget:** $40/day.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:154: trailing whitespace.
++**Primary text:**  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:157: trailing whitespace.
++**Headline:** Know the true landed cost before the margin surprise.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:158: trailing whitespace.
++**Description:** Shipment, container, cost allocation, and margin in one auditable flow.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:169: trailing whitespace.
++**Objective:** Leads and purchases  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:170: trailing whitespace.
++**Audience:** US founders, owners, and operators of small-to-mid businesses, 10ΓÇô200 employees; interests: business management software, entrepreneurship, SaaS tools, operations. Lookalike audience from qualified demo leads once 100+ leads exist.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:171: trailing whitespace.
++**Exclusions:** existing AppSumo code holders, students, deal hunters with no company page.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:172: trailing whitespace.
++**Placements:** Facebook feed, Instagram feed.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:173: trailing whitespace.
++**Budget:** $35/day.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:176: trailing whitespace.
++**Primary text:**  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:179: trailing whitespace.
++**Headline:** One code. One workspace. $49 to start.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:180: trailing whitespace.
++**Description:** $49 = one code. $98 = two stacked codes. Maximum two codes. Card-free redemption.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:191: trailing whitespace.
++**Objective:** Leads  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:192: trailing whitespace.
++**Audience:** Website visitors (30 days), video viewers (50%+), lead-form openers who did not submit, demo page visitors, and engagers (90 days).  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:193: trailing whitespace.
++**Exclusions:** existing customers, current pipeline, recent purchasers, employees.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:194: trailing whitespace.
++**Placements:** Facebook feed, Instagram feed, Instagram Stories.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:195: trailing whitespace.
++**Budget:** $30/day.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:198: trailing whitespace.
++**Primary text:**  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:201: trailing whitespace.
++**Headline:** Bring one messy process. Leave with a plan.  
+docs/marketing/FACEBOOK-8-ENTERPRISE-CAMPAIGNS.md:202: trailing whitespace.
++**Description:** 30-minute US enterprise working session. Self-hosted or managed.  
+diffcheck_exit=2

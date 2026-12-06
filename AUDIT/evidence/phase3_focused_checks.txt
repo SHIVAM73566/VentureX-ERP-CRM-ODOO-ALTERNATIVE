@@ -1,0 +1,52 @@
+﻿
+   INFO  Configuration cache cleared successfully.  
+
+config_clear_exit=0
++------------------------------------+--------+
+| Check                              | Result |
++------------------------------------+--------+
+| engine-health                      | PASS   |
+| rsa4096-aes256gcm-roundtrip        | PASS   |
+| envelope-has-wrapped-key-and-nonce | PASS   |
+| aes-gcm-tamper-detected            | PASS   |
+| audit-chain-valid                  | PASS   |
+| audit-tamper-detected              | PASS   |
+| csv-formula-injection-blocked      | PASS   |
+| exact-decimal-ledger               | PASS   |
++------------------------------------+--------+
+All cryptographic and financial verification checks passed.
+security_verify_exit=0
+{"tool":"pint","result":"fail","files":[{"path":"AUDIT\\_exit_probe.php","fixers":["blank_line_after_opening_tag","line_ending"]}]}
+pint_exit=1
+
+   PASS  Tests\Feature\MasterSecurityHardeningTest
+  Γ£ô admin audit surfaces are company scoped                                                                     22.09s  
+  Γ£ô ai provider endpoint validation blocks private and non https urls                                            1.60s  
+  Γ£ô password reset returns identical status for known and unknown emails                                         3.02s  
+  Γ£ô login attempt key is global per account not per source ip                                                    1.99s  
+  Γ£ô upload without scanner is quarantined and not downloadable                                                   2.72s  
+
+   PASS  Tests\Feature\Phase5HardeningTest
+  Γ£ô liveness probe is dependency free                                                                            0.28s  
+  Γ£ô readiness probe reports each dependency                                                                      0.53s  
+  Γ£ô request id is generated and echoed                                                                           0.13s  
+  Γ£ô middleware rejects unsafe request id values                                                                  0.12s  
+  Γ£ô cors allows only configured origins                                                                          0.12s  
+  Γ£ô cookie consent banner is injected only when enabled                                                          0.12s  
+  Γ£ô seo metadata is added without reflecting query strings                                                       0.14s  
+  Γ£ô legal pages and sitemap are public                                                                           0.25s  
+  Γ£ô failed job report lists dead letters without payloads                                                        0.11s  
+  Γ£ô scheduler heartbeat records a marker                                                                         0.14s  
+  Γ£ô ai context is trimmed to the configured limit                                                                0.13s  
+  Γ£ô versioned ai eval dataset is deterministic                                                                   0.17s  
+  Γ£ô daily spend cap blocks further ai requests                                                                   0.79s  
+  Γ£ô retry policy is bounded exponential and status aware                                                         0.15s  
+  Γ£ô provider adapter retries transient 429 then succeeds                                                         4.25s  
+  Γ£ô provider adapter stops after bounded attempts                                                                0.88s  
+  Γ£ô tax quotes apply rates and reverse charge                                                                    0.16s  
+
+  Tests:    22 passed (94 assertions)
+  Duration: 42.36s
+
+focused_test_exit=0
+DONE

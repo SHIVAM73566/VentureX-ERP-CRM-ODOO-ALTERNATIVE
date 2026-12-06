@@ -1,0 +1,36 @@
+# Never send local secrets or buyer data into a Docker build context.
+.env
+.env.*
+!.env.example
+auth.json
+**/*appsumo*codes*.csv
+*.zip
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local dependency/build caches (the image installs its own).
+.git
+.github
+node_modules
+vendor
+rust-core/target
+rust-core/.cargo
+public/build
+public/hot
+
+# Local evidence, backups and runtime data.
+AUDIT
+release
+storage/app/private
+storage/framework
+storage/logs
+storage/pail
+bootstrap/cache
+
+# Editor and OS noise.
+.idea
+.vscode
+.DS_Store
+Thumbs.db

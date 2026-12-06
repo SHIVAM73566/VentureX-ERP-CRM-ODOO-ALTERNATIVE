@@ -81,3 +81,75 @@ For every task:
 ## 8. Verification standard
 
 Never fabricate success. Only report a check as passed when the actual command and output are recorded. Distinguish build success, syntax success, test success, lint success, and runtime verification.
+
+## 9. Hybrid architecture lock
+
+VentureX ERP & CRM is a hybrid application with these mandatory components:
+
+- **Application:** Laravel 13, PHP 8.3+, MySQL 8, Tailwind CSS 4.
+- **Security engine:** Rust workspace `./rust-core` crate `venturex-security-engine`, built in release mode with `opt-level = 3`, `lto = true`, `codegen-units = 1`, `strip = true`, `panic = "abort"`.
+- **Bridge:** `app/Services/RustSecurityBridge.php` executes the compiled binary directly (argv array, no shell), passes JSON over stdin, validates the JSON envelope, and enforces a hard timeout.
+- **Interface:** CLI commands `health-check`, `rsa-keygen`, `e2e-encrypt`, `e2e-decrypt`, `sign-audit`, `verify-audit`, `verify-license`, `sanitize-import`, `calc-ledger`.
+- **Artisan commands:** `php artisan rust:build`, `php artisan rust:keys`, `php artisan security:verify`.
+
+### Five security layers (do not weaken)
+
+1. **Hybrid E2EE:** RSA-4096 OAEP-SHA256 key wrapping + ephemeral AES-256-GCM (96-bit nonce, authenticated tag). Raw keys and plaintext are zeroized after use.
+2. **Audit ledger:** SHA-256 hash chain + HMAC-SHA512 over every critical mutation. Any field/order change must fail verification.
+3. **License verifier:** HMAC-SHA256, RSA-PSS-SHA256, and Ed25519 tokens with tenant/domain binding, expiry/not-before checks, and nonce replay rejection.
+4. **Import sanitizer:** streaming CSV/JSON validation that neutralises spreadsheet formulas (`=`, `+`, `-`, `@`, tab, CR), enforces required columns and cell/row limits.
+5. **Exact finance:** checked `i128` integer arithmetic for cents, quantities, and tax splits. Floating-point money arithmetic is forbidden.
+
+## 10. Mandatory commands before every commit
+
+Run all of the following from the repository root:
+
+```powershell
+php artisan test
+php artisan security:verify
+php -d memory_limit=512M vendor/bin/pint --test
+cd rust-core
+cargo fmt --check
+cargo clippy -- -D warnings
+cargo test
+```
+
+If `npm` dependencies are installed, also run:
+
+```powershell
+npm ci
+npm run build
+npm audit --omit=dev
+```
+
+If Composer is available, also run:
+
+```powershell
+composer audit
+```
+
+A commit is blocked when any command fails, when tests are skipped without documented justification, or when a secret/private key would be staged.
+
+## 11. Security invariants
+
+The following invariants are non-negotiable. Future edits must not weaken them:
+
+- RSA keys are generated at 4096 bits for production (`php artisan rust:keys`); private keys live only under `storage/app/private/keys/` and are Git-ignored.
+- AES-GCM nonces are 96 random bits per message and are never reused. AAD is fixed to `venturex-e2ee-v1`.
+- Audit entries always include the previous hash. Removing, reordering, or editing an entry must make `verify-audit` return `valid=false`.
+- License verification always checks signature, expiry, domain binding, and nonce replay.
+- Every tenant-owned Eloquent model uses `BelongsToCompany` or an equivalent fail-closed company scope. Queries without a tenant context must abort, never return all rows.
+- Every model keeps an explicit `#[Fillable]` attribute or `$fillable` allowlist. `$guarded = []` is forbidden.
+- Passwords use Argon2id. Session cookies use `HttpOnly`, `Secure`, and `SameSite=Strict` in production.
+- All webhooks verify a cryptographic signature and a replay timestamp window before changing state.
+- Uploads validate magic-byte MIME, enforce size limits, randomize names, and are never executable.
+- No secret, `.env` file, private key, AppSumo code CSV, or Stripe secret may be printed, logged, uploaded to chat, or committed.
+- No database reset or deletion of customer/ERP/CRM records is permitted.
+
+## 12. Rust workspace rules
+
+- `rust-core/target/`, `rust-core/.cargo/`, `*.pem`, and private key material must remain Git-ignored.
+- The release ZIP must include `Cargo.toml`, `Cargo.lock`, `src/`, and `tests/`, but never `target/`.
+- `cargo clippy -- -D warnings` and `cargo fmt --check` must pass before any Rust change is committed.
+- Do not clone `rust-lang/rust` into this repository. Use `rustup`/`cargo` toolchains only.
+
