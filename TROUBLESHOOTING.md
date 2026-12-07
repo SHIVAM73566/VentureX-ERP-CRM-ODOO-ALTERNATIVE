@@ -30,6 +30,24 @@ Or edit `php.ini`:
 memory_limit = 512M
 ```
 
+### `php artisan test` Stops With "Allowed memory size ... exhausted"
+
+**Cause:** `php artisan test` runs PHPUnit in a *child* PHP process. That child does
+**not** inherit `-d memory_limit=...` passed to `artisan`, so it uses `php.ini`
+(commonly `128M`). The full suite can exceed that near the end and abort with
+`Fatal error: Allowed memory size of 134217728 bytes exhausted` /
+`Premature end of PHP process`.
+
+**Solution:** `phpunit.xml` already pins the limits, so no flags are needed:
+
+```xml
+<ini name="memory_limit" value="1G"/>
+<ini name="max_execution_time" value="0"/>
+```
+
+If it still appears, raise `memory_limit` in `php.ini` as well, and run only
+**one** test suite at a time (parallel runs contend on shared Windows file locks).
+
 ### "Class not found" Errors After Install
 
 **Cause:** Autoload not generated.
