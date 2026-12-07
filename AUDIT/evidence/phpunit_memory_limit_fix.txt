@@ -1,0 +1,25 @@
+﻿PHPUnit memory-limit fix (local full-suite abort)
+
+SYMPTOM
+  Fatal error: Allowed memory size of 134217728 bytes exhausted
+  (tried to allocate 7340161 bytes) in app/Services/UploadSecurityService.php on line 122
+  Fatal error: Premature end of PHP process when running
+  Tests\Feature\UploadSecurityTest::test_validate_image_accepts_a_real_png
+
+ROOT CAUSE
+  php artisan test launches PHPUnit in a child php.exe. The child does not
+  inherit -d memory_limit=... given to artisan, so it uses php.ini (128M).
+  CI was green because setup-php writes memory_limit=1G into CI's php.ini.
+
+FIX
+  phpunit.xml now pins:
+    <ini name="memory_limit" value="1G"/>
+    <ini name="max_execution_time" value="0"/>
+  Documented in TROUBLESHOOTING.md.
+
+PROOF
+  Command: php artisan test --no-coverage --colors=never   (no -d flags)
+  Result : 695 passed (24860 assertions), 0 failed, 0 errors
+  Duration: 2417.52s
+  Exit   : 0
+  Evidence: AUDIT/evidence/full_test_final_v3.txt

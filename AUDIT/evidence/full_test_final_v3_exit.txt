@@ -1,0 +1,7 @@
+﻿FULL_TEST_EXIT=0
+COMMAND=php artisan test --no-coverage --colors=never
+RUN_AT=2026-12-07T07:09:07.3782072+05:30
+GIT_HEAD=db8c4a4ed359fd9b03ed778b5fec34eddebaea11
+PHP=8.4.24
+RESULT=695 passed (24860 assertions), 0 failed, 0 errors
+DURATION_SECONDS=2417.52
