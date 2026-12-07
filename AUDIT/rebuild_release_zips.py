@@ -67,9 +67,15 @@ def allowed(relative: Path) -> bool:
         return False
     if name in {"appsumo_codes_upload_ready.csv", "appsumo_venturex_codes.csv"}:
         return False
+    if name.startswith(("final-test-report", "test-report", "test_output", "test-verification-report", "verification-summary")) and name.endswith(".txt"):
+        return False
+    if name.endswith(".log"):
+        return False
     if name.endswith(EXCLUDED_SUFFIXES):
         return False
-    if posix.startswith("storage/app/private/") or posix.startswith("storage/framework/"):
+    if posix.startswith("storage/app/") and name != ".gitignore":
+        return False
+    if posix.startswith("storage/framework/"):
         return False
     if posix.startswith("storage/logs/") and name != ".gitignore":
         return False
@@ -94,7 +100,7 @@ def allowed_existing(relative: Path) -> bool:
         return False
     if posix.startswith("rust-core/target/") or posix.startswith("storage/framework/"):
         return False
-    if posix.startswith("storage/app/private/"):
+    if posix.startswith("storage/app/") and relative.name.lower() != ".gitignore":
         return False
     if posix.startswith("storage/logs/") and relative.name.lower() != ".gitignore":
         return False
@@ -109,6 +115,10 @@ def allowed_existing(relative: Path) -> bool:
     if "appsumo" in name and "codes" in name and name.endswith(".csv"):
         return False
     if name in {"appsumo_codes_upload_ready.csv", "appsumo_venturex_codes.csv"}:
+        return False
+    if name.startswith(("final-test-report", "test-report", "test_output", "test-verification-report", "verification-summary")) and name.endswith(".txt"):
+        return False
+    if name.endswith(".log"):
         return False
     if name.endswith(EXCLUDED_SUFFIXES) or name == "database.sqlite":
         return False
@@ -211,6 +221,10 @@ def rebuild(zip_path: Path, sources: dict[str, Path]) -> dict[str, object]:
             if low.endswith((".pem", ".key", ".p12", ".pfx", ".sqlite", ".sqlite3", ".sql")):
                 forbidden.append(name)
             if "appsumo" in low and "codes" in low and low.endswith(".csv"):
+                forbidden.append(name)
+            if base.lower().startswith(("final-test-report", "test-report", "test_output", "test-verification-report", "verification-summary")):
+                forbidden.append(name)
+            if posix.startswith("storage/app/") and base != ".gitignore":
                 forbidden.append(name)
             if APP_SUMO_CODE_RE.search(check.read(name)):
                 # Count only; never print or store the matched code values.

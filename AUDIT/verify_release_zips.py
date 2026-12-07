@@ -93,9 +93,18 @@ def main() -> int:
             targets = [n for n in rel if n.startswith("rust-core/target/")]
             real_env = [n for n in rel if PurePosixPath(n).name == ".env"]
             node_modules = [n for n in rel if "node_modules/" in n]
+            test_reports = [
+                n for n in rel
+                if PurePosixPath(n).name.lower().startswith(("final-test-report", "test-report", "test_output", "test-verification-report", "verification-summary"))
+            ]
+            storage_app = [
+                n for n in rel
+                if n.startswith("storage/app/") and PurePosixPath(n).name != ".gitignore"
+            ]
             print(f"  ENTRIES={len(names)}")
             print(f"  LOGS={len(logs)} PHPUNIT_CACHE={len(cache)} RUST_TARGET={len(targets)} REAL_ENV={len(real_env)} NODE_MODULES={len(node_modules)}")
-            if logs or cache or targets or real_env or node_modules:
+            print(f"  TEST_REPORTS={len(test_reports)} STORAGE_APP={len(storage_app)}")
+            if logs or cache or targets or real_env or node_modules or test_reports or storage_app:
                 ok = False
 
             missing = [r for r in REQUIRED if r not in relset]

@@ -64,6 +64,13 @@ AUDIT/backups/
 
 # Local generated test output (may contain verbose logs, never commit)
 final-test-report.txt
+test-report.txt
+test_output.txt
+
+# Raw local suite logs (concise summary is committed instead)
+AUDIT/evidence/full_test_final_*.txt
+AUDIT/evidence/targeted_audit_*.txt
+AUDIT/evidence/repeat_556_*.txt
 !release/*.md
 !release/*.txt
 !release/*.html

@@ -1,0 +1,120 @@
+name: Scheduled Full Test Suite
+
+# Repeated full-suite runs used to accumulate long-term reliability evidence
+# (toward 1000+ real runs) without ever faking a result. Each run writes its
+# own PHPUnit log and uploads it as an artifact so the history is auditable.
+#
+# Scheduled triggers run the suite once per trigger. A maintainer can also run
+# it manually and request up to six back-to-back repetitions in a single job.
+
+on:
+  schedule:
+    # Twice a day (02:00 and 14:00 UTC).
+    - cron: '0 2,14 * * *'
+  workflow_dispatch:
+    inputs:
+      repeat:
+        description: 'Number of full-suite runs in this job (1-6)'
+        required: false
+        default: '1'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-full-suite
+  cancel-in-progress: false
+
+jobs:
+  full-suite:
+    name: Full suite (repeat=${{ github.event.inputs.repeat || '1' }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+
+    env:
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ":memory:"
+      CACHE_STORE: array
+      QUEUE_CONNECTION: sync
+      APP_ENV: testing
+      APP_DEBUG: "false"
+      REPEAT: ${{ github.event.inputs.repeat || '1' }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          ini-values: memory_limit=1G, max_execution_time=0
+          extensions: mbstring, xml, bcmath, pdo_sqlite, sqlite3, pdo_mysql, gd, fileinfo, intl, zip, curl, dom, simplexml
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust-core -> target
+
+      - name: Install PHP dependencies
+        run: composer install --no-progress --no-interaction --prefer-dist
+
+      - name: Install Node dependencies & build
+        run: npm ci && npm run build
+
+      - name: Build Rust security engine (release)
+        run: cargo build --manifest-path rust-core/Cargo.toml --release
+
+      - name: Setup environment
+        run: |
+          cp .env.example .env
+          mkdir -p storage/logs storage/framework/cache storage/framework/sessions storage/framework/views
+          touch storage/.installed
+
+      - name: Generate application key
+        run: php artisan key:generate --force
+
+      - name: Check code style (Pint)
+        run: vendor/bin/pint --test
+
+      - name: Run full suite repeatedly
+        shell: bash
+        run: |
+          set -o pipefail
+
+          # Clamp the manual input to a safe 1-6 range.
+          case "$REPEAT" in
+            ''|*[!0-9]*) REPEAT=1 ;;
+          esac
+          if [ "$REPEAT" -lt 1 ] || [ "$REPEAT" -gt 6 ]; then
+            REPEAT=1
+          fi
+
+          runs=0
+          for i in $(seq 1 "$REPEAT"); do
+            runs=$((runs + 1))
+            echo "::group::Full suite run $i of $REPEAT"
+            php -d memory_limit=1G -d max_execution_time=0 artisan test --no-coverage --colors=never 2>&1 | tee "/tmp/phpunit-run-$i.log"
+            echo "::endgroup::"
+            echo "Run $i result: $(grep -E 'Tests: ' "/tmp/phpunit-run-$i.log" | tail -1)"
+          done
+
+          echo "Completed $runs successful full-suite run(s)."
+
+      - name: Upload PHPUnit logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-suite-logs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/phpunit-run-*.log
+          retention-days: 30
+          if-no-files-found: warn

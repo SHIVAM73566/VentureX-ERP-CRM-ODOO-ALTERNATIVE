@@ -1,0 +1,44 @@
+VentureX ERP & CRM - verification summary
+Date: 2026-12-07
+Commit: 6449f86ba08a8feb5fe762eb5f1dc6f6bea9a25b
+
+Raw PHPUnit logs are intentionally kept out of Git. This file records only
+result lines and exit codes, with no secrets and no raw code values.
+
+1) Full suite
+   Command: php artisan test --no-coverage --colors=never
+   Result: 697 passed (24873 assertions)
+   Failed: 0
+   Errors: 0
+   Exit code: 0
+   Duration: 2310.83s
+
+2) Targeted security / AppSumo / billing / tenant suites
+   Filter: StripeBillingSecurityTest|AppSumoRedemptionTest|DataImportTest|
+           CsvExportHardeningTest|CrossTenantIsolationTest|
+           TenantFkAndPlatformContentTest|SecurityHardeningTest|
+           MasterSecurityHardeningTest|TokenAbilityTest|
+           AdminRolePermissionSyncTest|RagAclTest|AdminTenantIsolationFixTest
+   Result: 128 passed (412 assertions)
+   Failed: 0
+   Errors: 0
+   Exit code: 0
+   Duration: 566.67s
+
+3) Code style and config
+   php artisan config:clear -> exit 0
+   php vendor/bin/pint --test -> passed, exit 0
+
+4) Static GitHub / workflow validators
+   AUDIT/validate_github.py -> 1403 checks, 0 errors, 0 warnings
+   AUDIT/validate_workflows.py -> ALL_WORKFLOW_AND_MARKETPLACE_VALIDATIONS_PASSED
+
+5) AppSumo upload CSV (values never printed)
+   release/appsumo_codes_upload_READY.csv
+   lines=1000 blank=0 unique=1000 headerlike=0 whitespace=0
+   gitignored=yes tracked=no
+
+Notes:
+- UI layout, styling, navigation and AppSumo redemption rules were not changed.
+- No database was reset and no customer/ERP/CRM data was deleted.
+- Raw test logs and code CSVs stay untracked.
