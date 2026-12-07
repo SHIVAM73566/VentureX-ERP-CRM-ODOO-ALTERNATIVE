@@ -464,6 +464,12 @@ class DashboardController extends Controller
             return collect();
         }
 
+        // Defence in depth: cached id lists are already tenant-scoped, but the
+        // rehydrate query must never be able to cross a tenant boundary.
+        if (method_exists($query->getModel(), 'scopeOfCompany')) {
+            $query->ofCompany();
+        }
+
         return $query->whereIn('id', $ids)->get()
             ->sortBy(function ($model) use ($ids) {
                 $position = array_search($model->id, $ids, false);

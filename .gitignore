@@ -61,6 +61,9 @@ AUDIT/backups/
 
 # Release binaries are never tracked; listing documents are trackable.
 *.zip
+
+# Local generated test output (may contain verbose logs, never commit)
+final-test-report.txt
 !release/*.md
 !release/*.txt
 !release/*.html

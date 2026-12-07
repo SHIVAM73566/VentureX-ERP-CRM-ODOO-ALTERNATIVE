@@ -15,6 +15,7 @@ use App\Models\Shipment;
 use App\Models\Supplier;
 use App\Models\SupplierOffer;
 use App\Models\User;
+use App\Support\Csv;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -95,7 +96,10 @@ class ExportService
             // Stream row by row: no full result set is ever held in memory,
             // so 25k-row exports stay safe under PHP memory limits.
             foreach ($this->streamRows($source, $export) as $row) {
-                fputcsv($handle, array_map(fn ($c) => $this->redact($export->data_type, $c, $row[$c] ?? null), $source['columns']));
+                fputcsv($handle, array_map(
+                    fn ($c) => Csv::sanitizeCell($this->redact($export->data_type, $c, $row[$c] ?? null)),
+                    $source['columns']
+                ));
                 $count++;
             }
 

@@ -6,11 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Jobs\ProcessImportJob;
 use App\Models\Import;
 use App\Models\ImportTemplate;
+use App\Services\CompanyContext;
 use App\Services\Import\DuplicateDetector;
 use App\Services\Import\ImportProcessor;
 use App\Services\Import\ImportService;
 use App\Services\Import\MappingEngine;
 use App\Services\Import\ValidationEngine;
+use App\Support\Csv;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Session;
@@ -236,9 +238,9 @@ class ImportController extends Controller
         $this->authorizeAccess($import);
         $failedRows = $import->rows()->whereIn('status', ['failed', 'skipped'])->get();
 
-        $csv = "Row,Status,Errors\n";
+        $csv = Csv::line(['Row', 'Status', 'Errors'])."\n";
         foreach ($failedRows as $row) {
-            $csv .= "{$row->row_number},{$row->status},\"".str_replace('"', '""', $row->errors ?? '')."\"\n";
+            $csv .= Csv::line([$row->row_number, $row->status, $row->errors ?? ''])."\n";
         }
 
         return response($csv, 200, [
@@ -350,26 +352,17 @@ class ImportController extends Controller
 
     protected function csvLine(array $values): string
     {
-        return implode(',', array_map(function ($value): string {
-            $value = (string) $value;
-
-            // Prevent spreadsheet formula injection from template content.
-            if (preg_match('/^[=+\-@]/', $value) === 1) {
-                $value = "'".$value;
-            }
-
-            return '"'.str_replace('"', '""', $value).'"';
-        }, $values));
+        return Csv::line($values);
     }
 
     protected function companyId(): int
     {
-        return session('company_id') ?? auth()->user()->company_id ?? 0;
+        return (int) (CompanyContext::id() ?? auth()->user()?->company_id ?? 0);
     }
 
     protected function authorizeAccess(Import $import): void
     {
-        abort_if($import->company_id !== $this->companyId(), 403);
+        abort_if((int) $import->company_id !== $this->companyId(), 403);
     }
 
     protected function getDestinations(): array
