@@ -65,11 +65,13 @@ VENTUREX_RUST_AUDIT_SECRET=
 ```text
 cargo fmt --check                                  exit 0
 cargo clippy --all-targets -- -D warnings          exit 0, 0 warnings
-cargo test --all-targets                           21 unit + 1 integration passed, 0 failed
+cargo test --all-targets                           39 unit + 2 integration passed, 0 failed
 cargo build --release                              exit 0
 php artisan security:verify                        8/8 PASS, exit 0
 php artisan test tests/Feature/RustIntegrationTest.php
                                                    5 passed, 19 assertions
+python -m unittest discover -s ai-trainer         20 passed, 0 failed
+python ai-trainer/venturex_trainer.py --self-test  status OK, exit 0
 composer validate --no-check-publish               exit 0
 composer audit --locked                            No security vulnerability advisories found, exit 0
 ```
@@ -115,4 +117,31 @@ Or use the helper:
 ```bash
 php artisan rust:build
 php artisan rust:keys
+```
+
+## 7. Zero-trust policy and Python learning modules (2026-12-09)
+
+`rust-core/src/zero_trust.rs` adds deterministic, dependency-free guards:
+
+- `constant_time_eq` for signature, MAC and hash comparison.
+- `evaluate_entitlement_policy`: denies cross-tenant access, zero tenants,
+  more than two stacked AppSumo codes, and any destructive customer/ERP data
+  wipe.
+- `sanitize_diagnostic_line`: redacts webhook/API secrets, `VX-****-****`
+  vouchers, email addresses and card-like numbers while preserving the
+  original spacing, punctuation and newlines.
+
+`ai-trainer/` adds a bounded, offline evaluation engine with gated promotion,
+correction capture, structured reflection memory, atomic writes inside
+`storage/ai_training/`, and secret redaction. Its self-healing loop repairs
+missing domain assertions in an in-memory candidate response and re-evaluates
+(capped at three attempts); `--train N` chains evaluate -> self-heal ->
+reflection -> gated promotion -> checksum verification (capped at five cycles).
+It never edits live PHP controllers or migrations.
+
+```bash
+rustup run stable-x86_64-pc-windows-gnu cargo test --manifest-path rust-core/Cargo.toml --all-targets
+python -m unittest discover -s ai-trainer -p "test_*.py" -v
+python ai-trainer/venturex_trainer.py --self-test
+python ai-trainer/venturex_trainer.py --train 3
 ```

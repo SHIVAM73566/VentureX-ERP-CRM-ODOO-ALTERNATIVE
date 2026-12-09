@@ -58,6 +58,7 @@ AUDIT/backups/
 /storage/logs/*
 !/storage/logs/.gitignore
 /storage/pail
+/storage/ai_training/
 
 # Release binaries are never tracked; listing documents are trackable.
 *.zip
@@ -86,3 +87,4 @@ Thumbs.db
 /.zed
 
 *.log
+AUDIT/evidence/rust_bridge_*.txt

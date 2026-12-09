@@ -58,6 +58,11 @@ jobs:
         with:
           components: rustfmt, clippy
 
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Cache Cargo registry and target
         uses: Swatinem/rust-cache@v2
         with:
@@ -105,6 +110,14 @@ jobs:
 
       - name: Rust tests
         run: cargo test --manifest-path rust-core/Cargo.toml --all-targets
+
+      - name: Python trainer and audit helper tests
+        run: |
+          python -m unittest discover -s ai-trainer -p "test_*.py" -v
+          python ai-trainer/venturex_trainer.py --self-test
+          python ai-trainer/venturex_trainer.py --base-dir /tmp/ai_train --train 2
+          python ai-trainer/venturex_trainer.py --base-dir /tmp/ai_train --verify-only
+          python AUDIT/analyze_test_report.py --self-test --out /tmp/audit_selftest.json
 
       - name: Build Rust security engine (release)
         run: cargo build --manifest-path rust-core/Cargo.toml --release

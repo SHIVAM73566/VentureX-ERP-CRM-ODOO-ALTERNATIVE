@@ -1,49 +1,63 @@
 VentureX ERP & CRM - verification summary
 Date: 2026-12-09
-Scope: Rust billing/AppSumo policy guard + safe test-report audit helper
+Scope: Rust zero-trust engine + Python self-learning/self-healing trainer
+       + hardening of release packaging and GitHub/Marketplace validation
 
 No secrets, raw AppSumo codes, .env files or CSV contents are recorded here.
 
-1) Rust billing policy module (rust-core/src/billing_policy.rs)
-   - Added AppSumo/card-free policy checks and HTTPS endpoint resolution.
-   - Fixes: integer-overflow safe code counting (saturating_add);
-     rejects non-HTTP(S) schemes, embedded credentials, empty hosts,
-     control/whitespace characters, traversal paths and encoded "..";
-     upgrades mixed-case HTTP schemes in Live mode; normalises slashes.
+1) Python self-learning / self-healing trainer (ai-trainer/)
+   - Six-domain offline curriculum (trading, procurement, inventory, CRM,
+     billing/entitlements, security/redaction).
+   - New bounded loops:
+       self_heal_curriculum(): evaluate -> re-add missing assertions in an
+         in-memory candidate response -> re-evaluate (max 3 attempts).
+       train(cycles): evaluate -> self-heal -> record reflections ->
+         gated promotion -> checksum verification (max 5 cycles).
+       learned_responses(): reuses redacted SME corrections only when the
+         resulting response still passes every domain assertion.
+   - Promotion still refuses anything but failed_cases == 0, score >= 99.999
+     and non-empty results.
+   - Writes remain atomic and confined to storage/ai_training/ (git-ignored).
+   - Real training run: --train 3 -> 6/6 passed, score 100.0,
+     0 failed, self-heal converged, knowledge pack verified.
+   - Unit tests: 25 passed, 0 failed.
+   - --self-test: status OK, baseline clean, self-heal converged in 2 attempts,
+     redaction true, score 100.0.
+   - No network access, API keys or real AppSumo codes required.
+
+2) Rust zero-trust / policy engine (rust-core/)
+   - zero_trust.rs: constant-time comparison, entitlement policy evaluation
+     (cross-tenant denial, max 2 stacked codes, non-destructive data), and
+     diagnostic sanitization (secrets + email/card PII redaction).
    - cargo fmt --check: pass (exit 0)
    - cargo clippy --all-targets -- -D warnings: pass (exit 0)
-   - cargo test --all-targets: 30 unit + 1 integration = 31 passed, 0 failed
+   - cargo test --all-targets: 39 unit + 2 integration = 41 passed, 0 failed
    - cargo build --release: pass (exit 0)
-   - PHP bridge check (Tests\Feature\RustIntegrationTest):
-     5 passed (19 assertions), 0 failed, 0 errors, exit 0
+   - PHP bridge (Tests\Feature\RustIntegrationTest): 5 passed (19 assertions),
+     0 failed, 0 errors, exit 0
 
-2) Safe test-report audit helper (AUDIT/analyze_test_report.py)
-   - Parses only the final "Tests:" summary line, so a passing test name
-     cannot be mistaken for a suite pass.
-   - Fails closed on FAILURES!/ERRORS! markers, missing summaries and
-     secret-like tokens (generic labels only; values never printed).
-   - Handles PowerShell UTF-16LE output and UTF-8 BOM.
-   - --self-test: all 7 synthetic cases pass (clean, failed, secret,
-     no_summary, utf16, bom, missing), exit 0.
-   - Real logs:
-       full_test_final_v4.txt -> 697 passed, 0 failed, 0 errors, exit 0
-       targeted_audit_v3.txt  -> 128 passed, 0 failed, 0 errors, exit 0
-   - Deliberate 2-failure log -> correctly reported as 2 failed, exit 1.
+3) PHP application suite (full, authoritative)
+   - php artisan test --no-coverage: 697 passed (24,873 assertions),
+     0 failed, 0 errors, exit 0
+   - Log: AUDIT/evidence/full_test_final_v5.txt (git-ignored raw log)
+   - Head at run time: 35258ad79c5c8b750a20cb9145eb06f0049f2db7
+   - pint --test: passed; php artisan config:clear: exit 0
 
-3) Release ZIPs (rebuilt with the new module, independently verified PASS)
-   UNIVERSAL-MASTER   55,352,775 bytes
-     ad388240f0bc92518dd23d0c529f5416be08c83c1c1886740e73b30e3b518e90
-   AppSumo HARDENED   48,789,347 bytes
-     9994ffe46aa5a88773f54c5fa10211dada5e5235a90b060a8fb1c55f22fec2e8
-   Rust source files in ZIP: 11
-   Secrets / real .env / AppSumo codes / test reports / storage/app data: 0
+4) Release ZIPs (rebuilt with new modules, independently verified PASS)
+   UNIVERSAL-MASTER   55,369,139 bytes
+     1c251ba09e62645255a1ee90c9fb91b8ff325241dcd3788862ddb1ee966d1fe2
+   AppSumo HARDENED   48,805,711 bytes
+     5e00fd7312de1a4e4c9f17b97830e1000c6b2a0d4040c229c7e6777d21f13fed
+   Rust source files in ZIP: 12
+   Secrets / real .env / AppSumo codes / test reports / storage/app data /
+   storage/ai_training data: 0
 
-4) GitHub and Marketplace (checked via API)
-   - Scheduled Full Test Suite has run 3 times (2026-12-08, 2026-12-09 x2),
-     all completed successfully.
-   - CI, Security Audit, Deploy GitHub Pages and pages build: success on the
-     current main HEAD 121e4e7 before this change.
-   - One historical CI failure exists on old commit a95648d (2026-12-05,
-     MySQL migration smoke step); it is superseded by later green commits.
-   - Marketplace listing is live: venturex-erp-crm-deploy v1.3.2,
-     0 open issues and 0 open pull requests on the action repository.
+5) GitHub and Marketplace
+   - Main branch CI (run 48339131220), Security Audit and Pages: success on
+     35258ad before this change.
+   - 14 open Dependabot PRs: 1 check each, 0 failing checks.
+   - 0 open issues on the main repository.
+   - Marketplace action release v1.3.3 is live; listing returns HTTP 200 and
+     shows v1.3.3; 0 open issues/PRs on the action repository.
+   - Repository validator: see AUDIT/evidence/github_validation.txt.
+   - Release ZIP hashes are mirrored in release/SHA256SUMS.txt.

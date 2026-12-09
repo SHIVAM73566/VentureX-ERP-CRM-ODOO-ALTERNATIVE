@@ -75,6 +75,8 @@ def allowed(relative: Path) -> bool:
         return False
     if posix.startswith("storage/app/") and name != ".gitignore":
         return False
+    if posix.startswith("storage/ai_training/"):
+        return False
     if posix.startswith("storage/framework/"):
         return False
     if posix.startswith("storage/logs/") and name != ".gitignore":
@@ -101,6 +103,8 @@ def allowed_existing(relative: Path) -> bool:
     if posix.startswith("rust-core/target/") or posix.startswith("storage/framework/"):
         return False
     if posix.startswith("storage/app/") and relative.name.lower() != ".gitignore":
+        return False
+    if posix.startswith("storage/ai_training/"):
         return False
     if posix.startswith("storage/logs/") and relative.name.lower() != ".gitignore":
         return False

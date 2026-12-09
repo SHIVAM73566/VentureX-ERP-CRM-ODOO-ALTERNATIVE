@@ -23,6 +23,8 @@ REQUIRED = [
     "public/build/manifest.json",
     "vendor/autoload.php",
     "rust-core/Cargo.toml",
+    "rust-core/src/zero_trust.rs",
+    "ai-trainer/venturex_trainer.py",
     ".env.example",
     "artisan",
 ]
@@ -101,10 +103,13 @@ def main() -> int:
                 n for n in rel
                 if n.startswith("storage/app/") and PurePosixPath(n).name != ".gitignore"
             ]
+            storage_training = [
+                n for n in rel if n.startswith("storage/ai_training/")
+            ]
             print(f"  ENTRIES={len(names)}")
             print(f"  LOGS={len(logs)} PHPUNIT_CACHE={len(cache)} RUST_TARGET={len(targets)} REAL_ENV={len(real_env)} NODE_MODULES={len(node_modules)}")
-            print(f"  TEST_REPORTS={len(test_reports)} STORAGE_APP={len(storage_app)}")
-            if logs or cache or targets or real_env or node_modules or test_reports or storage_app:
+            print(f"  TEST_REPORTS={len(test_reports)} STORAGE_APP={len(storage_app)} STORAGE_AI_TRAINING={len(storage_training)}")
+            if logs or cache or targets or real_env or node_modules or test_reports or storage_app or storage_training:
                 ok = False
 
             missing = [r for r in REQUIRED if r not in relset]

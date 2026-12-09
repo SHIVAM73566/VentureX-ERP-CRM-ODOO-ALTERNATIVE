@@ -5,6 +5,7 @@ use venturex_security_engine::crypto;
 use venturex_security_engine::decimal::{self, LedgerItem, LedgerRequest};
 use venturex_security_engine::license::{self, LicenseClaims};
 use venturex_security_engine::sanitize::{self, SanitizeRequest};
+use venturex_security_engine::zero_trust;
 
 #[test]
 fn full_five_layer_pipeline() {
@@ -73,4 +74,35 @@ fn full_five_layer_pipeline() {
     assert_eq!(ledger.subtotal_cents, 3_000);
     assert_eq!(ledger.tax_cents, 150);
     assert_eq!(ledger.total_cents, 3_150);
+}
+
+#[test]
+fn zero_trust_policy_and_redaction() {
+    // Cross-tenant access is denied; a matching non-zero tenant is allowed.
+    assert!(!zero_trust::evaluate_entitlement_policy(1, 2, 0, false, false).allowed);
+    assert!(zero_trust::evaluate_entitlement_policy(7, 7, 1, true, false).allowed);
+
+    // A third stacked AppSumo code is denied.
+    let over_limit = zero_trust::evaluate_entitlement_policy(7, 7, 2, true, false);
+    assert_eq!(over_limit.reason, "DENY_APPSUMO_MAX_2_CODES_EXCEEDED");
+
+    // Customer data may never be wiped, even by the owning tenant.
+    let wipe = zero_trust::evaluate_entitlement_policy(7, 7, 0, false, true);
+    assert_eq!(wipe.reason, "DENY_DESTRUCTIVE_TENANT_DATA_WIPE");
+
+    // Constant-time comparison agrees with normal equality.
+    assert!(zero_trust::constant_time_eq(b"abc", b"abc"));
+    assert!(!zero_trust::constant_time_eq(b"abc", b"abd"));
+
+    // Secrets are removed before a diagnostic line leaves the engine.
+    let fake_secret = format!("{}{}", "wh", "sec_integration123");
+    let cleaned = zero_trust::sanitize_diagnostic_line(&format!("token={fake_secret}"));
+    assert!(!cleaned.contains(&fake_secret));
+    assert!(cleaned.contains("[REDACTED_SECRET]"));
+
+    // Personal data is redacted as well.
+    let email = format!("{}{}@{}", "jane", ".doe", "example.com");
+    let pii = zero_trust::sanitize_diagnostic_line(&format!("contact {email}"));
+    assert!(!pii.contains(&email));
+    assert!(pii.contains("[REDACTED_PII]"));
 }

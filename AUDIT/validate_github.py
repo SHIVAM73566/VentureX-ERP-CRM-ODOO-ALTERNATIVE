@@ -174,7 +174,30 @@ def validate_action_repo_details() -> None:
             f"Action README missing required input '{name}'",
         )
 
-    check("venturex-deploy-action@v1.3.2" in readme, "Action README must use the published v1.3.2 tag")
+    def _version_key(path: Path) -> tuple[int, int, int]:
+        match = re.search(r"v(\d+)\.(\d+)\.(\d+)", path.name)
+        return tuple(int(part) for part in match.groups()) if match else (0, 0, 0)
+
+    release_note_files = sorted(
+        repo_dir.glob("RELEASE_NOTES_v*.md"), key=_version_key, reverse=True
+    )
+    latest_tag = "v1.3.2"
+    if release_note_files:
+        match = re.search(r"v(\d+\.\d+\.\d+)", release_note_files[0].name)
+        if match:
+            latest_tag = f"v{match.group(1)}"
+
+    check(
+        f"venturex-deploy-action@{latest_tag}" in readme,
+        f"Action README must use the latest published {latest_tag} tag",
+    )
+    referenced_tags = set(
+        re.findall(r"venturex-deploy-action@(v\d+\.\d+\.\d+)", readme)
+    )
+    check(
+        referenced_tags == {latest_tag},
+        f"Action README tag references must all equal {latest_tag}; found {sorted(referenced_tags)}",
+    )
     check(
         re.search(r"venturex-deploy-action@v1(?![.\w])", readme) is None,
         "Action README still references non-existent floating @v1 tag",

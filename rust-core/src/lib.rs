@@ -12,6 +12,7 @@ pub mod crypto;
 pub mod decimal;
 pub mod license;
 pub mod sanitize;
+pub mod zero_trust;
 
 /// Engine result type. Errors are human-readable and never contain secrets.
 pub type EngineResult<T> = Result<T, String>;
