@@ -7,6 +7,7 @@
 //! Layer 5: exact integer financial and tax arithmetic.
 
 pub mod audit;
+pub mod billing_policy;
 pub mod crypto;
 pub mod decimal;
 pub mod license;
