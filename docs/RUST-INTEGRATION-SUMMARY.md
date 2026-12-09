@@ -137,11 +137,14 @@ correction capture, structured reflection memory, atomic writes inside
 missing domain assertions in an in-memory candidate response and re-evaluates
 (capped at three attempts); `--train N` chains evaluate -> self-heal ->
 reflection -> gated promotion -> checksum verification (capped at five cycles).
-It never edits live PHP controllers or migrations.
+It also exposes a deterministic self-model (capabilities, limits, coverage,
+confidence) and per-case reasoning traces; these are bounded self-description,
+not consciousness. It never edits live PHP controllers or migrations.
 
 ```bash
 rustup run stable-x86_64-pc-windows-gnu cargo test --manifest-path rust-core/Cargo.toml --all-targets
 python -m unittest discover -s ai-trainer -p "test_*.py" -v
 python ai-trainer/venturex_trainer.py --self-test
 python ai-trainer/venturex_trainer.py --train 3
+python ai-trainer/venturex_trainer.py --self-assess
 ```

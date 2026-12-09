@@ -117,6 +117,8 @@ jobs:
           python ai-trainer/venturex_trainer.py --self-test
           python ai-trainer/venturex_trainer.py --base-dir /tmp/ai_train --train 2
           python ai-trainer/venturex_trainer.py --base-dir /tmp/ai_train --verify-only
+          python ai-trainer/venturex_trainer.py --base-dir /tmp/ai_train --self-assess
+          python ai-trainer/venturex_trainer.py --explain TRADE-001
           python AUDIT/analyze_test_report.py --self-test --out /tmp/audit_selftest.json
 
       - name: Build Rust security engine (release)

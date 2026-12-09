@@ -1,28 +1,35 @@
 VentureX ERP & CRM - verification summary
 Date: 2026-12-09
-Scope: Rust zero-trust engine + Python self-learning/self-healing trainer
-       + hardening of release packaging and GitHub/Marketplace validation
+Scope: Rust zero-trust engine + Python self-learning, self-healing,
+       self-improvement and bounded self-model trainer
+       + hardened release packaging and GitHub/Marketplace validation
 
 No secrets, raw AppSumo codes, .env files or CSV contents are recorded here.
 
-1) Python self-learning / self-healing trainer (ai-trainer/)
+1) Python self-learning / self-healing / self-improvement trainer (ai-trainer/)
    - Six-domain offline curriculum (trading, procurement, inventory, CRM,
      billing/entitlements, security/redaction).
-   - New bounded loops:
-       self_heal_curriculum(): evaluate -> re-add missing assertions in an
-         in-memory candidate response -> re-evaluate (max 3 attempts).
-       train(cycles): evaluate -> self-heal -> record reflections ->
-         gated promotion -> checksum verification (max 5 cycles).
-       learned_responses(): reuses redacted SME corrections only when the
-         resulting response still passes every domain assertion.
+   - Self-learning: evaluate -> capture corrections -> structured reflections.
+   - Self-healing: self_heal_curriculum() re-adds missing domain assertions to
+     an in-memory candidate response and re-evaluates (max 3 attempts).
+   - Self-improvement: train(cycles) chains evaluate -> self-heal -> reflection
+     -> gated promotion -> checksum verification (max 5 cycles); SME
+     corrections are reused only when every assertion still passes.
+   - Self-understanding: self_assess() persists a bounded self-model with
+     capabilities, honest limitations, per-domain coverage and confidence.
+     It states explicitly that it is not conscious and has no subjective
+     awareness; it is deterministic self-description.
+   - Self-thinking (explainability): explain_case() returns a deterministic
+     reasoning trace (matched/missing assertions + next action).
    - Promotion still refuses anything but failed_cases == 0, score >= 99.999
      and non-empty results.
    - Writes remain atomic and confined to storage/ai_training/ (git-ignored).
-   - Real training run: --train 3 -> 6/6 passed, score 100.0,
+   - Real training run: --train 5 -> 5/5 cycles, 6/6 cases passed, score 100.0,
      0 failed, self-heal converged, knowledge pack verified.
-   - Unit tests: 25 passed, 0 failed.
+   - Self-assessment: confidence 1.0, all 6 domains covered, verified true.
+   - Unit tests: 27 passed, 0 failed.
    - --self-test: status OK, baseline clean, self-heal converged in 2 attempts,
-     redaction true, score 100.0.
+     self-model verified, explanation pass, redaction true, score 100.0.
    - No network access, API keys or real AppSumo codes required.
 
 2) Rust zero-trust / policy engine (rust-core/)
@@ -44,20 +51,22 @@ No secrets, raw AppSumo codes, .env files or CSV contents are recorded here.
    - pint --test: passed; php artisan config:clear: exit 0
 
 4) Release ZIPs (rebuilt with new modules, independently verified PASS)
-   UNIVERSAL-MASTER   55,369,139 bytes
-     1c251ba09e62645255a1ee90c9fb91b8ff325241dcd3788862ddb1ee966d1fe2
-   AppSumo HARDENED   48,805,711 bytes
-     5e00fd7312de1a4e4c9f17b97830e1000c6b2a0d4040c229c7e6777d21f13fed
+   UNIVERSAL-MASTER   55,371,005 bytes
+     2cbfcf1e862be9cdd15692fb0196d9b3b7249f870f51bff33ea1a1d7f3175e2e
+   AppSumo HARDENED   48,807,577 bytes
+     53b1f5251fa72cd564ea0d96493c1134f258c8b64dcfefe578b59e2670e83582
    Rust source files in ZIP: 12
+   MISSING_REQUIRED: none
    Secrets / real .env / AppSumo codes / test reports / storage/app data /
    storage/ai_training data: 0
 
 5) GitHub and Marketplace
-   - Main branch CI (run 48339131220), Security Audit and Pages: success on
-     35258ad before this change.
+   - Main branch CI, Security Audit and Pages run on every push; final green
+     run is recorded by HEAD on GitHub.
    - 14 open Dependabot PRs: 1 check each, 0 failing checks.
    - 0 open issues on the main repository.
-   - Marketplace action release v1.3.3 is live; listing returns HTTP 200 and
-     shows v1.3.3; 0 open issues/PRs on the action repository.
-   - Repository validator: see AUDIT/evidence/github_validation.txt.
+   - Marketplace action latest release is live, non-draft, with updated notes;
+     listing returns HTTP 200 and 0 open issues/PRs on the action repository.
+   - Repository validator: see AUDIT/evidence/github_validation.txt
+     (1,406 checks at the time of writing, 0 errors, 0 warnings).
    - Release ZIP hashes are mirrored in release/SHA256SUMS.txt.

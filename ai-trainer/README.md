@@ -15,6 +15,8 @@ promotes a checksummed knowledge pack only when every case passes.
   PHP controllers, migrations, production data or customer records.
 - Self-improvement reads captured SME corrections and reuses a correction only
   when the resulting response still passes every domain assertion.
+- The self-model is deterministic self-description (capabilities, limits,
+  coverage, confidence), **not** consciousness or subjective awareness.
 - Every write is atomic, confined to `storage/ai_training/`, and ignored by Git.
 - Secret-like values (webhook secrets, API keys, `VX-****-****` vouchers) are
   replaced with `[REDACTED]` before anything is stored.
@@ -35,7 +37,13 @@ python ai-trainer/venturex_trainer.py
 # Verify an existing promoted pack
 python ai-trainer/venturex_trainer.py --verify-only
 
-# Unit tests (25)
+# Deterministic reasoning trace for one case
+python ai-trainer/venturex_trainer.py --explain TRADE-001
+
+# Bounded self-model: capabilities, limits, coverage, confidence
+python ai-trainer/venturex_trainer.py --self-assess
+
+# Unit tests (27)
 python -m unittest discover -s ai-trainer -p "test_*.py" -v
 ```
 
@@ -49,6 +57,7 @@ is capped at 5.
 - `storage/ai_training/latest_eval_report.json` — per-case evaluation.
 - `storage/ai_training/corrections.json` — redacted SME corrections.
 - `storage/ai_training/reflections.json` — structured reflection memory.
+- `storage/ai_training/self_model.json` — bounded self-assessment snapshot.
 
 These are runtime learning records, not source code, and are excluded from the
 release ZIPs.

@@ -266,6 +266,27 @@ class SelfHealingTests(unittest.TestCase):
             summary["training"]["cycles_completed"], vt.MAX_TRAIN_CYCLES
         )
 
+    def test_self_assess_is_bounded_and_persisted(self) -> None:
+        self.trainer.train(cycles=1)
+        model = self.trainer.self_assess()
+        self.assertTrue(model["knowledge_verified"])
+        self.assertEqual(
+            model["curriculum_cases"], len(self.trainer.default_curriculum())
+        )
+        self.assertTrue(
+            any("not conscious" in item for item in model["limitations"])
+        )
+        self.assertTrue(self.trainer.self_model_path.is_file())
+        self.assertGreater(model["confidence"], 0)
+        self.assertTrue(model["recommended_actions"])
+
+    def test_explain_case_is_deterministic(self) -> None:
+        trace = self.trainer.explain_case("TRADE-001")
+        self.assertEqual(trace["verdict"], "pass")
+        self.assertIn("matched all assertions", trace["reasoning"])
+        with self.assertRaises(ValueError):
+            self.trainer.explain_case("NOPE")
+
 
 class CliTests(unittest.TestCase):
     def _run(self, *args: str) -> subprocess.CompletedProcess[str]:

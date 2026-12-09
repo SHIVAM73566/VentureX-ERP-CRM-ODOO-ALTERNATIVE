@@ -98,6 +98,25 @@ class Reflection:
     created_at_utc: str
 
 
+@dataclass(frozen=True)
+class SelfModel:
+    """Honest, bounded description of what the engine can and cannot do."""
+
+    identity: str
+    version: str
+    capabilities: list[str]
+    limitations: list[str]
+    domains: list[str]
+    curriculum_cases: int
+    last_score: float
+    last_failed_cases: int
+    knowledge_verified: bool
+    corrections_learned: int
+    reflections_recorded: int
+    confidence: float
+    generated_at_utc: str
+
+
 class VentureXDomainTrainer:
     """Bounded self-improving evaluation and memory consolidation engine."""
 
@@ -108,6 +127,7 @@ class VentureXDomainTrainer:
         self.report_path = self.training_dir / "latest_eval_report.json"
         self.corrections_path = self.training_dir / "corrections.json"
         self.reflections_path = self.training_dir / "reflections.json"
+        self.self_model_path = self.training_dir / "self_model.json"
 
     def default_curriculum(self) -> list[TrainingCase]:
         return [
@@ -587,6 +607,102 @@ class VentureXDomainTrainer:
     def list_reflections(self) -> list[dict[str, Any]]:
         return self._load_collection(self.reflections_path, "reflections")
 
+    def self_assess(self) -> dict[str, Any]:
+        """Build and persist an honest, bounded self-model.
+
+        This is deterministic self-description (capabilities, limits, coverage,
+        confidence), not consciousness or subjective awareness.
+        """
+        summary = self.evaluate_curriculum()
+        if self.report_path.is_file():
+            try:
+                stored = json.loads(self.report_path.read_text(encoding="utf-8"))
+                if isinstance(stored, dict) and stored.get("results"):
+                    summary = stored
+            except (OSError, json.JSONDecodeError):
+                pass
+
+        results = [
+            item for item in summary.get("results", []) if isinstance(item, dict)
+        ]
+        failed = int(summary.get("failed_cases", len(results)))
+        score = float(summary.get("overall_score", 0.0))
+        verified = self.verify_knowledge_pack()
+
+        coverage: dict[str, bool] = {}
+        for case in self.default_curriculum():
+            match = next(
+                (item for item in results if item.get("case_id") == case.case_id),
+                None,
+            )
+            coverage[case.domain] = bool(match and match.get("passed"))
+
+        model = SelfModel(
+            identity="VentureX ERP & CRM bounded domain trainer",
+            version=KNOWLEDGE_VERSION,
+            capabilities=[
+                "deterministic domain evaluation",
+                "bounded self-healing of missing assertions",
+                "gated self-improvement from SME corrections",
+                "structured reflection memory",
+                "checksum-verified knowledge promotion",
+                "secret and PII redaction",
+            ],
+            limitations=[
+                "not conscious and has no subjective awareness",
+                "no network access or external model calls",
+                "never edits live PHP controllers, migrations or customer data",
+                "curriculum is finite and human-defined",
+                "healing repairs assertions, not logic outside the curriculum",
+            ],
+            domains=sorted(coverage),
+            curriculum_cases=len(self.default_curriculum()),
+            last_score=score,
+            last_failed_cases=failed,
+            knowledge_verified=verified,
+            corrections_learned=len(self.list_corrections()),
+            reflections_recorded=len(self.list_reflections()),
+            confidence=round((score / 100.0) * (1.0 if verified else 0.5), 4),
+            generated_at_utc=datetime.now(timezone.utc).isoformat(),
+        )
+        payload = asdict(model)
+        payload["domain_coverage"] = coverage
+        payload["recommended_actions"] = (
+            ["re-run training and inspect high-severity reflections"]
+            if failed
+            else ["continue scheduled evaluation; no corrective action required"]
+        )
+        self._assert_inside_training_dir(self.self_model_path)
+        self._atomic_write(self.self_model_path, payload)
+        return payload
+
+    def explain_case(self, case_id: str) -> dict[str, Any]:
+        """Return a deterministic reasoning trace for one curriculum case."""
+        summary = self.evaluate_curriculum()
+        result = next(
+            (item for item in summary["results"] if item["case_id"] == case_id),
+            None,
+        )
+        if result is None:
+            raise ValueError(f"unknown case_id: {case_id}")
+        return {
+            "case_id": case_id,
+            "domain": result["domain"],
+            "verdict": "pass" if result["passed"] else "fail",
+            "reasoning": (
+                "matched all assertions: "
+                + ", ".join(result["matched_assertions"])
+                if result["passed"]
+                else "missing assertions: "
+                + ", ".join(result["missing_assertions"])
+            ),
+            "next_action": (
+                "none"
+                if result["passed"]
+                else "self-heal or capture an SME correction"
+            ),
+        }
+
 
 def run_self_test() -> dict[str, Any]:
     """Offline smoke check used by CI without external API keys."""
@@ -619,10 +735,23 @@ def run_self_test() -> dict[str, Any]:
             synthetic not in json.dumps(entry)
             for entry in trainer.list_corrections()
         )
+        model = trainer.self_assess()
+        explanation = trainer.explain_case("TRADE-001")
+        self_model_ok = (
+            model["knowledge_verified"]
+            and any(
+                "not conscious" in item for item in model["limitations"]
+            )
+            and explanation["verdict"] == "pass"
+        )
         return {
             "status": (
                 "OK"
-                if verified and redacted_ok and baseline_clean and heal_ok
+                if verified
+                and redacted_ok
+                and baseline_clean
+                and heal_ok
+                and self_model_ok
                 else "FAILED"
             ),
             "passed": summary["passed_cases"],
@@ -633,6 +762,8 @@ def run_self_test() -> dict[str, Any]:
             "baseline_clean": baseline_clean,
             "self_heal_converged": heal_ok,
             "self_heal_attempts": summary["self_heal"]["attempts"],
+            "self_model_verified": model["knowledge_verified"],
+            "explanation_verdict": explanation["verdict"],
             "corrections": len(trainer.list_corrections()),
             "reflections": len(reflections),
             "correction_status": correction["status"],
@@ -669,6 +800,16 @@ def main(argv: list[str] | None = None) -> int:
             f"(default 1, max {MAX_TRAIN_CYCLES})."
         ),
     )
+    parser.add_argument(
+        "--self-assess",
+        action="store_true",
+        help="Print and persist the bounded self-model (capabilities/limits).",
+    )
+    parser.add_argument(
+        "--explain",
+        metavar="CASE_ID",
+        help="Print a deterministic reasoning trace for one curriculum case.",
+    )
     args = parser.parse_args(argv)
 
     if args.self_test:
@@ -681,6 +822,20 @@ def main(argv: list[str] | None = None) -> int:
         ok = trainer.verify_knowledge_pack()
         print(json.dumps({"status": "OK" if ok else "FAILED", "verified": ok}))
         return 0 if ok else 1
+
+    if args.self_assess:
+        model = trainer.self_assess()
+        print(json.dumps(model, sort_keys=True))
+        return 0 if model["knowledge_verified"] else 1
+
+    if args.explain:
+        try:
+            trace = trainer.explain_case(args.explain)
+        except ValueError as exc:
+            print(json.dumps({"status": "FAILED", "error": str(exc)}))
+            return 1
+        print(json.dumps(trace, sort_keys=True))
+        return 0 if trace["verdict"] == "pass" else 1
 
     summary = trainer.train(args.train if args.train else 1)
     verified = trainer.verify_knowledge_pack()
