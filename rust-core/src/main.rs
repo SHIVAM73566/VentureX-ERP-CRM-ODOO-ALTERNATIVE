@@ -351,7 +351,10 @@ mod cli_tests {
             r#"{"actor_tenant_id":7,"resource_tenant_id":7,"destructive_wipe_requested":true}"#,
         )
         .expect("tenant-policy result");
-        assert_eq!(wipe["decision"]["reason"], "DENY_DESTRUCTIVE_TENANT_DATA_WIPE");
+        assert_eq!(
+            wipe["decision"]["reason"],
+            "DENY_DESTRUCTIVE_TENANT_DATA_WIPE"
+        );
 
         let allow = tenant_policy(
             r#"{"actor_tenant_id":7,"resource_tenant_id":7,"stacked_appsumo_codes":1,"requested_new_code":true}"#,
@@ -363,9 +366,7 @@ mod cli_tests {
     #[test]
     fn sanitize_diagnostic_command_redacts_without_echoing_secrets() {
         let secret = format!("{}{}", "wh", "sec_cli_123");
-        let input = format!(
-            r#"{{"lines":["token={secret}","tenant=7 route=/up"]}}"#
-        );
+        let input = format!(r#"{{"lines":["token={secret}","tenant=7 route=/up"]}}"#);
         let result = sanitize_diagnostic(&input).expect("sanitize result");
 
         assert_eq!(result["redacted"], true);

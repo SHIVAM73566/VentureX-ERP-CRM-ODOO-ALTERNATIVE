@@ -1,6 +1,7 @@
 <?php
 
 use App\Sentinel\Sentinel;
+use App\Services\CompanyContext;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -88,8 +89,8 @@ Route::middleware(['auth', 'throttle:30,1'])
             'query_hash' => $data['query_hash'] ?? hash('sha256', (string) $request->input('question', '')),
             'rating' => (int) $data['rating'],
             'comment' => $data['comment'] ?? null,
-            'tenant_id' => \App\Services\CompanyContext::id() !== null
-                ? (string) \App\Services\CompanyContext::id()
+            'tenant_id' => CompanyContext::id() !== null
+                ? (string) CompanyContext::id()
                 : null,
             'user_id' => $request->user()?->getAuthIdentifier(),
             'created_at' => now(),

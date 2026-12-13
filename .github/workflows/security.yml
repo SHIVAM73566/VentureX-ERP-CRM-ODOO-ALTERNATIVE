@@ -2,7 +2,7 @@ name: Security Audit
 
 on:
   push:
-    branches: [main, layers-v1, phase0-baseline-audit]
+    branches: [main, layers-v1, phase0-baseline-audit, feature/sentinel-brain-integration]
   schedule:
     # Every Monday at 06:00 UTC
     - cron: '0 6 * * 1'

@@ -2,9 +2,10 @@ name: CI
 
 on:
   push:
-    branches: [main, layers-v1, phase0-baseline-audit]
+    branches: [main, layers-v1, phase0-baseline-audit, feature/sentinel-brain-integration]
   pull_request:
     branches: [main, layers-v1, phase0-baseline-audit]
+  workflow_dispatch:
 
 permissions:
   contents: read
