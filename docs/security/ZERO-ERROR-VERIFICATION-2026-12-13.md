@@ -1,0 +1,112 @@
+# VentureX ERP & CRM — Zero-Error Verification Record (2026-12-13)
+
+Scope: Sentinel Brain security integration, enterprise training dataset, full
+application test suite, AI trainer, Rust security engine, release packaging and
+GitHub CI/Marketplace state.
+
+Environment: PHP 8.4.24 / Laravel 13.x, SQLite local, Windows 11; GitHub Actions
+`ubuntu-24.04` (PHP 8.4 + MySQL 8 service). Product version `2.7.1`; release
+filenames remain `v2.7` by design.
+
+## 1. Local gates (all executed on this commit series)
+
+| # | Gate | Command | Result |
+|---|------|---------|--------|
+| 1 | Full PHP suite | `php vendor/bin/phpunit` | **OK (716 tests, 24,995 assertions)** — 0 failures, 0 errors, exit 0, 55:49 |
+| 2 | Sentinel regression suite | `php artisan test --filter=SentinelBrainTest` | **12 passed, 63 assertions**, 0 failed |
+| 3 | Rust suite | `cargo test --release` | **43 passed, 0 failed** (39 lib + 2 CLI + 2 integration), exit 0 |
+| 4 | Rust format | `cargo fmt -- --check` | clean, exit 0 |
+| 5 | Rust lints | `cargo clippy --all-targets -- -D warnings` | clean, exit 0 |
+| 6 | Python trainer unit tests | `python -m unittest discover -s ai-trainer` | **31 tests OK**, 0 failed |
+| 7 | Trainer self-test | `venturex_trainer.py --self-test` | score **100.0**, failed 0, verified true |
+| 8 | Trainer training | `venturex_trainer.py --train 3` | 3 cycles, score **100.0**, failed 0, verified true |
+| 9 | Promoted pack check | `venturex_trainer.py --verify-only` | OK, verified true |
+| 10 | Trainer self-assessment | `venturex_trainer.py --self-assess` | 6/6 domain coverage, knowledge verified |
+| 11 | Python repetition gate | `python_repetitions_state.json` | requested **5,556**, completed **5,556**, failed **0**, skipped **0** |
+| 12 | Dataset audit gate | `generate_venturex_enterprise_data.py` | **AUDIT PASSED: 0 errors across 7 datasets**; GL balanced to the cent |
+| 13 | Enterprise streaming import | `venturex:import-enterprise-data` | **1,390,004 rows / 9 datasets**, 0 errors, peak 52 MB |
+| 14 | Index benchmark | `venturex:benchmark-enterprise-data` | **16/16 probes index-backed, <100 ms**, PASSED |
+| 15 | Sentinel chain verify | `php artisan sentinel:verify` | OK, `key_source=key_file`, exit 0 |
+| 16 | Sentinel self-audit | `php artisan sentinel:self-audit` | training_freshness pass, pending_proposals pass (0), chain_integrity pass |
+| 17 | RAG indexing + self-training | `php artisan rag:sync --train` | 84 pipelines registered, 4,012 docs indexed, self-training pass, exit 0 |
+| 18 | Approval-gated promotion | `sentinel:governance approve/apply` | 1 applied, **0 errors** (bounded `rag_weight_batch`) |
+| 19 | Code style | `vendor/bin/pint --test` | **passed** (repo-wide) |
+| 20 | PHP syntax | `php -l` on 555 first-party files | 0 syntax errors |
+| 21 | Composer validity | `composer validate` | valid |
+| 22 | Composer advisories | `composer audit --locked` | **No security vulnerability advisories** |
+| 23 | npm advisories | `npm audit --audit-level=high` | **0 vulnerabilities** |
+| 24 | npm build | `npm run build` | built successfully |
+| 25 | Front-end vault | `vault_test.mjs` | **ALL PASSED** |
+| 26 | Workflow/Marketplace config | `AUDIT/validate_workflows.py` | ALL WORKFLOW AND MARKETPLACE VALIDATIONS PASSED |
+| 27 | Release ZIP safety | `AUDIT/test_release_safety.ps1` | **PASS** |
+| 28 | Repository scanner | `audit_scan.py` | 39 leads, all reviewed and benign |
+
+## 2. GitHub state
+
+| Item | Evidence | Status |
+|---|---|---|
+| Branch CI (`ci.yml`) | run 49133099425 @ `c73d1fd` | **failed** — 47 tests tripped over `MFA_ENFORCE=true` from `.env.example`; fixed by E-22, see below |
+| Security Audit (`security.yml`) | run 49133099473 @ `c73d1fd` | **success** (composer audit + secret scan + composer validate) |
+| Marketplace Action repo CI | run 49133490409 @ `dc8fa55` | **success** |
+| Marketplace Action repo `main` | `dc8fa55` = pinned submodule commit | in sync |
+| Pages workflow | triggers on `main` only (+ manual dispatch) | unchanged, no branch deploy needed |
+
+### CI run 49133099425 failure and fix (E-22)
+
+The first branch CI run reached the test step and failed 47 of 717 tests. Every
+failure shared one shape: an authenticated privileged user was redirected (302)
+instead of reaching the route, so settings writes and uploads never happened.
+`ai.support-assistant.ask` also returned 302 instead of 200 and
+`UploadSecurityTest` could not find the stored logo path.
+
+Root cause: the workflow copies `.env.example` to `.env`, and that file ships
+`MFA_ENFORCE=true` for production safety. The local `.env` has
+`MFA_ENFORCE=false`, which is why the suite was green locally. The tests were
+reading a deployment policy from the environment instead of pinning it.
+
+Fix: `tests/TestCase::setUp()` now sets
+`config(['security.mfa.enforce' => false])` for every test. MFA-specific tests
+still opt in per test via `config(['security.mfa.enforce' => true])`, so MFA
+behaviour remains covered. This was reproduced exactly before the fix
+(`MFA_ENFORCE=true` → same 47 failures) and the previously failing classes then
+passed: **OK (140 tests, 521 assertions)**.
+
+### Why the branch previously had zero runs
+
+`ci.yml` and `security.yml` restricted `push` runs to
+`[main, layers-v1, phase0-baseline-audit]`. Pushing the integration branch
+therefore started no workflow at all. Fixed by adding the branch to both push
+lists and adding `workflow_dispatch` to CI. This is an error fix, not a test
+result adjustment.
+
+### Historical failures (not current errors)
+
+The GitHub API reports 101 historical failed runs. All are from 2026-12-02 to
+2026-12-05 on `main` before the hardening merges, or on unmerged Dependabot
+pull-request branches. No Dependabot major was merged. Recent `main` CI, Pages
+and Scheduled Full Test Suite runs are green (e.g. scheduled run 49129302974,
+2026-12-13).
+
+## 3. Marketplace state
+
+- Listing: `https://github.com/marketplace/actions/venturex-erp-crm-deploy`
+  (HTTP 200).
+- Latest published release: `v1.3.5`.
+- Listing text (rendered from the action repository default branch) refreshed on
+  2026-12-13 to **716 tests / 24,995 assertions / 555 first-party PHP files /
+  43 Rust tests / 31 Python tests**, commit `dc8fa55`, CI green.
+- Publishing a *new* release tag (v1.3.6) requires the repository owner to
+  authenticate with 2FA. `gh auth status` reports no login and no token is
+  present. This is an authentication blocker for the owner, not a failing build.
+
+## 4. Remaining honest limitations
+
+1. Marketplace release v1.3.6 not published — owner auth/2FA required.
+2. Live AI / AERO X provider calls not executed — no operator API keys; gating
+   and scoring are tested with fakes.
+3. MySQL parity is exercised only in CI; local database is SQLite.
+4. The 18 upgrade packs remain 0/18 end-to-end verified and are not claimed.
+5. Sentinel runtime mode remains `monitor` by design until false-positive
+   tuning; enforcement was not switched on.
+6. The "556 / 5,556" counts are Python-suite repetitions only; no PHP full-suite
+   repetition is claimed.

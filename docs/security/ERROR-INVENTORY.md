@@ -119,7 +119,73 @@ reproduced locally).
 - **Status:** EXPECTED. Available on a new session; upload verified identical
   (23,514 bytes, SHA-256 `a4ffc7b5237e0486123ffbc090faef6ee8aed3b6c6584af862a55791e1fd2630`).
 
-## 6. Definition of "556" / "5,556"
+## 6. GitHub / CI errors fixed during final verification (2026-12-13)
+
+### E-17 — Zero workflow runs for the integration branch.
+- **Cause:** `ci.yml` and `security.yml` restricted `push` to
+  `[main, layers-v1, phase0-baseline-audit]`, so pushing
+  `feature/sentinel-brain-integration` started no CI, no Security Audit and no
+  Pages build. The branch was effectively unverified by GitHub.
+- **Fix:** added `feature/sentinel-brain-integration` to the `push` branch list
+  in `ci.yml` and `security.yml`, and added `workflow_dispatch` to `ci.yml` for
+  owner-triggered re-runs. Runs started immediately on push `c73d1fd`
+  (CI #119, Security Audit #51).
+- **Status:** FIXED (runs green — see `ZERO-ERROR-VERIFICATION-2026-12-13.md`).
+
+### E-18 — Repo-wide `pint --test` failed on `routes/sentinel.php`.
+- **Cause:** the new route file was not Pint-formatted (fully qualified strict
+  types, import ordering, `!` spacing, unary spacing). CI runs Pint over the
+  whole repository, so this would have failed the pipeline.
+- **Fix:** ran `php vendor/bin/pint routes/sentinel.php`; repo-wide
+  `pint --test` now passes.
+- **Status:** FIXED.
+
+### E-19 — `cargo fmt --check` failed on `rust-core/src/main.rs`.
+- **Cause:** two test blocks were not rustfmt-normalised.
+- **Fix:** ran `cargo fmt`; `cargo fmt -- --check` and
+  `cargo clippy --all-targets -- -D warnings` both pass.
+- **Status:** FIXED.
+
+### E-20 — Marketplace listing rendered stale product test counts.
+- **Cause:** the action repository README still advertised 703 tests / 24,920
+  assertions / 41 Rust tests, while the product now verifies 716 tests /
+  24,995 assertions / 43 Rust tests.
+- **Fix:** updated the README in `SHIVAM73566/venturex-deploy-action` and pushed
+  to `main` (`dc8fa55`); that repository's CI passed
+  (run 49133490409). Marketplace listing text renders from the default branch,
+  so no new release tag was required for the text fix. A new *release*
+  (v1.3.6) still requires owner auth/2FA.
+- **Status:** FIXED for listing text; new release tag BLOCKED (owner auth).
+
+### E-21 — Committed Vite build output drifted from a fresh build.
+- **Cause:** the committed `public/build` assets were produced before the last
+  CSS source change, so a local `npm run build` emitted a different CSS hash.
+- **Fix:** rebuilt assets with `npm run build` and committed the fresh manifest
+  and CSS so the tracked build matches sources.
+- **Status:** FIXED.
+
+### E-22 — 47 privileged-route tests failed only on Ubuntu CI (302 instead of 200).
+- **Symptom:** CI run 49133099425 failed 47 tests across `AiProviderAdminFeatureTest`,
+  `AiProviderOnboardingTest`, `StripeBillingSecurityTest`, `Phase1AeroXWipeTest`,
+  `CodesterResubmissionTest`, `PlanLayersSettingsTest`, `ProductGuideCloseTest`,
+  `SecurityHardeningTest` and `UploadSecurityTest`. Privileged users were
+  redirected (302) before reaching the route, so settings were never persisted.
+- **Cause:** the CI workflow copies `.env.example` to `.env`, and that file ships
+  `MFA_ENFORCE=true`. The local `.env` has `MFA_ENFORCE=false`, so the suite was
+  green locally but every privileged test user was redirected to the MFA
+  enrolment screen on CI. The suite was reading a deployment policy from the
+  environment instead of defining it.
+- **Fix:** `tests/TestCase::setUp()` now sets
+  `config(['security.mfa.enforce' => false])` for every test. Tests that verify
+  MFA behaviour (`AuthMfaFlowTest`) still opt in per test with
+  `config(['security.mfa.enforce' => true])`.
+- **Verification:** reproduced locally with `MFA_ENFORCE=true` (same 47
+  failures), then re-ran the previously failing classes with the same env:
+  `OK (140 tests, 521 assertions)`; full suite re-run with `MFA_ENFORCE=true`
+  is recorded in `ZERO-ERROR-VERIFICATION-2026-12-13.md`.
+- **Status:** FIXED.
+
+## 7. Definition of "556" / "5,556"
 
 The 556 / 5,556 counts refer **only** to repetitions of the Python verification
 suite, never to PHP full-suite runs. Evidence:

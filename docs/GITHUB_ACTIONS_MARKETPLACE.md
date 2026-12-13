@@ -163,11 +163,11 @@ Latest published release=v1.3.5
 ```
 
 The action repository `README.md` (rendered on the Marketplace listing) was
-corrected on 2026-12-11 from stale `697 tests / 24,873 assertions / 27 Python
-tests` to the verified `703 tests / 24,920 assertions / 846 PHP files (739
-first-party sources + 107 compiled Blade views) / 41 Rust tests / 31 Python
-tests`. Commits `e4d6c6f` and a follow-up wording fix were pushed to the action
-repository `main`; the live listing reflects the corrected counts.
+updated on 2026-12-13 from the 2026-12-11 counts to the current verified
+`716 tests / 24,995 assertions / 555 first-party PHP files linted with 0
+failures / 43 Rust tests / 31 Python tests`. The listing text renders from the
+action repository's default branch, so this content fix does not require a new
+Marketplace release. The latest *published* release remains `v1.3.5`.
 
 Publishing a *new* Marketplace release (for example v1.3.6) still requires the
 repository owner to authenticate in the GitHub UI or `gh` with two-factor

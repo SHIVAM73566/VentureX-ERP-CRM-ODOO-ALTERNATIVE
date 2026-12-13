@@ -117,8 +117,8 @@ result `Benchmark PASSED`.
 
 | Asset | Evidence |
 |---|---|
-| PHP suite | 703 tests / 24,920 assertions / 0 failures (pre-Sentinel baseline). Sentinel adds `tests/Feature/SentinelBrainTest.php` (11 tests). |
-| Sentinel tests | `SentinelBrainTest`: 11 passed, 61 assertions. |
+| PHP suite | 716 tests / 24,995 assertions / 0 failures / 0 errors (includes Sentinel). |
+| Sentinel tests | `SentinelBrainTest`: 12 passed, 63 assertions. |
 | Rust suite | 43 passed, 0 failed. |
 | Python repetition gate | `requested=5556, completed=5556, failed=0, skipped=0` (6,554 s). |
 | Repository scanner | 39 leads, all manually verified benign. |

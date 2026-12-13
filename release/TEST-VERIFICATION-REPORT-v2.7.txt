@@ -1,34 +1,87 @@
 VentureX ERP & CRM - Final Verification Report
-Generated: 2026-11-28
-Package: VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip
+Generated: 2026-12-13
+Content version: 2.7.1
+Packages: VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip
+          VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip
 
-POST-FIX FULL SUITE
-Command: php artisan test
-Result: 657 passed (2453 assertions), 0 failed, 0 errors
-Duration: 1311.90s
+FULL SUITE
+Command: php vendor/bin/phpunit
+Result: OK (716 tests, 24995 assertions)
+Failures: 0   Errors: 0   Skipped: 0
+Duration: 3289.00s (55:49)
 Exit code: 0
-Evidence log: {LOCAL_TEMP}\opencode\venturex-full-verify-final.log
 
-TARGETED SECURITY, BILLING, INSTALLER AND TENANT SUITES
-Result: 319 passed (922 assertions), 0 failed, 0 errors
-Duration: 548.84s
-Exit code: 0
-Evidence log: {LOCAL_TEMP}\opencode\venturex-targeted-final3.log
-Suites include tenant isolation, foreign-key scoping, platform-only content, Stripe billing security, layer entitlements, AppSumo redemption, installer industry selection, MFA/token ability, production URL handling, branding, workflow, and smoke tests.
+SENTINEL REGRESSION SUITE
+Command: php artisan test --filter=SentinelBrainTest
+Result: 12 passed, 63 assertions, 0 failed
+Covers: threat scoring, HMAC-SHA-256 audit chain tamper detection, AES-256-GCM
+vault context binding, monitor/enforce guard behaviour, non-JSON denial
+regression, approval-gated proposal application.
 
-NEW FEATURE TESTS
-AppSumo redemption and installer industry: 8 passed (28 assertions), exit 0
-Evidence log: {LOCAL_TEMP}\opencode\venturex-new-features-test2.log
+RUST SECURITY ENGINE
+Command: cargo test --release
+Result: 43 passed, 0 failed (39 lib + 2 CLI + 2 integration)
+cargo fmt --check: clean
+cargo clippy --all-targets -- -D warnings: clean
 
-CHECKS
-php artisan config:clear: exit 0
-php vendor/bin/pint --test: exit 0
-PHP syntax lint: all PHP source and test files, 0 failures
+PYTHON TRAINER
+Unit tests: 31 OK, 0 failed
+--self-test: score 100.0, failed 0, verified true
+--train 3: 3 cycles, score 100.0, failed 0, verified true
+--verify-only: OK, verified true
+--self-assess: 6/6 domain coverage, knowledge verified
+Repetition gate: requested 5556, completed 5556, failed 0, skipped 0
+
+ENTERPRISE TRAINING DATA
+Dataset audit gate: AUDIT PASSED, 0 errors across 7 datasets
+General ledger: balanced to the cent (9,015,023,545.77 == 9,015,023,545.77)
+Streaming import: 1,390,004 rows across 9 datasets, 0 errors, peak 52 MB
+Index benchmark: 16/16 probes index-backed, all under 100 ms, PASSED
+
+RAG INDEXING AND SELF-TRAINING
+php artisan rag:sync --train: 84 pipelines registered, 4,012 documents indexed,
+self-training pass completed, exit 0.
+Active pipelines after pass: 55 pipelines / 2,444 documents / 48.59% average
+confidence.
+Approval-gated proposal PRP-20261213-MDWAJK (rag_weight_batch) approved and
+applied by the owner: 1 applied, 0 skipped, 0 errors. Weights remained bounded
+(weight 1.0; confidence 0.39-0.48).
+
+SENTINEL INTEGRITY
+php artisan sentinel:verify: chain OK, key_source=key_file, exit 0
+php artisan sentinel:self-audit: training_freshness pass, pending_proposals pass
+(0 awaiting review), chain_integrity pass. Remaining warnings are monitor mode
+and 0 live AI quality samples (expected without provider keys).
+
+STATIC AND PACKAGING CHECKS
+vendor/bin/pint --test: passed (repo-wide)
+php -l: 555 first-party PHP files, 0 syntax errors
+composer validate: valid
+composer audit --locked: no security vulnerability advisories
+npm audit --audit-level=high: 0 vulnerabilities
+npm run build: success
+Front-end vault tests: ALL PASSED
+Workflow and Marketplace validation: PASSED
+Release ZIP safety test: PASS
+
+GITHUB
+Branch CI and Security Audit are enabled for
+feature/sentinel-brain-integration (previously the branch filters produced no
+runs at all). Security Audit passed on commit c73d1fd (run 49133099473).
+Marketplace Action repository main is in sync at dc8fa55 with green CI
+(run 49133490409). Exact CI run status is recorded in
+docs/security/ZERO-ERROR-VERIFICATION-2026-12-13.md.
 
 HONEST SCOPE NOTES
-- No literal 556 full-suite repetitions were run. A prior report claimed "556 iterations x 80 checks = 44,480 checks"; that claim was unsupported and has been removed.
-- The clean full-suite counts above are from the final source after all tenant-isolation, foreign-key, validation, AppSumo redemption, and installer-industry fixes.
-- Secret policy: no STRIPE_SECRET, STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_* value, live key, webhook signing secret, or private key is printed in this report or committed. Status is reported only as configured, missing, or mode.
-- The release ZIP contains no real .env and no .git history. Only example environment files with empty placeholders are included.
-- All 18 upgrade packs remain 0 of 18 VERIFIED. No pack has a real purchase, verified webhook, correct tenant entitlement, and working premium feature access.
-- Final launch decision: BLOCKED - EXTERNAL CONFIGURATION REQUIRED. Owner-supplied codes CSV, code pepper, redemption URL, support email, founder facts, real listing images, and Stripe price validation are still required.
+- No "556 full-suite repetitions" were run. The 556 / 5,556 counts are
+  repetitions of the Python verification suite only.
+- The Marketplace listing text is current; a new action release tag (v1.3.6)
+  still requires owner authentication with two-factor authentication.
+- Live AI / AERO X provider calls were not executed: no operator API keys.
+- MySQL parity is exercised in CI only; the local database is SQLite.
+- All 18 upgrade packs remain 0 of 18 VERIFIED. No pack is claimed as verified.
+- Sentinel runs in monitor mode by design until false-positive tuning.
+- No real .env, .git history, secrets, or AppSumo code CSVs are included in any
+  release ZIP.
+- Final launch decision for paid distribution remains owner-controlled and is
+  not implied by this technical verification.
