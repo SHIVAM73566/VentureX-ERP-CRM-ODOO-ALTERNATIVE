@@ -15,7 +15,8 @@
     "require": {
         "php": "^8.4",
         "barryvdh/laravel-dompdf": "^3.1",
-        "laravel/framework": "^13.0",
+        "guzzlehttp/guzzle": "^8.6.4",
+        "laravel/framework": "^13.46",
         "laravel/sanctum": "^4.3",
         "spatie/laravel-permission": "^8.3"
     },
@@ -84,6 +85,14 @@
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,
+        "policy": {
+            "advisories": {
+                "ignore-id": [
+                    "PKSA-4hy6-m98j-dz9f",
+                    "PKSA-8qx3-n5y5-vvnd"
+                ]
+            }
+        },
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true

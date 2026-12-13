@@ -2,6 +2,8 @@
 
 namespace App\Services\Ai;
 
+use App\Sentinel\Governance\AiEvaluator;
+use App\Sentinel\Sentinel;
 use App\Services\Ai\Adapters\AdapterFactory;
 use App\Services\CompanyContext;
 use Illuminate\Support\Facades\Cache;
@@ -31,6 +33,8 @@ class AiGateway
         protected AiUsageService $usageService,
         protected AiRateLimitService $rateLimit,
         protected SuperBrainShield $shield,
+        protected Sentinel $sentinel,
+        protected AiEvaluator $evaluator,
     ) {}
 
     public function isEnabled(): bool
@@ -59,12 +63,30 @@ class AiGateway
 
         // Layer 2: strip secrets/PII and neutralise prompt-injection attempts
         // before the prompt can reach an external model or the cache.
+        $rawSystem = $system;
+        $rawUser = $user;
         $shielded = $this->shield->sanitizePrompt($system, $user);
         $system = $shielded['system'];
         $user = $shielded['user'];
         $this->shield->recordSanitization($shielded);
 
         $task = (string) ($options['task'] ?? 'general_assistant');
+
+        // Sentinel inspects the ORIGINAL prompt (before injection phrases are
+        // neutralised) and records rule names only. Prompt text is never stored.
+        if (config('sentinel.ai_inspection', true)) {
+            $verdict = null;
+
+            try {
+                $verdict = $this->sentinel->inspectPrompt($rawSystem, $rawUser, ['task' => $task]);
+            } catch (Throwable $e) {
+                report($e);
+            }
+
+            if ($verdict !== null && $verdict['action'] === 'block' && $this->sentinel->enforcing()) {
+                throw new AiException('This request was blocked by the content security policy.');
+            }
+        }
         $providerOverride = isset($options['provider']) && $options['provider'] !== null
             ? (string) $options['provider'] : null;
         $modelOverride = isset($options['model']) && $options['model'] !== null
@@ -171,6 +193,22 @@ class AiGateway
             // admin dashboard + quotas. Failures are swallowed so a logger hiccup
             // can never break an AI request or the ERP.
             $this->recordUsage('success', $primary, $task, $result, $system, $user, $temperature, $maxTokens, $context, null);
+
+            // Quality / cost / latency evaluation for the Sentinel brain. This
+            // never stores prompt or completion text and never changes output.
+            try {
+                $this->evaluator->record(
+                    $task,
+                    (string) $result['provider'],
+                    isset($result['model']) ? (string) $result['model'] : null,
+                    (string) $result['content'],
+                    (int) $result['latency_ms'],
+                    (float) $result['cost'],
+                    CompanyContext::id() !== null ? (string) CompanyContext::id() : null,
+                );
+            } catch (Throwable $e) {
+                Log::warning('Failed to record Sentinel AI evaluation', ['error' => $e->getMessage()]);
+            }
 
             $payload = [
                 'content' => $result['content'],

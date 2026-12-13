@@ -277,4 +277,13 @@ class SecurityHardeningTest extends TestCase
         $this->assertStringNotContainsString(substr($key, -4), $message);
         $this->assertStringContainsString((string) strlen($key), $message);
     }
+
+    public function test_api_tokens_have_a_finite_default_expiry(): void
+    {
+        $expiration = config('sanctum.expiration');
+
+        $this->assertNotNull($expiration, 'Sanctum token expiration must not be null.');
+        $this->assertGreaterThan(0, (int) $expiration);
+        $this->assertLessThanOrEqual(60 * 24 * 90, (int) $expiration);
+    }
 }

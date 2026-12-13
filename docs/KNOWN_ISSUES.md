@@ -177,3 +177,25 @@ TEST_EXIT=0
 ```
 
 Recorded in `docs/TEST_REPORT.md`.
+
+## 16. Remaining accepted gaps after the 2.7.1 hardening pass
+
+These items are known, documented and intentionally not closed in this pass.
+They are not reported as fixed.
+
+| ID | Area | Status | Why it remains |
+|---|---|---|---|
+| L-1 | Strict Content-Security-Policy | Open | Migrating the frontend to the CSP-safe Alpine build and a nonce-based policy is a UI-wide change that needs browser-level verification. Not applied to avoid shipping an unverified UI. |
+| I-4 | Docker template secrets | Open (documented) | `docker/.env.docker` ships placeholders only, but operators must replace every placeholder before exposing the stack. The file is excluded from buyer archives where the PowerShell/Python packagers are used. |
+| I-5 | Demo-mode seeders | Open (by design) | Demo data is intended for `INSTALL_MODE=demo` only. Production installs must keep `INSTALL_MODE=production`. |
+| I-6 | Stale audit evidence | Mitigated | Older files under `AUDIT/evidence/` describe earlier commits. The current pass writes a dated summary; older files are retained for history and are not release assets. |
+| I-7 | Local ignored backups | Accepted | `release/_backup_before_rust/` and `AUDIT/backups/` are local, git-ignored and excluded from buyer ZIPs. They must never be uploaded. |
+
+Additional honest limits:
+
+- The local PHP suite runs on SQLite in-memory. MySQL 8 parity is exercised by
+  CI, not by the local run.
+- Live AI provider and hosted vector-database connectivity are not verified
+  without operator credentials. See `docs/AI-AEROX-INTEGRATION.md`.
+- The 556 repetitions cover the small deterministic Python suite. They do not
+  turn the full PHP suite into 556 repetitions.

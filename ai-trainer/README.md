@@ -43,7 +43,7 @@ python ai-trainer/venturex_trainer.py --explain TRADE-001
 # Bounded self-model: capabilities, limits, coverage, confidence
 python ai-trainer/venturex_trainer.py --self-assess
 
-# Unit tests (27)
+# Unit tests (31)
 python -m unittest discover -s ai-trainer -p "test_*.py" -v
 ```
 
@@ -57,6 +57,9 @@ is capped at 5.
 - `storage/ai_training/latest_eval_report.json` — per-case evaluation.
 - `storage/ai_training/corrections.json` — redacted SME corrections.
 - `storage/ai_training/reflections.json` — structured reflection memory.
+- `storage/ai_training/verified_incidents.json` — resolved issues with root
+  cause, verified fix, regression test and approver (only written when every
+  proof gate passes).
 - `storage/ai_training/self_model.json` — bounded self-assessment snapshot.
 
 These are runtime learning records, not source code, and are excluded from the

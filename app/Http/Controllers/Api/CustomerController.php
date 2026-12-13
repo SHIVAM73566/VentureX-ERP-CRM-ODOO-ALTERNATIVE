@@ -47,7 +47,7 @@ class CustomerController extends ApiController
             'currency_code' => 'nullable|string|size:3',
             'status' => 'nullable|string|in:active,inactive',
             'notes' => 'nullable|string',
-            'branch_id' => 'nullable|integer',
+            'branch_id' => ['nullable', $this->companyExists('branches')],
         ]);
 
         $customer = Customer::create([
@@ -95,7 +95,7 @@ class CustomerController extends ApiController
             'currency_code' => 'nullable|string|size:3',
             'status' => 'nullable|string|in:active,inactive',
             'notes' => 'nullable|string',
-            'branch_id' => 'nullable|integer',
+            'branch_id' => ['nullable', $this->companyExists('branches')],
         ]);
 
         $customer->update($validated);

@@ -177,6 +177,16 @@ class AgenticEngine
             return $this->finish($run, 'skipped', 'Rule requires human approval before execution.', [], $started);
         }
 
+        if (! $dryRun && $this->needsApproval($action)) {
+            return $this->finish(
+                $run,
+                'skipped',
+                'Unattended runs are approval-gated. Re-run with an authorised operator (--approved-by) or enable SENTINEL_AGENT_ALLOW_UNATTENDED after review.',
+                [],
+                $started,
+            );
+        }
+
         try {
             [$summary, $details] = DB::transaction(function () use ($action, $dryRun) {
                 // Lock the action row for the duration of the rule so a second
@@ -230,6 +240,28 @@ class AgenticEngine
                 $started
             );
         }
+    }
+
+    /**
+     * Approval gate for autonomous execution.
+     *
+     * A rule explicitly marked `requires_approval` always needs a human. For
+     * unattended scheduler runs (no authenticated user) the gate stays closed
+     * unless the operator opted in, because even the shipped low-risk rules
+     * create purchase orders and mutate records. A human-triggered run carries
+     * that user's permission as the approval.
+     */
+    protected function needsApproval(AgentAction $action): bool
+    {
+        if ((bool) config('sentinel.agentic.force_approval', false)) {
+            return true;
+        }
+
+        if (auth()->check()) {
+            return false;
+        }
+
+        return ! (bool) config('sentinel.agentic.allow_unattended', false);
     }
 
     /**

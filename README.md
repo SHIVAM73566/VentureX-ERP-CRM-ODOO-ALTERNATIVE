@@ -188,7 +188,7 @@ For a manual clean install, use `php artisan migrate --force` and optional non-d
 
 - Current release target: **v2.7 hardened AppSumo package** (legacy MIT applies to tag v1.3.1 and earlier as noted above)
 - Prior verified artifacts: checksum file supplied beside the ZIP by the maintainer.
-- [GitHub deploy action](https://github.com/SHIVAM73566/venturex-deploy-action) — GitHub Marketplace approval is manual in the GitHub UI.
+- [GitHub deploy action](https://github.com/SHIVAM73566/venturex-deploy-action) — published on [GitHub Marketplace](https://github.com/marketplace/actions/venturex-erp-crm-deploy) (latest release `v1.3.5`).
 
 ## Support and attribution
 

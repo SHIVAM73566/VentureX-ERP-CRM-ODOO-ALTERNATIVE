@@ -6,7 +6,7 @@ Status: **Phase 0 baseline**. This document records the repository as inspected 
 
 | Item | Observed value |
 |---|---|
-| Git root | `C:/MY_ERP` |
+| Git root | `{PROJECT_ROOT}` |
 | Branch | `layers-v1` |
 | HEAD at audit start | `b92e5b0 feat(billing): add Stripe webhook setup helpers and event coverage` |
 | Git status at audit start | Clean |

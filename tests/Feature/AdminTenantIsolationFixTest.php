@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Http\Middleware\EnsureTwoFactor;
 use App\Models\Account;
 use App\Models\ApprovalRequest;
+use App\Models\Branch;
 use App\Models\Company;
 use App\Models\Customer;
 use App\Models\ErrorReport;
@@ -169,6 +170,32 @@ class AdminTenantIsolationFixTest extends TestCase
         ])->assertRedirect(route('admin.users.index'));
 
         $this->assertSame($this->companyA->id, (int) $target->fresh()->company_id);
+    }
+
+    public function test_tenant_admin_can_assign_own_company_branch_when_updating_user(): void
+    {
+        $viewer = Role::where('name', 'viewer')->firstOrFail();
+        $branch = Branch::create([
+            'company_id' => $this->companyA->id,
+            'name' => 'Company A Branch',
+            'is_active' => true,
+        ]);
+        $target = User::create([
+            'name' => 'Branch Assignee',
+            'email' => 'branch-assignee@isolation.example',
+            'password' => Hash::make('password'),
+            'company_id' => $this->companyA->id,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($this->adminA)->put(route('admin.users.update', $target), [
+            'name' => 'Branch Assignee',
+            'email' => 'branch-assignee@isolation.example',
+            'branch_id' => $branch->id,
+            'roles' => [$viewer->id],
+        ])->assertRedirect(route('admin.users.index'));
+
+        $this->assertSame($branch->id, (int) $target->fresh()->branch_id);
     }
 
     // -----------------------------------------------------------------

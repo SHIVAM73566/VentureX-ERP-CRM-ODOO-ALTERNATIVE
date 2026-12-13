@@ -527,6 +527,14 @@ Route::middleware(['auth', 'role:super_admin', 'two_factor'])->prefix('admin/sec
     Route::post('/lockdown', [SecurityController::class, 'lockdown'])->middleware('step_up')->name('lockdown');
     Route::post('/block-ip', [SecurityController::class, 'blockIp'])->name('block-ip');
     Route::post('/unblock-ip', [SecurityController::class, 'unblockIp'])->name('unblock-ip');
+    Route::post('/sentinel/proposals/{reference}/approve', [SecurityController::class, 'approveProposal'])
+        ->where('reference', '[A-Za-z0-9-]+')->name('sentinel.proposals.approve');
+    Route::post('/sentinel/proposals/{reference}/reject', [SecurityController::class, 'rejectProposal'])
+        ->where('reference', '[A-Za-z0-9-]+')->name('sentinel.proposals.reject');
+    Route::post('/sentinel/incidents/{reference}/contain', [SecurityController::class, 'containIncident'])
+        ->where('reference', '[A-Za-z0-9-]+')->name('sentinel.incidents.contain');
+    Route::post('/sentinel/incidents/{reference}/resolve', [SecurityController::class, 'resolveIncident'])
+        ->where('reference', '[A-Za-z0-9-]+')->name('sentinel.incidents.resolve');
 });
 
 // ============================================================
@@ -554,7 +562,7 @@ Route::middleware(['auth'])->prefix('support')->name('support.')->group(function
     Route::put('tickets/{ticket}', [SupportTicketController::class, 'update'])->name('tickets.update');
 
     Route::post('tickets/{ticket}/reply', [SupportReplyController::class, 'store'])->middleware('throttle:20,1')->name('tickets.reply');
-    Route::post('errors/report', [ErrorReportController::class, 'store'])->name('errors.report');
+    Route::post('errors/report', [ErrorReportController::class, 'store'])->middleware('throttle:10,1')->name('errors.report');
 });
 
 Route::middleware(['auth', 'role:super_admin', 'two_factor'])->prefix('admin/support')->name('admin.support.')->group(function () {
@@ -601,7 +609,7 @@ Route::middleware(['auth', 'role:super_admin', 'two_factor'])->prefix('admin/imp
     Route::get('/templates/download/{destination}', [ImportController::class, 'templateDownload'])->name('templates.download');
 });
 
-Route::middleware(['auth', 'role:super_admin', 'step_up', 'throttle:6,1'])->prefix('admin/demo-data')->name('admin.demo-data.')->group(function () {
+Route::middleware(['auth', 'role:super_admin', 'two_factor', 'step_up', 'throttle:6,1'])->prefix('admin/demo-data')->name('admin.demo-data.')->group(function () {
     Route::get('/', [DemoDataController::class, 'index'])->name('index');
     Route::post('/wipe', [DemoDataController::class, 'wipe'])->name('wipe');
     Route::post('/aero-x/wipe', [AiActionController::class, 'wipeDemoData'])->name('aero-x.wipe');

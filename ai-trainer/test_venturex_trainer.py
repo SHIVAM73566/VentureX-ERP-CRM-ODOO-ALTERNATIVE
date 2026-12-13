@@ -217,6 +217,88 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual([entry["case_id"] for entry in stored], ["C3", "C4", "C5"])
 
 
+class VerifiedIncidentTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.trainer = vt.VentureXDomainTrainer(Path(self.tmp.name))
+
+    def _capture(self, **overrides):
+        args = {
+            "incident_id": "INC-001",
+            "category": "security",
+            "severity": "high",
+            "module": "error-report",
+            "error_signature": "nested request secrets persisted",
+            "root_cause": "only top-level keys were redacted",
+            "verified_fix": "recursive sanitizeRequestData wrapper",
+            "regression_test": "tests/Feature/ErrorReportSecurityTest.php",
+            "approved_by": "owner",
+        }
+        args.update(overrides)
+        return self.trainer.capture_incident(**args)
+
+    def test_verified_incident_is_persisted_with_evidence(self) -> None:
+        result = self._capture()
+        self.assertEqual(result["status"], "captured")
+
+        incidents = self.trainer.list_incidents()
+        self.assertEqual(len(incidents), 1)
+        entry = incidents[0]
+        self.assertEqual(entry["incident_id"], "INC-001")
+        self.assertEqual(entry["category"], "security")
+        self.assertEqual(entry["severity"], "high")
+        self.assertEqual(
+            entry["regression_test"], "tests/Feature/ErrorReportSecurityTest.php"
+        )
+        self.assertEqual(entry["approved_by"], "owner")
+        self.assertTrue(entry["fingerprint_sha256"])
+
+    def test_verified_incident_redacts_secrets_and_dedupes(self) -> None:
+        secret = _synthetic_secret()
+        first = self._capture(
+            error_signature=f"leaked {secret} in telemetry",
+            verified_fix=f"redact {secret} before storage",
+        )
+        self.assertEqual(first["status"], "captured")
+
+        stored = json.dumps(self.trainer.list_incidents())
+        self.assertNotIn(secret, stored)
+        self.assertIn(vt.REDACTED, stored)
+
+        duplicate = self._capture(
+            error_signature=f"leaked {secret} in telemetry",
+            verified_fix=f"redact {secret} before storage",
+        )
+        self.assertEqual(duplicate["status"], "duplicate")
+        self.assertEqual(len(self.trainer.list_incidents()), 1)
+
+    def test_verified_incident_requires_proof_and_approval(self) -> None:
+        for field in ("root_cause", "verified_fix", "regression_test", "approved_by"):
+            with self.subTest(field=field):
+                with self.assertRaises(ValueError):
+                    self._capture(**{field: "   "})
+        with self.assertRaises(ValueError):
+            self._capture(category="unknown")
+        with self.assertRaises(ValueError):
+            self._capture(severity="urgent")
+
+    def test_incident_memory_cap_is_enforced(self) -> None:
+        original = vt.MAX_MEMORY_RECORDS
+        vt.MAX_MEMORY_RECORDS = 3
+        try:
+            for index in range(6):
+                self._capture(incident_id=f"INC-{index}", root_cause=f"cause {index}")
+        finally:
+            vt.MAX_MEMORY_RECORDS = original
+        stored = self.trainer.list_incidents()
+        self.assertEqual(len(stored), 3)
+        self.assertEqual(
+            [entry["incident_id"] for entry in stored],
+            ["INC-3", "INC-4", "INC-5"],
+        )
+
+
 class SelfHealingTests(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()

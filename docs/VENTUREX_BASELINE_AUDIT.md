@@ -1,7 +1,7 @@
 # VentureX ERP & CRM — Baseline Audit
 
 Date: 2026-11-26  
-Workspace: `C:\MY_ERP`  
+Workspace: `{PROJECT_ROOT}`  
 Branch: `main`  
 HEAD: `e156ca7`  
 Mode: Read-only baseline first, followed by minimal backend-only remediation.
@@ -75,7 +75,7 @@ TEST_EXIT=0
 0 failed / 0 errors
 ```
 
-Log: `C:\Users\chatu\AppData\Local\Temp\opencode\venturex-master-baseline.log`
+Log: `{LOCAL_TEMP}\opencode\venturex-master-baseline.log`
 
 Final full suite after the minimal backend security fixes:
 
@@ -86,7 +86,7 @@ TEST_EXIT=0
 0 failed / 0 errors
 ```
 
-Log: `C:\Users\chatu\AppData\Local\Temp\opencode\venturex-master-final.log`
+Log: `{LOCAL_TEMP}\opencode\venturex-master-final.log`
 
 ### Style and syntax
 

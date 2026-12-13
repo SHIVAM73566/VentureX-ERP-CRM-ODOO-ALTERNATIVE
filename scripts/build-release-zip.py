@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -15,7 +16,16 @@ RELEASE = ROOT / "release"
 OUT_ZIP = RELEASE / "venturex-erp-crm-production-v2.6-final.zip"
 INNER = "VentureX-ERP-CRM"
 
-EXCLUDE_DIRS = {".git", "node_modules", ".idea", ".vscode", "dist", "release"}
+EXCLUDE_DIRS = {
+    ".git", "node_modules", ".idea", ".vscode", "dist", "release",
+    "AUDIT", "screenshots", "videos", "__pycache__", ".pytest_cache",
+    ".opencode", ".claude",
+}
+SENSITIVE_SUFFIXES = (
+    ".pem", ".key", ".p12", ".pfx", ".sqlite", ".sqlite-journal", ".sql", ".sql.gz",
+    ".zip", ".log",
+)
+APP_SUMO_CODE_RE = re.compile(rb"VX-[A-Z0-9]{4}-[A-Z0-9]{4}")
 
 
 def run(cmd: list[str], cwd: Path) -> None:
@@ -28,15 +38,28 @@ def should_skip(rel: Path) -> bool:
     for p in parts:
         if p in EXCLUDE_DIRS:
             return True
+    # Rust build artifacts only (never a blanket "target" directory match).
+    if len(parts) >= 2 and parts[0] == "rust-core" and parts[1] in ("target", ".cargo"):
+        return True
+
     name = rel.name
+    low = name.lower()
     if name == ".env":
         return True
     if name.startswith(".env.") and name != ".env.example":
         return True
-    if name.endswith(".sqlite") or name.endswith(".sqlite-journal"):
+    if low.startswith("appsumo") and low.endswith(".csv"):
+        return True
+    if name.endswith(SENSITIVE_SUFFIXES):
         return True
     # logs
     if len(parts) >= 2 and parts[0] == "storage" and parts[1] == "logs":
+        if name != ".gitignore":
+            return True
+    # runtime learning records must never ship
+    if len(parts) >= 2 and parts[0] == "storage" and parts[1] == "ai_training":
+        return True
+    if len(parts) >= 2 and parts[0] == "storage" and parts[1] == "app":
         if name != ".gitignore":
             return True
     # framework caches
@@ -47,15 +70,40 @@ def should_skip(rel: Path) -> bool:
     if len(parts) >= 2 and parts[0] == "bootstrap" and parts[1] == "cache":
         if name != ".gitignore":
             return True
-    # sql dumps
-    if name.lower().endswith(".sql") or name.lower().endswith(".sql.gz"):
-        return True
     # test temp artifacts
     if name in (".phpunit.result.cache", "phpunit.xml.bak"):
         return True
     if name.startswith("build_v131_zips") and name.endswith(".py"):
         return True
     return False
+
+
+def assert_zip_safe(path: Path) -> None:
+    """Fail closed if a forbidden entry ever reaches a buyer archive."""
+    with zipfile.ZipFile(path) as zf:
+        bad = zf.testzip()
+        if bad is not None:
+            raise RuntimeError(f"corrupt ZIP entry: {bad}")
+        for name in zf.namelist():
+            posix = name.replace("\\", "/")
+            low = posix.lower()
+            base = posix.rsplit("/", 1)[-1]
+            forbidden = (
+                base == ".env"
+                or (base.startswith(".env.") and base != ".env.example")
+                or (base.startswith("appsumo") and base.endswith(".csv"))
+                or low.endswith(SENSITIVE_SUFFIXES)
+                or "/node_modules/" in low
+                or low.startswith(f"{INNER.lower()}/audit/")
+                or low.startswith(f"{INNER.lower()}/release/")
+                or "/rust-core/target/" in low
+                or low.startswith(f"{INNER.lower()}/storage/ai_training/")
+            )
+            if forbidden:
+                raise RuntimeError(f"forbidden release entry: {posix}")
+            if not name.endswith("/") and APP_SUMO_CODE_RE.search(zf.read(name)):
+                # Code-shaped strings must never ship in any source or doc file.
+                raise RuntimeError(f"AppSumo-code-shaped value in: {posix}")
 
 
 def main() -> int:
@@ -97,6 +145,9 @@ def main() -> int:
                     continue
                 arcname = f"{INNER}/{rel.as_posix()}"
                 zf.write(fp, arcname)
+
+    # Fail closed before publishing or copying channel artifacts.
+    assert_zip_safe(OUT_ZIP)
 
     size_mb = OUT_ZIP.stat().st_size / (1024 * 1024)
     print(f"==> Done: {OUT_ZIP} ({size_mb:.2f} MB)")

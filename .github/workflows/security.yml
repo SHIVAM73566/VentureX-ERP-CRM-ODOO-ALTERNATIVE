@@ -17,10 +17,10 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Setup PHP 8.4
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: '8.4'
           extensions: mbstring, xml, bcmath, pdo_sqlite, sqlite3, gd, fileinfo, intl, zip, curl, dom, simplexml
@@ -29,10 +29,8 @@ jobs:
         run: composer install --no-progress --no-interaction --prefer-dist
 
       - name: Audit Composer dependencies
-        # Findings are reported in the job log. Kept non-blocking so a newly
-        # disclosed advisory in a transitive dependency does not turn the
-        # default branch red without a code change.
-        continue-on-error: true
+        # Blocking: a known advisory must be triaged before merge. The
+        # dependency graph is locked, so failures are reproducible locally.
         run: composer audit --locked --format=summary
 
       - name: Scan tracked files for committed secrets

@@ -10,7 +10,7 @@ import re
 import zipfile
 from pathlib import Path, PurePosixPath
 
-ROOT = Path(r"C:\MY_ERP")
+ROOT = Path(__file__).resolve().parent.parent
 RELEASE = ROOT / "release"
 ZIPS = [
     "VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip",

@@ -135,8 +135,8 @@ class UserController extends Controller
             unset($data['password']);
         }
 
-        $this->assertCompanyOwnedBranch($data);
         $data['company_id'] = $companyId;
+        $this->assertCompanyOwnedBranch($data);
 
         $user->update($data);
 

@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Models\RagPipeline;
 use App\Models\RagQueryLog;
+use App\Sentinel\Governance\ProposalQueue;
 use App\Services\AuditLogger;
 use App\Services\Rag\RagService;
 use App\Services\Rag\VectorStoreService;
@@ -46,6 +47,8 @@ class SelfTrainingPipeline implements ShouldQueue
         $totalQueries = max(1, (int) $traffic->sum('queries'));
         $trained = 0;
         $indexed = 0;
+        $approvalRequired = (bool) config('sentinel.self_training.approval_required', true);
+        $pendingWeights = [];
 
         foreach (RagPipeline::query()->where('is_active', true)->get() as $pipeline) {
             $row = $traffic->get($pipeline->id);
@@ -77,7 +80,8 @@ class SelfTrainingPipeline implements ShouldQueue
             ];
 
             // Warm pipelines that have never been indexed so the next user
-            // query is fast. Failures are isolated per pipeline.
+            // query is fast. Failures are isolated per pipeline. Indexing is
+            // not a ranking change, so it is safe to do without approval.
             if (! $pipeline->last_indexed_at) {
                 try {
                     $indexed += $store->syncPipeline($pipeline);
@@ -91,8 +95,44 @@ class SelfTrainingPipeline implements ShouldQueue
                 }
             }
 
-            $pipeline->forceFill($attributes)->save();
+            if ($approvalRequired) {
+                // Never mutate ranking weights autonomously. Collect the
+                // proposed values and let a human review them.
+                $pendingWeights[$pipeline->key] = [
+                    'weight' => $attributes['weight'],
+                    'confidence' => $attributes['confidence'],
+                    'company_id' => $pipeline->company_id,
+                ];
+
+                if (isset($attributes['last_indexed_at'])) {
+                    $pipeline->forceFill([
+                        'last_indexed_at' => $attributes['last_indexed_at'],
+                        'document_count' => $attributes['document_count'],
+                    ])->save();
+                }
+            } else {
+                $pipeline->forceFill($attributes)->save();
+            }
+
             $trained++;
+        }
+
+        $proposal = null;
+
+        if ($approvalRequired && $pendingWeights !== []) {
+            try {
+                $proposal = app(ProposalQueue::class)->propose(
+                    'rag_weight_batch',
+                    'Apply nightly retrieval weight updates',
+                    ['pipelines' => $pendingWeights],
+                    'Generated from '.((int) $traffic->sum('queries')).' queries in the last 24h. '
+                        .'Retrieval ranking changes require human approval.',
+                    30,
+                    'self_training_pipeline',
+                );
+            } catch (Throwable $e) {
+                Log::warning('rag.self_training.proposal_failed', ['error' => $e->getMessage()]);
+            }
         }
 
         AuditLogger::log('rag_self_training', 'ai', null, null, [
@@ -100,6 +140,8 @@ class SelfTrainingPipeline implements ShouldQueue
             'documents_indexed' => $indexed,
             'queries_analysed' => (int) $traffic->sum('queries'),
             'window' => $since->toIso8601String(),
+            'approval_required' => $approvalRequired,
+            'proposal' => $proposal['proposal_ref'] ?? null,
         ]);
     }
 }

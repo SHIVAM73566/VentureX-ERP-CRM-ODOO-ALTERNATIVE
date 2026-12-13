@@ -39,6 +39,10 @@ MAX_MEMORY_RECORDS = 500
 MAX_HEAL_ITERATIONS = 3
 MAX_TRAIN_CYCLES = 5
 
+INCIDENT_CATEGORIES = {"error", "performance", "security", "improvement"}
+INCIDENT_SEVERITIES = {"critical", "high", "medium", "low", "info"}
+INCIDENT_TEXT_LIMIT = 8000
+
 
 def redact_sensitive(text: str) -> str:
     """Return ``text`` with secret-like tokens replaced. Never logs values."""
@@ -99,6 +103,25 @@ class Reflection:
 
 
 @dataclass(frozen=True)
+class VerifiedIncident:
+    """A resolved incident with evidence, human approval and a regression test.
+
+    This is the controlled learning artifact for the self-healing loop:
+    error -> root cause -> verified fix -> deterministic regression test.
+    It records outcomes only; it never mutates controllers, migrations or data.
+    """
+
+    incident_id: str
+    category: str
+    severity: str
+    module: str
+    error_signature: str
+    root_cause: str
+    verified_fix: str
+    regression_test: str
+
+
+@dataclass(frozen=True)
 class SelfModel:
     """Honest, bounded description of what the engine can and cannot do."""
 
@@ -127,6 +150,7 @@ class VentureXDomainTrainer:
         self.report_path = self.training_dir / "latest_eval_report.json"
         self.corrections_path = self.training_dir / "corrections.json"
         self.reflections_path = self.training_dir / "reflections.json"
+        self.incidents_path = self.training_dir / "verified_incidents.json"
         self.self_model_path = self.training_dir / "self_model.json"
 
     def default_curriculum(self) -> list[TrainingCase]:
@@ -606,6 +630,88 @@ class VentureXDomainTrainer:
 
     def list_reflections(self) -> list[dict[str, Any]]:
         return self._load_collection(self.reflections_path, "reflections")
+
+    def capture_incident(
+        self,
+        *,
+        incident_id: str,
+        category: str,
+        severity: str,
+        module: str,
+        error_signature: str,
+        root_cause: str,
+        verified_fix: str,
+        regression_test: str,
+        approved_by: str,
+    ) -> dict[str, Any]:
+        """Record a resolved issue only when it has proof and human approval.
+
+        The quality gate is deliberate: an incident is persisted only when the
+        root cause, verified fix, regression test and approver are all present.
+        Secrets are redacted before anything is written, and writes stay inside
+        ``storage/ai_training``.
+        """
+        if category not in INCIDENT_CATEGORIES:
+            raise ValueError(f"category must be one of {sorted(INCIDENT_CATEGORIES)}")
+        if severity not in INCIDENT_SEVERITIES:
+            raise ValueError(f"severity must be one of {sorted(INCIDENT_SEVERITIES)}")
+
+        required = {
+            "incident_id": incident_id,
+            "module": module,
+            "error_signature": error_signature,
+            "root_cause": root_cause,
+            "verified_fix": verified_fix,
+            "regression_test": regression_test,
+            "approved_by": approved_by,
+        }
+        for field_name, value in required.items():
+            if not str(value).strip():
+                raise ValueError(f"{field_name} must not be empty")
+
+        def clean(value: str) -> str:
+            return redact_sensitive(str(value).strip())[:INCIDENT_TEXT_LIMIT]
+
+        record = asdict(
+            VerifiedIncident(
+                incident_id=clean(incident_id),
+                category=category,
+                severity=severity,
+                module=clean(module),
+                error_signature=clean(error_signature),
+                root_cause=clean(root_cause),
+                verified_fix=clean(verified_fix),
+                regression_test=clean(regression_test),
+            )
+        )
+        record["approved_by"] = clean(approved_by)
+        record["captured_at_utc"] = datetime.now(timezone.utc).isoformat()
+        record["fingerprint_sha256"] = self._fingerprint(
+            record["incident_id"],
+            record["error_signature"],
+            record["root_cause"],
+            record["verified_fix"],
+        )
+
+        existing = self._load_collection(self.incidents_path, "incidents")
+        if any(
+            entry.get("fingerprint_sha256") == record["fingerprint_sha256"]
+            for entry in existing
+        ):
+            return {
+                "status": "duplicate",
+                "fingerprint_sha256": record["fingerprint_sha256"],
+            }
+
+        self._append_collection(self.incidents_path, "incidents", [record])
+        return {
+            "status": "captured",
+            "fingerprint_sha256": record["fingerprint_sha256"],
+        }
+
+    def list_incidents(self) -> list[dict[str, Any]]:
+        """Return verified incident knowledge, oldest first."""
+        return self._load_collection(self.incidents_path, "incidents")
 
     def self_assess(self) -> dict[str, Any]:
         """Build and persist an honest, bounded self-model.

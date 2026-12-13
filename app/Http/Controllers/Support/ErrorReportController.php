@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Support;
 use App\Http\Controllers\Controller;
 use App\Models\ErrorReport;
 use App\Services\CompanyContext;
+use App\Services\SelfHealingService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -25,7 +26,7 @@ class ErrorReportController extends Controller
             'http_method' => ['nullable', 'string', 'max:10'],
             'http_status' => ['nullable', 'integer'],
             'url' => ['nullable', 'string', 'max:2000'],
-            'request_data' => ['nullable', 'array'],
+            'request_data' => ['nullable', 'array', 'max:100'],
             'app_version' => ['nullable', 'string', 'max:32'],
             'php_version' => ['nullable', 'string', 'max:32'],
             'laravel_version' => ['nullable', 'string', 'max:32'],
@@ -33,6 +34,17 @@ class ErrorReportController extends Controller
         ]);
 
         $sanitized = array_filter($validated, fn ($v) => $v !== null);
+
+        // Recursively redact nested secrets (tokens, passwords, API keys) from
+        // the client-supplied telemetry before it can reach the database.
+        if (isset($sanitized['request_data']) && is_array($sanitized['request_data'])) {
+            $sanitized['request_data'] = app(SelfHealingService::class)
+                ->sanitizeRequestData($sanitized['request_data']);
+
+            if ($sanitized['request_data'] === []) {
+                unset($sanitized['request_data']);
+            }
+        }
 
         unset(
             $sanitized['password'],

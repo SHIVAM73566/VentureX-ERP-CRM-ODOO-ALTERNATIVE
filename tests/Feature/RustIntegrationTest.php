@@ -204,4 +204,56 @@ class RustIntegrationTest extends TestCase
 
         $this->assertDatabaseHas('license_tokens', ['company_id' => $this->company->id]);
     }
+
+    public function test_tenant_policy_is_evaluated_by_the_rust_engine(): void
+    {
+        $engine = $this->requireEngine();
+
+        $denied = $engine->tenantPolicy([
+            'actor_tenant_id' => $this->company->id,
+            'resource_tenant_id' => $this->company->id + 1,
+        ]);
+
+        $this->assertNotNull($denied);
+        $this->assertFalse($denied['allowed']);
+        $this->assertSame('DENY_CROSS_TENANT_ACCESS', $denied['reason']);
+
+        $wipe = $engine->tenantPolicy([
+            'actor_tenant_id' => $this->company->id,
+            'resource_tenant_id' => $this->company->id,
+            'destructive_wipe_requested' => true,
+        ]);
+
+        $this->assertNotNull($wipe);
+        $this->assertFalse($wipe['allowed']);
+        $this->assertSame('DENY_DESTRUCTIVE_TENANT_DATA_WIPE', $wipe['reason']);
+
+        $allowed = $engine->tenantPolicy([
+            'actor_tenant_id' => $this->company->id,
+            'resource_tenant_id' => $this->company->id,
+            'stacked_appsumo_codes' => 1,
+            'requested_new_code' => true,
+        ]);
+
+        $this->assertNotNull($allowed);
+        $this->assertTrue($allowed['allowed']);
+    }
+
+    public function test_diagnostics_are_redacted_by_the_rust_engine(): void
+    {
+        $engine = $this->requireEngine();
+
+        $secret = 'wh'.'sec_php_integration123';
+        $result = $engine->sanitizeDiagnostic([
+            "webhook token={$secret} accepted",
+            'tenant=7 route=/up status=200',
+        ]);
+
+        $this->assertNotNull($result);
+        $this->assertTrue($result['redacted']);
+        $this->assertSame(2, $result['count']);
+        $this->assertStringNotContainsString($secret, implode("\n", $result['lines']));
+        $this->assertStringContainsString('[REDACTED_SECRET]', $result['lines'][0]);
+        $this->assertSame('tenant=7 route=/up status=200', $result['lines'][1]);
+    }
 }

@@ -22,21 +22,21 @@ These are **low-overhead recurring options** a new owner can offer (no invented 
 
 | Platform | File | Size | Location |
 |----------|------|------|----------|
-| Gumroad | VentureX-ERP-CRM-v1.3.1-Gumroad.zip | 5.55 MB | C:\MY_ERP\release\ |
-| Payhip | VentureX-ERP-CRM-v1.3.1-Payhip.zip | 5.55 MB | C:\MY_ERP\release\ |
+| Gumroad | VentureX-ERP-CRM-v1.3.1-Gumroad.zip | 5.55 MB | {PROJECT_ROOT}\release\ |
+| Payhip | VentureX-ERP-CRM-v1.3.1-Payhip.zip | 5.55 MB | {PROJECT_ROOT}\release\ |
 | GitHub | N/A (use Gumroad/Payhip link) | - | See GITHUB-MARKETPLACE-LISTING.md |
-| Codester | VentureX-ERP-CRM-v1.3.1-Codester.zip | 5.55 MB | C:\MY_ERP\release\ |
-| SellAnyCode | VentureX-ERP-CRM-v1.3.1-SellAnyCode.zip | 10.96 MB | C:\MY_ERP\release\ |
+| Codester | VentureX-ERP-CRM-v1.3.1-Codester.zip | 5.55 MB | {PROJECT_ROOT}\release\ |
+| SellAnyCode | VentureX-ERP-CRM-v1.3.1-SellAnyCode.zip | 10.96 MB | {PROJECT_ROOT}\release\ |
 
 ## Listing Content Files
 
 | Platform | File | Location |
 |----------|------|----------|
-| Gumroad | GUMROAD-LISTING.md | C:\MY_ERP\release\ |
-| Payhip | PAYHIP-LISTING.md | C:\MY_ERP\release\ |
-| GitHub | GITHUB-MARKETPLACE-LISTING.md | C:\MY_ERP\release\ |
-| Codester | CODEROBOTICS-LISTING.md | C:\MY_ERP\release\ |
-| SellAnyCode | SELLANYCODE-LISTING.md | C:\MY_ERP\release\ |
+| Gumroad | GUMROAD-LISTING.md | {PROJECT_ROOT}\release\ |
+| Payhip | PAYHIP-LISTING.md | {PROJECT_ROOT}\release\ |
+| GitHub | GITHUB-MARKETPLACE-LISTING.md | {PROJECT_ROOT}\release\ |
+| Codester | CODEROBOTICS-LISTING.md | {PROJECT_ROOT}\release\ |
+| SellAnyCode | SELLANYCODE-LISTING.md | {PROJECT_ROOT}\release\ |
 
 ---
 
@@ -83,5 +83,5 @@ These are **low-overhead recurring options** a new owner can offer (no invented 
 
 ## Screenshots (for all platforms)
 
-Location: C:\MY_ERP\screenshots\Product demo\
+Location: {PROJECT_ROOT}\screenshots\Product demo\
 Files: 17 PNG screenshots

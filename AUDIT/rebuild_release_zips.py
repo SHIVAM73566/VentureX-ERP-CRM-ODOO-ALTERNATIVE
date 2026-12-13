@@ -35,6 +35,8 @@ EXCLUDED_PARTS = {
     "AUDIT",
     "release",
     ".cargo",
+    ".opencode",
+    ".claude",
 }
 EXCLUDED_SUFFIXES = (
     ".pem", ".key", ".p12", ".pfx", ".sqlite", ".sqlite3", ".sql", ".zip",
@@ -98,7 +100,7 @@ def allowed_existing(relative: Path) -> bool:
     """
     posix = relative.as_posix()
     parts = PurePosixPath(posix).parts
-    if any(part in {".git", "AUDIT", "release", "__pycache__", ".cargo"} for part in parts):
+    if any(part in {".git", "AUDIT", "release", "__pycache__", ".cargo", ".opencode", ".claude"} for part in parts):
         return False
     if posix.startswith("rust-core/target/") or posix.startswith("storage/framework/"):
         return False
@@ -218,7 +220,7 @@ def rebuild(zip_path: Path, sources: dict[str, Path]) -> dict[str, object]:
                 real_env.append(name)
             parts = PurePosixPath(posix).parts
             if (
-                any(part in {".git", "__pycache__", ".cargo"} for part in parts)
+                any(part in {".git", "__pycache__", ".cargo", ".opencode", ".claude"} for part in parts)
                 or posix.startswith("rust-core/target/")
             ):
                 forbidden.append(name)

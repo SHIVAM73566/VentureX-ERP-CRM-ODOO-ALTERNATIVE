@@ -16,6 +16,7 @@ use App\Http\Middleware\SeoMetadata;
 use App\Http\Middleware\SetCompanyContext;
 use App\Http\Middleware\StepUpAuth;
 use App\Http\Middleware\SuperBrainShield;
+use App\Sentinel\SentinelGuard;
 use App\Services\SelfHealingService;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -53,6 +54,9 @@ return Application::configure(basePath: dirname(__DIR__))
             CookieConsent::class,
             EnsureAiSecurity::class,
             SuperBrainShield::class,
+            // Sentinel observes after the shield so it sees final decisions.
+            // It defaults to monitor mode and always fails open.
+            SentinelGuard::class,
         ]);
 
         $middleware->prepend([
@@ -89,6 +93,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'two_factor' => EnsureTwoFactor::class,
             'step_up' => StepUpAuth::class,
             'super_brain' => SuperBrainShield::class,
+            'sentinel' => SentinelGuard::class,
             'api.protection' => ApiProtection::class,
             'installer' => InstallerGuard::class,
             'layer' => EnsureLayerEntitled::class,

@@ -78,6 +78,6 @@ Status: recorded during Phase 1. These decisions preserve the working repository
 
 **Decision:** Treat the named product-vision image as unavailable and make no visual conclusions from unreadable image files.
 
-**Reason:** `C:\MY_ERP\VentureX ERP & CRM Growth Dashboard.png` was not found; this session cannot consume image pixels from the available screenshots.
+**Reason:** `{PROJECT_ROOT}\VentureX ERP & CRM Growth Dashboard.png` was not found; this session cannot consume image pixels from the available screenshots.
 
 **Consequence:** Design direction is recorded from existing code/docs only; no UI work is performed under this decision.

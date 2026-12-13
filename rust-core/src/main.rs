@@ -43,7 +43,9 @@ fn run() -> Result<Value, String> {
                 "sha256-hmac-sha512-audit-ledger",
                 "license-verifier-hmac-rsapss-ed25519",
                 "csv-json-sanitizer",
-                "exact-decimal-finance"
+                "exact-decimal-finance",
+                "zero-trust-tenant-policy",
+                "diagnostic-secret-redaction"
             ]
         }));
     }
@@ -59,6 +61,8 @@ fn run() -> Result<Value, String> {
         "verify-license" => verify_license(&input),
         "verify-detached-ed25519" => verify_detached_ed25519(&input),
         "sanitize-import" => sanitize_import(&input),
+        "sanitize-diagnostic" => sanitize_diagnostic(&input),
+        "tenant-policy" => tenant_policy(&input),
         "calc-ledger" => calc_ledger(&input),
         other => Err(format!("unknown command: {other}")),
     }
@@ -260,6 +264,62 @@ fn sanitize_import(input: &str) -> Result<Value, String> {
     Ok(json!({ "ok": true, "report": report }))
 }
 
+/// Redact secrets and PII from one diagnostic line or a batch of lines.
+///
+/// Input: `{"line":"..."}` or `{"lines":["..."]}`. Output never contains the
+/// original secret values.
+fn sanitize_diagnostic(input: &str) -> Result<Value, String> {
+    let value = parse(input)?;
+
+    let lines: Vec<String> = match value.get("lines") {
+        Some(Value::Array(items)) => items
+            .iter()
+            .map(|item| item.as_str().unwrap_or_default().to_string())
+            .collect(),
+        Some(_) => return Err("lines must be an array of strings".to_string()),
+        None => vec![text(&value, "line")?],
+    };
+
+    let cleaned: Vec<String> = lines
+        .iter()
+        .map(|line| venturex_security_engine::zero_trust::sanitize_diagnostic_line(line))
+        .collect();
+
+    Ok(json!({
+        "ok": true,
+        "lines": cleaned,
+        "redacted": cleaned != lines,
+        "count": cleaned.len()
+    }))
+}
+
+/// Evaluate the zero-trust tenant/entitlement policy.
+///
+/// Input fields: actor_tenant_id, resource_tenant_id, stacked_appsumo_codes,
+/// requested_new_code, destructive_wipe_requested. A destructive tenant wipe
+/// is always denied.
+fn tenant_policy(input: &str) -> Result<Value, String> {
+    let value = parse(input)?;
+
+    let number = |key: &str| -> u64 { value.get(key).and_then(Value::as_u64).unwrap_or(0) };
+    let flag = |key: &str| -> bool { value.get(key).and_then(Value::as_bool).unwrap_or(false) };
+
+    let stacked = u8::try_from(number("stacked_appsumo_codes")).unwrap_or(u8::MAX);
+
+    let decision = venturex_security_engine::zero_trust::evaluate_entitlement_policy(
+        number("actor_tenant_id"),
+        number("resource_tenant_id"),
+        stacked,
+        flag("requested_new_code"),
+        flag("destructive_wipe_requested"),
+    );
+
+    Ok(json!({
+        "ok": true,
+        "decision": { "allowed": decision.allowed, "reason": decision.reason }
+    }))
+}
+
 fn calc_ledger(input: &str) -> Result<Value, String> {
     let request: LedgerRequest =
         serde_json::from_str(input).map_err(|_| "invalid calc-ledger request".to_string())?;
@@ -272,4 +332,48 @@ fn current_unix() -> i64 {
         .duration_since(UNIX_EPOCH)
         .map(|duration| duration.as_secs() as i64)
         .unwrap_or(0)
+}
+
+#[cfg(test)]
+mod cli_tests {
+    use super::*;
+
+    #[test]
+    fn tenant_policy_command_denies_cross_tenant_and_wipes() {
+        let deny = tenant_policy(
+            r#"{"actor_tenant_id":7,"resource_tenant_id":8,"stacked_appsumo_codes":0}"#,
+        )
+        .expect("tenant-policy result");
+        assert_eq!(deny["decision"]["allowed"], false);
+        assert_eq!(deny["decision"]["reason"], "DENY_CROSS_TENANT_ACCESS");
+
+        let wipe = tenant_policy(
+            r#"{"actor_tenant_id":7,"resource_tenant_id":7,"destructive_wipe_requested":true}"#,
+        )
+        .expect("tenant-policy result");
+        assert_eq!(wipe["decision"]["reason"], "DENY_DESTRUCTIVE_TENANT_DATA_WIPE");
+
+        let allow = tenant_policy(
+            r#"{"actor_tenant_id":7,"resource_tenant_id":7,"stacked_appsumo_codes":1,"requested_new_code":true}"#,
+        )
+        .expect("tenant-policy result");
+        assert_eq!(allow["decision"]["allowed"], true);
+    }
+
+    #[test]
+    fn sanitize_diagnostic_command_redacts_without_echoing_secrets() {
+        let secret = format!("{}{}", "wh", "sec_cli_123");
+        let input = format!(
+            r#"{{"lines":["token={secret}","tenant=7 route=/up"]}}"#
+        );
+        let result = sanitize_diagnostic(&input).expect("sanitize result");
+
+        assert_eq!(result["redacted"], true);
+        assert_eq!(result["count"], 2);
+        assert_eq!(result["lines"][1], "tenant=7 route=/up");
+
+        let rendered = serde_json::to_string(&result).unwrap();
+        assert!(!rendered.contains(&secret));
+        assert!(rendered.contains("[REDACTED_SECRET]"));
+    }
 }

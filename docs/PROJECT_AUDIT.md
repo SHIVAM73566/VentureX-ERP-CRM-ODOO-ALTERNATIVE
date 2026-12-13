@@ -1,6 +1,6 @@
 # VentureX ERP & CRM — Project Audit
 
-Status: **Phase 1 repository audit**. Prepared 2026-11-25 from read-only inspection of `C:\MY_ERP`. No application code, UI, database, or production configuration was changed to produce this document.
+Status: **Phase 1 repository audit**. Prepared 2026-11-25 from read-only inspection of `{PROJECT_ROOT}`. No application code, UI, database, or production configuration was changed to produce this document.
 
 ## Scope and governing constraints
 
@@ -12,7 +12,7 @@ Status: **Phase 1 repository audit**. Prepared 2026-11-25 from read-only inspect
 
 | Item | Verified result | Evidence |
 |---|---|---|
-| Git root / branch | `C:\MY_ERP` / `main`, clean | `git status --short --branch` → `## main...origin/main` |
+| Git root / branch | `{PROJECT_ROOT}` / `main`, clean | `git status --short --branch` → `## main...origin/main` |
 | HEAD | `e156ca7` `docs(ci): record final workflow results [skip ci]` | `git log -1 --format=%H%n%h%n%s%n%ad` |
 | PHP | `8.4.24 (cli)` | `php -v` |
 | Laravel | `13.40.0` | `php artisan --version` |
@@ -29,7 +29,7 @@ Status: **Phase 1 repository audit**. Prepared 2026-11-25 from read-only inspect
 
 ## Reference image finding
 
-The master prompt names `C:\MY_ERP\VentureX ERP & CRM Growth Dashboard.png`. That exact file is **not present** in the workspace. The repository contains product screenshots under `screenshots/Product demo/` (including `Dashboard of desktop.png`, `Dashboard 2.png`, `Dashbord1.png`, `Sales Orders.png`, `Invoices.png`, `Opportunity Pipeline.png`). This session's model cannot consume image pixels, so no visual claims are made from those files. Design direction is therefore derived from existing Blade/Tailwind code and documentation, with no UI edits.
+The master prompt names `{PROJECT_ROOT}\VentureX ERP & CRM Growth Dashboard.png`. That exact file is **not present** in the workspace. The repository contains product screenshots under `screenshots/Product demo/` (including `Dashboard of desktop.png`, `Dashboard 2.png`, `Dashbord1.png`, `Sales Orders.png`, `Invoices.png`, `Opportunity Pipeline.png`). This session's model cannot consume image pixels, so no visual claims are made from those files. Design direction is therefore derived from existing Blade/Tailwind code and documentation, with no UI edits.
 
 ## Existing verified implementation
 

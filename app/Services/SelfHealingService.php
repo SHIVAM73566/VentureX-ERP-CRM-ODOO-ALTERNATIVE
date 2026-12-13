@@ -319,6 +319,18 @@ class SelfHealingService
     }
 
     /**
+     * Public, reusable entry point for recursively redacting request payloads.
+     *
+     * Controllers that accept client-supplied diagnostic context (for example
+     * the error-report endpoint) must run the same redaction rules as the
+     * self-healing capture path so nested secrets are never persisted.
+     */
+    public function sanitizeRequestData(array $data): array
+    {
+        return $this->sanitize($data);
+    }
+
+    /**
      * Recursively redact secrets and truncate large payloads.
      */
     protected function sanitize(array $data, int $depth = 0): array

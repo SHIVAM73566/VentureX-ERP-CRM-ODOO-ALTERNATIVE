@@ -21,7 +21,7 @@
 ---
 
 ### [0:15 - 0:45] COPY .ENV.EXAMPLE
-**On Screen:** Terminal at project root `C:\MY_ERP\venturex-erp`
+**On Screen:** Terminal at project root `{PROJECT_ROOT}\venturex-erp`
 **Voiceover:** "First, copy the example environment file. VentureX ships with `.env.example` containing every supported variable with sensible defaults. Run `copy .env.example .env` on Windows, or `cp .env.example .env` on macOS and Linux."
 **Action:** Type and execute: `copy .env.example .env`
 **On Screen:** File explorer confirms `.env` file now exists alongside `.env.example`.

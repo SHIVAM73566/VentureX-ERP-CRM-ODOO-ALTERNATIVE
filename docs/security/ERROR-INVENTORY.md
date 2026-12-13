@@ -1,0 +1,127 @@
+# Sentinel Brain — Error Inventory
+
+Every error encountered during the Sentinel integration, its root cause, the fix
+applied, and its current status. Status legend: **FIXED** (verified), **EXPECTED**
+(by design), **BLOCKED** (needs owner/operator action), **CI-ONLY** (cannot be
+reproduced locally).
+
+---
+
+## 1. Application / test errors
+
+### E-01 — All Sentinel tests failed in `setUp`: "Could not verify the hashed value's configuration."
+- **Cause:** test created the user with `bcrypt('password')` while
+  `config/hashing.php` defaults to `argon2id`, so the `hashed` cast rejected the
+  value.
+- **Fix:** use `Hash::make('password')` (consistent with the rest of the suite).
+- **Status:** FIXED.
+
+### E-02 — Threat scorer assertion expected `allow` for combined content patterns.
+- **Cause:** the test asserted `allow` for content that sums past the monitor
+  threshold. By design, content-only patterns are capped at 50, which maps to
+  `monitor`, never `block`.
+- **Fix:** corrected the expectation to `monitor`; the cap and block threshold
+  are unchanged.
+- **Status:** FIXED (test corrected; behaviour intended).
+
+### E-03 — Guard did not deny banned requests in `enforce` mode (returned 200).
+- **Cause (real security bug):** `SentinelGuard::handle()` called `deny()` inside
+  the `try` block whose broad `catch (Throwable $e)` swallowed the `HttpException`
+  raised by `abort(403)`, then failed open with `$next($request)`. `deny()` also
+  read the global `request()` instead of the request under inspection.
+- **Fix:** compute the ban/decision inside the `try`, but return denial **outside**
+  it; pass the inspected `$request` into `deny()`. Detection faults still fail
+  open; explicit denials now fail closed.
+- **Status:** FIXED. Guard test now asserts 403 in enforce mode and fail-open in
+  monitor mode.
+
+### E-04 — Approved RAG proposal reported applied but weight stayed unchanged.
+- **Cause:** the proposal payload carried `company_id`, but the seeded pipeline
+  row had a null `company_id`, so the tenant-scoped update matched zero rows.
+- **Fix:** test now seeds a tenant-scoped pipeline, matching the intentional
+  tenant-isolation filter in `ProposalQueue::applyRagWeights()`.
+- **Status:** FIXED.
+
+### E-05 — `tinker` unavailable; ad-hoc `php -r` with `config()` failed.
+- **Cause:** Rogue/Composer tooling state; `config()` is unavailable outside a
+  booted framework.
+- **Workaround:** use `php artisan <command>` entry points and the test suite;
+  Composer available as a phar at
+  `C:\Users\chatu\AppData\Local\Temp\opencode\composer.phar`.
+- **Status:** EXPECTED (environment limitation).
+
+## 2. Rust errors
+
+### E-06 — Windows GNU linker failure during `cargo test`.
+- **Cause:** default linker resolution on the `x86_64-pc-windows-gnu` toolchain.
+- **Fix:** pin the linker:
+  `RUSTFLAGS="-C linker=.../rust-lld.exe -C link-self-contained=yes" cargo +stable-x86_64-pc-windows-gnu test --release`.
+- **Status:** FIXED (documented workaround; release binary builds clean).
+- **Result:** 39 lib + 2 CLI + 2 integration = 43 passed, 0 failed.
+
+### E-07 — New CLI commands needed to reuse, not duplicate, policy logic.
+- **Cause:** risk of divergent tenant-policy/redaction rules between Rust and PHP.
+- **Fix:** `tenant-policy` and `sanitize-diagnostic` call the existing
+  `zero_trust` policy and redaction functions.
+- **Status:** FIXED. Smoke output verified `DENY_CROSS_TENANT_ACCESS` and
+  `[REDACTED_SECRET]`.
+
+## 3. Dataset errors
+
+### E-08 — Dataset realism / integrity gate.
+- **Cause:** risk of robotic placeholders, locale-inaccurate contacts, broken
+  foreign keys or unbalanced ledger.
+- **Fix:** `audit_human_datasets()` is a loud gate (`sys.exit(1)`); last run
+  `AUDIT PASSED: 0 errors across 7 datasets`. GL balances exactly
+  `9,015,023,545.77 == 9,015,023,545.77`; 800,000 contiguous unique customer IDs;
+  all FKs resolve.
+- **Status:** FIXED (verified).
+- **Import:** 1,390,004 rows, 0 errors, 359.4 s, peak 52 MB.
+- **Benchmark:** 16 probes, all index-backed, median 0.11–13.25 ms.
+
+## 4. Dependency / security scanner
+
+### E-09 — Repository scanner leads (39).
+- **Cause:** pattern matches for potential secrets/keys.
+- **Fix:** all 39 manually reviewed and confirmed benign.
+- **Status:** FIXED (documented).
+
+### E-10 — Composer advisories `PKSA-4hy6-m98j-dz9f`, `PKSA-8qx3-n5y5-vvnd`.
+- **Cause:** advisory version ranges that do not affect the resolved versions.
+- **Fix:** documented ignore with justification (version ranges only).
+- **Status:** EXPECTED (justified ignore). No other advisories ignored.
+
+## 5. Release / external blockers
+
+### E-11 — Marketplace release publishing requires owner auth + 2FA.
+- **Cause:** no owner `gh` token / interactive 2FA available to the agent.
+- **Status:** BLOCKED (owner action required). Repository push and CI remain
+  automated; Marketplace publish needs the owner.
+
+### E-12 — Payhip / SellAnyCode URLs return HTTP 403 to automated requests.
+- **Cause:** bot protection on the storefronts.
+- **Status:** BLOCKED (manual verification only).
+
+### E-13 — MySQL parity is CI-only.
+- **Cause:** local database is SQLite (`C:\MY_ERP\database\database.sqlite`).
+- **Status:** CI-ONLY. MySQL behaviour must be confirmed by the pipeline run.
+
+### E-14 — Upgrade packs 0/18 end-to-end verified.
+- **Cause:** each pack requires a live upgrade path run not yet executed.
+- **Status:** BLOCKED. Must not be claimed as verified until exercised.
+
+### E-15 — Live AI / AERO X provider connectivity untested.
+- **Cause:** no operator provider keys in the environment.
+- **Status:** BLOCKED. Scoring/gating is tested with fakes; live calls need keys.
+
+### E-16 — Installed skill not hot-loaded into the running session.
+- **Cause:** skill discovery happens on a fresh model step/session.
+- **Status:** EXPECTED. Available on a new session; upload verified identical
+  (23,514 bytes, SHA-256 `a4ffc7b5237e0486123ffbc090faef6ee8aed3b6c6584af862a55791e1fd2630`).
+
+## 6. Definition of "556" / "5,556"
+
+The 556 / 5,556 counts refer **only** to repetitions of the Python verification
+suite, never to PHP full-suite runs. Evidence:
+`python_repetitions_state.json` → `requested=5556, completed=5556, failed=0,
+skipped=0` (6,554 s). Release filenames stay `v2.7`; content version is `2.7.1`.

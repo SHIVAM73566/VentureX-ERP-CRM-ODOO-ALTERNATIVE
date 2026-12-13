@@ -87,6 +87,35 @@ class RustEngine
     }
 
     /**
+     * Redact secrets/PII from diagnostics in the Rust engine. Returns null
+     * when the engine is unavailable so callers can keep the original line.
+     *
+     * @param  array<int, string>  $lines
+     * @return array{lines:array<int,string>, redacted:bool, count:int}|null
+     */
+    public function sanitizeDiagnostic(array $lines): ?array
+    {
+        if ($lines === []) {
+            return ['lines' => [], 'redacted' => false, 'count' => 0];
+        }
+
+        return $this->attempt(fn (): array => $this->bridge->sanitizeDiagnostic($lines));
+    }
+
+    /**
+     * Evaluate tenant isolation and AppSumo entitlement policy in Rust.
+     * Returns null when the engine is unavailable so the PHP policy remains
+     * authoritative and the request is not accidentally allowed.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array{allowed:bool, reason:string}|null
+     */
+    public function tenantPolicy(array $payload): ?array
+    {
+        return $this->attempt(fn (): array => $this->bridge->tenantPolicy($payload));
+    }
+
+    /**
      * Sign one audit entry against the previous chain head (layer 2).
      *
      * @param  array{id:int, timestamp:int, actor:string, action:string, entity:string, payload_hash:string}  $entry

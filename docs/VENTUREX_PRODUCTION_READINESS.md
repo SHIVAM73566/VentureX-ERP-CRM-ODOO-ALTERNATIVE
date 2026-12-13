@@ -107,6 +107,6 @@ Local automated tests and build checks pass, but passing tests are not a product
 - The `checkout.session.completed` fixture was blocked by Stripe with an Indian-regulations error for international payments on an individual account; it was not treated as an application failure.
 - Final full suite after the secret update: `620 passed / 2347 assertions / 582.85s / FULL_TEST_EXIT=0 / FAILURE_OR_ERROR_LINES=0`.
 
-Evidence log: `C:\Users\chatu\AppData\Local\Temp\opencode\venturex-webhook-fixed-20261126.log`.
+Evidence log: `{LOCAL_TEMP}\opencode\venturex-webhook-fixed-20261126.log`.
 
 This evidence closes only the local plumbing question. Blockers B1, B2, B6, B7, B8, B11, and B15 remain open. In particular, the app's Stripe key is LIVE mode while the CLI is TEST mode, no production endpoint secret has been verified, no backup restore drill has passed, and no pack is end-to-end `VERIFIED`. The launch decision remains **BLOCKED — EXTERNAL CONFIGURATION REQUIRED**.

@@ -49,7 +49,7 @@ class LeadController extends ApiController
             'next_follow_up' => 'nullable|date',
             'notes' => 'nullable|string',
             'country_id' => 'nullable|integer',
-            'branch_id' => 'nullable|integer',
+            'branch_id' => ['nullable', $this->companyExists('branches')],
         ]);
 
         $lead = Lead::create([

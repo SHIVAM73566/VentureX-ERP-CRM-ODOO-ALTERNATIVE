@@ -47,7 +47,7 @@ Creating a sandbox is optional. The provisioning helper previews safely on a liv
    ```
 2. Preview the prices (safe — creates nothing):
    ```powershell
-   cd C:\MY_ERP
+   cd {PROJECT_ROOT}
    powershell -NoProfile -ExecutionPolicy Bypass -File .\release\stripe-provision-prices.ps1
    ```
 3. When the preview looks right, create the Products/Prices and write their IDs to `.env`.
@@ -113,7 +113,7 @@ If you already created the Products/Prices by hand, do not paste IDs into chat. 
 
 1. Preview the mapping (safe — changes nothing):
    ```powershell
-   cd C:\MY_ERP
+   cd {PROJECT_ROOT}
    powershell -NoProfile -ExecutionPolicy Bypass -File .\release\map-stripe-price-ids.ps1
    ```
 
@@ -198,7 +198,7 @@ https://<your-host>/admin/settings?tab=plan
 
 ## Step 5 — Fill `.env` with the setup script
 
-From `C:\MY_ERP`, run:
+From `{PROJECT_ROOT}`, run:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\release\setup-stripe-env.ps1 -HostUrl "https://<your-host>"

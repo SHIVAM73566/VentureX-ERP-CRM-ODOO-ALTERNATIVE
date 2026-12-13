@@ -7,10 +7,10 @@ Use this file to complete your Gumroad product. **Upload only the master ZIP lis
 ## 1. Exact file to upload
 
 **File:** `VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip`  
-**Full path:** `C:\MY_ERP\release\VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip`  
-**Size:** 48,057,345 bytes / 45.83 MiB  
-**Entries:** 10,143  
-**SHA-256:** `df7642ad558871acd008398d9d5b0fabe6169ff0d691a34fdaf587971a7b92b4`
+**Full path:** `{PROJECT_ROOT}\release\VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip`  
+**Size:** 37,099,340 bytes / 35.38 MiB  
+**Entries:** 10,474  
+**SHA-256:** `e3c60b26dee505dfc21365b9d1eb83d1b7587c2dfa0ef8e6fa7b6059195ab1dc`
 
 Do **not** upload `VentureX-ERP-CRM-Appsumo-Release-v2.7-HARDENED.zip` or any v2.6 ZIP. Those are not the buyer-ready universal package.
 
@@ -94,7 +94,7 @@ Use promo code **`VX20OFF`** at Gumroad checkout for **20% off**. The direct/com
 
 3. **You own the data** — self-hosted on your server and domain. No forced vendor cloud, no marketplace lock-in, no license server required to install.
 
-4. **Production-hardened release** — verified with **660 automated tests / 2,484 assertions, 0 failures**, **9,113 PHP files linted with 0 failures**, **508 routes with 0 debug routes**, and `APP_DEBUG=false`.
+4. **Production-hardened release** — verified with **703 automated tests / 24,920 assertions, 0 failures**, **846 PHP files (739 source + 107 compiled views) linted with 0 failures**, **508 routes with 0 debug routes**, and `APP_DEBUG=false`.
 
 5. **Fast, clean installation** — `vendor/` and `public/build` are already included. No `composer install`, no `npm run build`, no hidden build step.
 
@@ -181,9 +181,9 @@ Email `chaturvedishivam179@gmail.com` with your Gumroad order ID and a short des
 ## 9. Gumroad upload checklist — do this in your admin panel
 
 1. Verify the file before uploading:
-   - Path: `C:\MY_ERP\release\VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip`
-   - Size: **48,057,345 bytes**
-   - SHA-256: `df7642ad558871acd008398d9d5b0fabe6169ff0d691a34fdaf587971a7b92b4`
+   - Path: `{PROJECT_ROOT}\release\VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip`
+   - Size: **37,099,340 bytes**
+   - SHA-256: `e3c60b26dee505dfc21365b9d1eb83d1b7587c2dfa0ef8e6fa7b6059195ab1dc`
 
 2. Open your Gumroad product → **Content** → **Upload files** → choose `VentureX-ERP-CRM-v2.7-UNIVERSAL-MASTER.zip`. Make it the **primary/downloadable file**.
 
@@ -226,6 +226,6 @@ Use these naturally, not as a keyword dump:
 
 ## 11. Verification summary you can safely publish
 
-**Release verification:** v2.7 universal master ZIP — 660 tests passed / 2,484 assertions / 0 failures; 9,113 PHP files linted with 0 failures; 508 routes with 0 debug routes; `APP_DEBUG=false`; no real `.env`, `.git`, logs, tokens, or secrets in the package.
+**Release verification:** v2.7 universal master ZIP — 703 tests passed / 24,920 assertions / 0 failures; 846 PHP files (739 source + 107 compiled views) linted with 0 failures; 508 routes with 0 debug routes; `APP_DEBUG=false`; no real `.env`, `.git`, logs, tokens, or secrets in the package.
 
 **Support:** `chaturvedishivam179@gmail.com`

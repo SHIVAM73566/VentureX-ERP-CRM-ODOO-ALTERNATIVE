@@ -55,10 +55,14 @@ class TokenController extends ApiController
 
         $abilities = $validated['abilities'] ?? ['customers.read', 'products.read', 'invoices.read'];
 
+        $defaultMinutes = (int) config('sanctum.expiration', 0);
+        $expiresAt = $validated['expires_at']
+            ?? ($defaultMinutes > 0 ? now()->addMinutes($defaultMinutes) : null);
+
         $token = $request->user()->createToken(
             $validated['name'],
             $abilities,
-            $validated['expires_at'] ?? null
+            $expiresAt
         );
 
         return $this->successResponse([

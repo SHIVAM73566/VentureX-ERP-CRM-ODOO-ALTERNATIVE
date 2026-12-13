@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Company;
 use App\Models\Customer;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
@@ -54,6 +55,24 @@ class TokenAbilityTest extends TestCase
             ->assertForbidden();
 
         $this->assertDatabaseMissing('customers', ['name' => 'Should Not Exist']);
+    }
+
+    public function test_api_token_creation_defaults_to_finite_expiry(): void
+    {
+        $response = $this->actingAs($this->user, 'sanctum')
+            ->postJson('/api/tokens', ['name' => 'default-expiry']);
+
+        $response->assertCreated();
+
+        $expiresAt = $response->json('data.expires_at');
+        $this->assertNotNull($expiresAt);
+
+        $expires = Carbon::parse($expiresAt);
+        $this->assertTrue($expires->isFuture());
+        $this->assertLessThanOrEqual(
+            now()->addMinutes((int) config('sanctum.expiration') + 1)->timestamp,
+            $expires->timestamp
+        );
     }
 
     public function test_write_token_cannot_be_used_for_unrelated_modules(): void

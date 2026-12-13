@@ -7,18 +7,18 @@ Command: php artisan test
 Result: 657 passed (2453 assertions), 0 failed, 0 errors
 Duration: 1311.90s
 Exit code: 0
-Evidence log: C:\Users\chatu\AppData\Local\Temp\opencode\venturex-full-verify-final.log
+Evidence log: {LOCAL_TEMP}\opencode\venturex-full-verify-final.log
 
 TARGETED SECURITY, BILLING, INSTALLER AND TENANT SUITES
 Result: 319 passed (922 assertions), 0 failed, 0 errors
 Duration: 548.84s
 Exit code: 0
-Evidence log: C:\Users\chatu\AppData\Local\Temp\opencode\venturex-targeted-final3.log
+Evidence log: {LOCAL_TEMP}\opencode\venturex-targeted-final3.log
 Suites include tenant isolation, foreign-key scoping, platform-only content, Stripe billing security, layer entitlements, AppSumo redemption, installer industry selection, MFA/token ability, production URL handling, branding, workflow, and smoke tests.
 
 NEW FEATURE TESTS
 AppSumo redemption and installer industry: 8 passed (28 assertions), exit 0
-Evidence log: C:\Users\chatu\AppData\Local\Temp\opencode\venturex-new-features-test2.log
+Evidence log: {LOCAL_TEMP}\opencode\venturex-new-features-test2.log
 
 CHECKS
 php artisan config:clear: exit 0

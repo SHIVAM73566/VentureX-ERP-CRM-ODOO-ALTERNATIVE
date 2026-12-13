@@ -149,7 +149,7 @@ Targeted billing/webhook/URL/entitlement/isolation suites -> 50 passed / 166 ass
 php artisan test                         -> 620 passed / 2347 assertions / 397.89s / exit 0 / 0 failed / 0 errors
 ```
 
-Evidence: `C:\Users\chatu\AppData\Local\Temp\opencode\venturex-final-20261126.log`.
+Evidence: `{LOCAL_TEMP}\opencode\venturex-final-20261126.log`.
 
 ## 7. Live verification blockers
 

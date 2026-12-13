@@ -3,7 +3,7 @@
 **Version:** 1.3.1  
 **Report date:** 2026-11-23 (UTC)
 **Application:** VentureX ERP & CRM (Laravel 13, PHP 8.4)  
-**Audited repository:** `C:\MY_ERP` (canonical)  
+**Audited repository:** `{PROJECT_ROOT}` (canonical)  
 **Primary repository:** <https://github.com/SHIVAM73566/VentureX-ERP-CRM>  
 **Deploy action repository:** <https://github.com/SHIVAM73566/venturex-deploy-action>
 
@@ -37,7 +37,7 @@ This report summarizes the v1.3.1 hardening, performance, installer/import, and 
 
 ## Verification performed (this audit cycle)
 
-All commands executed from repository root (`C:\MY_ERP`) unless noted.
+All commands executed from repository root (`{PROJECT_ROOT}`) unless noted.
 
 | Check | Result |
 |---|---|
@@ -131,7 +131,7 @@ The following should be produced from the final tagged commit and recorded in `S
 - 9 application channel ZIPs (same channel set as prior releases), plus  
 - `VentureX-ERP-CRM-v1.3.1-full-source.zip`
 
-**Do not** publish hashes from intermediate builds. After rebuilding from the release commit, regenerate checksums and update GitHub Release assets and any mirrored copies under `C:\Users\chatu\OneDrive\Documents\Default Project` as applicable.
+**Do not** publish hashes from intermediate builds. After rebuilding from the release commit, regenerate checksums and update GitHub Release assets and any mirrored copies under `{USER_HOME}\OneDrive\Documents\Default Project` as applicable.
 
 ---
 

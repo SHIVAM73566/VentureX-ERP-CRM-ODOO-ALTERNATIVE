@@ -40,7 +40,7 @@ class OpportunityController extends ApiController
             'assigned_to' => ['nullable', $this->companyExists('users')],
             'source' => 'nullable|string|max:100',
             'notes' => 'nullable|string',
-            'branch_id' => 'nullable|integer',
+            'branch_id' => ['nullable', $this->companyExists('branches')],
         ]);
 
         $opportunity = Opportunity::create([

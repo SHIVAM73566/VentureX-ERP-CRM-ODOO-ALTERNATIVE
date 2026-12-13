@@ -148,3 +148,32 @@ python ai-trainer/venturex_trainer.py --self-test
 python ai-trainer/venturex_trainer.py --train 3
 python ai-trainer/venturex_trainer.py --self-assess
 ```
+
+## 8. Measured Rust share and why there is no artificial 79-89% target (2026-12-10)
+
+Counts measured on the current tree (first-party source, excluding `vendor/` and
+`node_modules/`):
+
+| Layer | Files | Lines of code |
+|---|---|---|
+| Rust core (`rust-core/src`) | 9 | 2,130 |
+| PHP application (`app/`, `routes/`, `config/`, `database/`) | - | 43,115 |
+| Python trainer (`ai-trainer/`) | - | 1,222 |
+
+Rust currently represents about **4.7%** of first-party Rust+PHP source lines.
+The Rust core already owns the deterministic, security-sensitive and
+accounting-critical primitives where it adds real value: zero-trust policy,
+constant-time comparison, sanitisation/redaction, decimal money arithmetic,
+billing entitlement policy, audit-chain and licence signing. `cargo test`
+covers 39 unit and 2 integration tests (41 passing).
+
+Moving 79-89% of the application to Rust would mean rewriting tens of
+thousands of lines of working, tested PHP business logic (controllers,
+Eloquent models, migrations, policies, Blade views) and would directly
+contradict the engineering rule "preserve working features". It would also
+move financial/ERP semantics away from the framework guarantees the tests
+already exercise. No such rewrite is performed, and no arbitrary percentage
+is reported as achieved.
+
+The correct approach - used here - is to keep Rust on the hot, deterministic
+seams and to grow it only with a benchmark and a regression test per component.

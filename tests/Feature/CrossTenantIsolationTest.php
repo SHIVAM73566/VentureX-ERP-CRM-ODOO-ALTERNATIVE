@@ -37,6 +37,8 @@ class CrossTenantIsolationTest extends TestCase
 
         $permissionNames = [
             'customers.view', 'customers.create', 'customers.edit', 'customers.delete',
+            'leads.view', 'leads.create', 'leads.edit', 'leads.delete',
+            'opportunities.view', 'opportunities.create', 'opportunities.edit', 'opportunities.delete',
             'sales.view', 'sales.edit', 'sales.delete', 'ai.view',
         ];
 
@@ -237,6 +239,67 @@ class CrossTenantIsolationTest extends TestCase
             'id' => $foreignInvoice->id,
             'status' => 'draft',
             'deleted_at' => null,
+        ]);
+    }
+
+    public function test_api_rejects_branch_ids_from_another_company(): void
+    {
+        $ownBranch = Branch::create([
+            'company_id' => $this->company->id,
+            'name' => 'Own API Branch',
+            'is_active' => true,
+        ]);
+
+        $foreignBranch = Branch::create([
+            'company_id' => $this->otherCompany->id,
+            'name' => 'Foreign API Branch',
+            'is_active' => true,
+        ]);
+
+        $ownCustomer = Customer::create([
+            'company_id' => $this->company->id,
+            'name' => 'Own API Customer',
+            'status' => 'active',
+        ]);
+
+        // Cross-tenant branch references must be rejected by validation.
+        $this->actingAsApiOwner()
+            ->postJson(route('api.customers.store'), [
+                'name' => 'Customer With Foreign Branch',
+                'branch_id' => $foreignBranch->id,
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('branch_id');
+
+        $this->actingAsApiOwner()
+            ->postJson(route('api.leads.store'), [
+                'company_name' => 'Lead With Foreign Branch',
+                'branch_id' => $foreignBranch->id,
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('branch_id');
+
+        $this->actingAsApiOwner()
+            ->postJson(route('api.opportunities.store'), [
+                'name' => 'Opportunity With Foreign Branch',
+                'customer_id' => $ownCustomer->id,
+                'branch_id' => $foreignBranch->id,
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('branch_id');
+
+        // An own-company branch is accepted and persisted.
+        $this->actingAsApiOwner()
+            ->postJson(route('api.customers.store'), [
+                'name' => 'Customer With Own Branch',
+                'branch_id' => $ownBranch->id,
+            ])
+            ->assertCreated();
+
+        $this->assertDatabaseHas('customers', [
+            'company_id' => $this->company->id,
+            'name' => 'Customer With Own Branch',
+            'branch_id' => $ownBranch->id,
         ]);
     }
 

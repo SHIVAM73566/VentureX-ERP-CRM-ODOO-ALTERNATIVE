@@ -83,7 +83,7 @@ Aggregate: 50 passed / 166 assertions / 0 failed / 0 errors
 Final full suite after all confirmed fixes:
 
 ```text
-cd C:\MY_ERP
+cd {PROJECT_ROOT}
 php artisan test
 
 Tests:    620 passed (2347 assertions)
@@ -92,7 +92,7 @@ TEST_EXIT=0
 0 failed / 0 errors
 ```
 
-Evidence log for this pass: `C:\Users\chatu\AppData\Local\Temp\opencode\venturex-final-20261126.log`. The earlier 610-test result is in `C:\Users\chatu\AppData\Local\Temp\opencode\venturex-master-final.log`. Both are recorded in `docs/TEST_REPORT.md` and `docs/VENTUREX_PRODUCTION_READINESS.md`.
+Evidence log for this pass: `{LOCAL_TEMP}\opencode\venturex-final-20261126.log`. The earlier 610-test result is in `{LOCAL_TEMP}\opencode\venturex-master-final.log`. Both are recorded in `docs/TEST_REPORT.md` and `docs/VENTUREX_PRODUCTION_READINESS.md`.
 
 ## 2026-11-26 retry: Stripe CLI authorization-wait fix
 
@@ -119,7 +119,7 @@ FULL_TEST_EXIT=0
 FAILURE_OR_ERROR_LINES=0
 ```
 
-Evidence log: `C:\Users\chatu\AppData\Local\Temp\opencode\venturex-webhook-fixed-20261126.log`. No UI, AppSumo rule, customer data, migration, database, or deployment file was changed by this retry.
+Evidence log: `{LOCAL_TEMP}\opencode\venturex-webhook-fixed-20261126.log`. No UI, AppSumo rule, customer data, migration, database, or deployment file was changed by this retry.
 
 ## 2026-11-26 control-plane isolation and feature-integrity pass
 

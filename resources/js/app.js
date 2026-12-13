@@ -4,8 +4,12 @@
 // HTML responses only; API/JSON responses are always served without it.
 import Alpine from 'alpinejs';
 import { installErrorBoundary } from './errorBoundary.js';
+import * as cryptoVault from './cryptoVault.js';
 
 installErrorBoundary();
+
+// Browser-side AES-256-GCM helper (see resources/js/cryptoVault.js).
+window.VentureXVault = cryptoVault;
 
 window.Alpine = Alpine;
 

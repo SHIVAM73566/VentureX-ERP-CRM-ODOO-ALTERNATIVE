@@ -25,6 +25,8 @@ class RustSecurityBridge
         'verify-license',
         'verify-detached-ed25519',
         'sanitize-import',
+        'sanitize-diagnostic',
+        'tenant-policy',
         'calc-ledger',
     ];
 
@@ -123,6 +125,24 @@ class RustSecurityBridge
     public function sanitizeImport(array $request): array
     {
         return $this->run('sanitize-import', $request)['report'];
+    }
+
+    /**
+     * @param  array<int, string>  $lines
+     * @return array{lines: array<int, string>, redacted: bool, count: int}
+     */
+    public function sanitizeDiagnostic(array $lines): array
+    {
+        return $this->run('sanitize-diagnostic', ['lines' => array_values($lines)]);
+    }
+
+    /**
+     * @param  array{actor_tenant_id:int, resource_tenant_id:int, stacked_appsumo_codes?:int, requested_new_code?:bool, destructive_wipe_requested?:bool}  $payload
+     * @return array{allowed:bool, reason:string}
+     */
+    public function tenantPolicy(array $payload): array
+    {
+        return $this->run('tenant-policy', $payload)['decision'];
     }
 
     public function calcLedger(array $request): array

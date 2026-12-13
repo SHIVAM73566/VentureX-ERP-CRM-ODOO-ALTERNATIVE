@@ -127,3 +127,51 @@ Legacy Pages checkout failure is gone after adding `.gitmodules`. The custom Pag
 ## Verification boundary
 
 Remote green status above applies to commit `d36fc7b`. Older failed runs remain in history but are superseded. Marketplace release publication remains blocked on maintainer authentication and 2FA; no token was requested or printed.
+
+## 2026-12-11 update - current verified state
+
+This section supersedes the version-specific statements above; the dated
+sections are kept as history.
+
+GitHub Actions on `main` (latest observed runs):
+
+```text
+Scheduled Full Test Suite = success
+CI                         = success (every step, including MySQL smoke test)
+Security Audit             = success
+Deploy GitHub Pages        = success
+pages build and deployment = success
+```
+
+Open issues: 0. The 16 open items are Dependabot dependency PRs whose `test`
+check is green. Historical failed runs from 2026-12-02 and 2026-12-05 remain in
+the run history but are superseded by the green commits; they are not active
+failures and were not deleted or hidden.
+
+GitHub Pages is enabled and live (`has_pages=true`):
+
+```text
+https://shivam73566.github.io/VentureX-ERP-CRM-ODOO-ALTERNATIVE/ -> HTTP 200
+```
+
+Marketplace listing is live and serves the corrected product stats:
+
+```text
+URL=https://github.com/marketplace/actions/venturex-erp-crm-deploy
+HTTP_STATUS=200
+Latest published release=v1.3.5
+```
+
+The action repository `README.md` (rendered on the Marketplace listing) was
+corrected on 2026-12-11 from stale `697 tests / 24,873 assertions / 27 Python
+tests` to the verified `703 tests / 24,920 assertions / 846 PHP files (739
+first-party sources + 107 compiled Blade views) / 41 Rust tests / 31 Python
+tests`. Commits `e4d6c6f` and a follow-up wording fix were pushed to the action
+repository `main`; the live listing reflects the corrected counts.
+
+Publishing a *new* Marketplace release (for example v1.3.6) still requires the
+repository owner to authenticate in the GitHub UI or `gh` with two-factor
+authentication. At the time of this update neither `GH_TOKEN` nor
+`GITHUB_TOKEN` is present and `gh auth status` reports no login, so no release
+was published and no token was requested, printed, or stored. This is an
+authentication blocker, not a build or test failure.

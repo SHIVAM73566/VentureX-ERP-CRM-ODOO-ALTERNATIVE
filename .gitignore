@@ -28,6 +28,10 @@ storage/*.key
 # Installer state
 /storage/.installed
 
+# Local AI-agent tooling and installed skills (not part of the product or ZIP)
+/.opencode/
+/.claude/
+
 # Dependencies and generated files
 /node_modules
 /vendor

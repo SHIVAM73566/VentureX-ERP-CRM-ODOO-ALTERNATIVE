@@ -6,7 +6,30 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ---
 
-## [2.7.0] — Production readiness audit
+## [2.7.1] - 2026-12-10
+
+### Security
+- Error-report telemetry now redacts secrets recursively (nested tokens, passwords, API keys) before storage and the ingestion route is rate limited (`throttle:10,1`).
+- Mandatory MFA for privileged roles is enabled by default when `APP_ENV=production`; `MFA_ENFORCE` remains available as an explicit override.
+- Sanctum API tokens now expire by default (`SANCTUM_EXPIRATION=10080` minutes) instead of never expiring.
+- API customer, lead and opportunity writes now reject `branch_id` values from another company.
+- Tenant user updates now validate branch/department ownership against the correct company before saving.
+- Destructive demo-data routes now require the `two_factor` middleware in addition to step-up.
+- Release packaging centralised on shared, fail-closed safety rules so `.env` files and live AppSumo code CSVs cannot enter a buyer ZIP.
+- GitHub Actions are pinned to full commit SHAs; Composer and npm dependency audits are blocking in CI.
+- Added the Sentinel Brain security layer: request threat scoring, fail-open detection with fail-closed explicit denials, an independent HMAC-SHA-256 telemetry chain, AES-256-GCM context-bound vault, and admin incident response.
+- AI prompts are inspected before egress (metadata only) and AI quality/cost/latency is evaluated; self-training and agentic runs are approval-gated by default.
+- Rust engine gained `tenant-policy` (cross-tenant and destructive-wipe denial) and `sanitize-diagnostic` (secret redaction) commands.
+
+### Added
+- Verified incident knowledge base in `ai-trainer/` (error -> root cause -> verified fix -> regression test), with proof and human-approval gates, redaction, deduplication and bounded memory.
+- Regression tests for error-report redaction/rate limiting, cross-tenant branch references, tenant-safe branch assignment and finite token expiry.
+- Sentinel Brain components: `app/Sentinel/*`, `config/sentinel.php`, Sentinel CLI commands, admin dashboard, `resources/js/cryptoVault.js`, and `tests/Feature/SentinelBrainTest.php`.
+- Human-realistic enterprise dataset generator and streaming importer (`venturex:import-enterprise-data`) with composite indexes and a `<100ms` indexed-read benchmark.
+- Security audit documentation under `docs/security/` (inventory, integration plan, error inventory, threat model).
+
+---
+
 
 ### Security
 - Changed the license-server example default to `APP_DEBUG=false`, made the installation guide default to `APP_DEBUG=false`, and marked temporary debug instructions as local/isolated-staging only.

@@ -37,7 +37,7 @@ This report records actual command output only. Checks that were not run are mar
 Command:
 
 ```cmd
-cd C:\MY_ERP
+cd {PROJECT_ROOT}
 php artisan test
 ```
 
@@ -164,7 +164,7 @@ Added `tests/Feature/CrossTenantIsolationTest.php` with six test-only cases cove
 Commands and exact results:
 
 ```cmd
-cd C:\MY_ERP
+cd {PROJECT_ROOT}
 php artisan test tests/Feature/CrossTenantIsolationTest.php
 ```
 
@@ -188,7 +188,7 @@ UI files changed -> 0
 Full suite after adding the isolation tests:
 
 ```cmd
-cd C:\MY_ERP
+cd {PROJECT_ROOT}
 php artisan test
 ```
 
@@ -204,7 +204,7 @@ This supersedes the earlier `597 passed / 2276 assertions` baseline by six new t
 Confirmation retry of the same full suite:
 
 ```cmd
-cd C:\MY_ERP
+cd {PROJECT_ROOT}
 php artisan test
 ```
 
@@ -215,7 +215,7 @@ TEST_EXIT=0
 0 failed / 0 errors
 ```
 
-The retry matched the first post-change run exactly on counts and assertions, with exit code `0`. Output was captured to `C:\Users\chatu\AppData\Local\Temp\opencode\full-suite-retry.log` without exposing secrets or customer data.
+The retry matched the first post-change run exactly on counts and assertions, with exit code `0`. Output was captured to `{LOCAL_TEMP}\opencode\full-suite-retry.log` without exposing secrets or customer data.
 
 ## Phase 2 — confirmed tenant-isolation fixes
 
@@ -236,7 +236,7 @@ Two regression tests were added to `tests/Feature/CrossTenantIsolationTest.php`:
 Targeted suite after the fixes:
 
 ```cmd
-cd C:\MY_ERP
+cd {PROJECT_ROOT}
 php artisan test tests/Feature/CrossTenantIsolationTest.php
 ```
 
@@ -260,7 +260,7 @@ php -l tests/Feature/CrossTenantIsolationTest.php      -> No syntax errors detec
 Final full suite after the earlier tenant-isolation fixes:
 
 ```cmd
-cd C:\MY_ERP
+cd {PROJECT_ROOT}
 php artisan test
 ```
 
@@ -273,7 +273,7 @@ Duration: 401.08s
 Final full suite after Phase 3 security hardening:
 
 ```cmd
-cd C:\MY_ERP
+cd {PROJECT_ROOT}
 php artisan test
 ```
 
@@ -282,7 +282,7 @@ Tests:    610 passed (2325 assertions)
 Duration: 537.42s
 TEST_EXIT=0
 0 failed / 0 errors
-Log: C:\Users\chatu\AppData\Local\Temp\opencode\venturex-master-final.log
+Log: {LOCAL_TEMP}\opencode\venturex-master-final.log
 ```
 
 Final tracked-file verification confirms backend controllers, backend services/support, regression tests, and documentation only. No Blade, CSS, JavaScript source, image, layout, navigation, AppSumo rule, customer-data, database, or deployment file was modified. `npm run build` regenerated build artifacts only. No `.env` or secret value was staged or printed.
@@ -292,7 +292,7 @@ Final tracked-file verification confirms backend controllers, backend services/s
 Commands executed:
 
 ```powershell
-cd C:\MY_ERP
+cd {PROJECT_ROOT}
 php artisan config:clear
 php vendor/bin/pint --test
 php artisan test tests/Feature/StripeBillingSecurityTest.php
@@ -324,7 +324,7 @@ FULL_TEST_EXIT=0
 0 failed / 0 errors
 ```
 
-Evidence log: `C:\Users\chatu\AppData\Local\Temp\opencode\venturex-final-20261126.log`.
+Evidence log: `{LOCAL_TEMP}\opencode\venturex-final-20261126.log`.
 
 Safe presence-only status probe:
 
@@ -343,7 +343,7 @@ The local CLI authorization problem was cleared before this retry:
 
 - Stale `stripe` processes were stopped, removing the "waiting for confirmation" state.
 - The active CLI account was switched from LIVE to SANDBOX/TEST. Latest mode-only probe: `CLI_MODE=TEST`.
-- A fresh local listener signing secret was generated and placed by the owner directly into `C:\MY_ERP\.env` as `STRIPE_WEBHOOK_SECRET`. Its value was never printed in chat, docs, logs, Git, screenshots, or support tickets.
+- A fresh local listener signing secret was generated and placed by the owner directly into `{PROJECT_ROOT}\.env` as `STRIPE_WEBHOOK_SECRET`. Its value was never printed in chat, docs, logs, Git, screenshots, or support tickets.
 - Presence-only probe: `WEBHOOK_SECRET_LINES=1`, `STRIPE_SECRET_LINES=1`, `PRICE_KEY_LINES=18`, `.env` still gitignored.
 - `php artisan config:clear` completed with exit 0.
 - Signed webhook delivery probe: `stripe trigger customer.created` produced `WEBHOOK_DELIVERY=SUCCESS_2XX`.
@@ -359,7 +359,7 @@ FULL_TEST_EXIT=0
 FAILURE_OR_ERROR_LINES=0
 ```
 
-Evidence log: `C:\Users\chatu\AppData\Local\Temp\opencode\venturex-webhook-fixed-20261126.log`.
+Evidence log: `{LOCAL_TEMP}\opencode\venturex-webhook-fixed-20261126.log`.
 
 This confirms signed local webhook plumbing and a zero-failure/zero-error test suite. It does not prove a real purchase: the app still holds a LIVE-mode Stripe key while the CLI listener is TEST mode, and all 18 Price IDs remain unvalidated for product, amount, currency, interval, and mode.
 
@@ -414,7 +414,7 @@ Duration: 3346.56s
 FULL_TEST_EXIT=2
 ```
 
-Evidence log: `C:\Users\chatu\AppData\Local\Temp\opencode\venturex-full-verify-postpatch.log`.
+Evidence log: `{LOCAL_TEMP}\opencode\venturex-full-verify-postpatch.log`.
 
 The shortcut was restored in narrowed form: ordinary class-level tenant abilities work as before; `Company` and `Role` subjects always fall through to platform-admin-enforcing policies; record-level subjects require an exact `company_id` match. All 12 affected suites were re-verified individually with exit 0, including `AdminTenantIsolationFixTest`, `CrossTenantIsolationTest`, `BugRegressionTest`, `WorkflowIntegrationTest`, `CodesterResubmissionTest`, `HrModuleTest`, `BrandingSettingsTest`, `AiProviderOnboardingTest`, `RagPipelineTest`, `RagAclTest`, `TokenAbilityTest`, and `RagTourTest`.
 
@@ -428,9 +428,9 @@ REAL_FAILED_LINES=0
 REAL_ERROR_LINES=0
 ```
 
-Evidence log: `C:\Users\chatu\AppData\Local\Temp\opencode\venturex-full-verify-gatefix.log`. A broad text search reported three lines containing the word "failed"; all three were passing test names (`failed transaction is rolled back`, `failed ai run records dont expose keys`, `invoice payment failed sets bounded grace`), not failures. Exact matching confirmed zero `FAIL Tests` lines and zero `failed/errors` in the summary.
+Evidence log: `{LOCAL_TEMP}\opencode\venturex-full-verify-gatefix.log`. A broad text search reported three lines containing the word "failed"; all three were passing test names (`failed transaction is rolled back`, `failed ai run records dont expose keys`, `invoice payment failed sets bounded grace`), not failures. Exact matching confirmed zero `FAIL Tests` lines and zero `failed/errors` in the summary.
 
-Evidence log for this pass: the targeted logs under `C:\Users\chatu\AppData\Local\Temp\opencode\` and the full-suite log recorded above.
+Evidence log for this pass: the targeted logs under `{LOCAL_TEMP}\opencode\` and the full-suite log recorded above.
 
 ### Honest limits
 

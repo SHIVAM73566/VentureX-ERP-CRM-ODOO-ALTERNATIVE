@@ -22,13 +22,13 @@ This is the clean local setup for Windows / PowerShell. It does **not** change t
 From PowerShell:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File C:\MY_ERP\release\START-STRIPE-LOCAL-WEBHOOK.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File {PROJECT_ROOT}\release\START-STRIPE-LOCAL-WEBHOOK.ps1
 ```
 
 If login fails with `401 invalid_token`, clear stale CLI credentials first:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File C:\MY_ERP\release\START-STRIPE-LOCAL-WEBHOOK.ps1 -ResetCli
+powershell -NoProfile -ExecutionPolicy Bypass -File {PROJECT_ROOT}\release\START-STRIPE-LOCAL-WEBHOOK.ps1 -ResetCli
 ```
 
 The helper never prints secret values. It only reports `APP_MODE=LIVE`, `APP_MODE=TEST`, or `APP_MODE=UNKNOWN`.
@@ -38,7 +38,7 @@ The helper never prints secret values. It only reports `APP_MODE=LIVE`, `APP_MOD
 Run these in PowerShell:
 
 ```powershell
-cd C:\MY_ERP
+cd {PROJECT_ROOT}
 
 # 1. Clear stale CLI auth only if login is failing with 401 invalid_token.
 stripe logout --all
@@ -61,7 +61,7 @@ stripe listen `
 Keep a second terminal ready with the Laravel server:
 
 ```powershell
-cd C:\MY_ERP
+cd {PROJECT_ROOT}
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 
@@ -70,12 +70,12 @@ php artisan serve --host=127.0.0.1 --port=8000
 When `stripe listen` starts, it prints a signing secret beginning with `whsec_...`.
 
 1. Copy that value **from your terminal**.
-2. Paste it directly into `C:\MY_ERP\.env` as the value of `STRIPE_WEBHOOK_SECRET=`.
+2. Paste it directly into `{PROJECT_ROOT}\.env` as the value of `STRIPE_WEBHOOK_SECRET=`.
 3. Do **not** paste it into chat, Git, docs, screenshots, or support tickets.
 4. Clear the Laravel config cache:
 
 ```powershell
-cd C:\MY_ERP
+cd {PROJECT_ROOT}
 php artisan config:clear
 ```
 
