@@ -148,11 +148,11 @@ reproduced locally).
 
 ### E-20 — Marketplace listing rendered stale product test counts.
 - **Cause:** the action repository README still advertised 703 tests / 24,920
-  assertions / 41 Rust tests, while the product now verifies 716 tests /
-  24,995 assertions / 43 Rust tests.
+  assertions / 41 Rust tests, while the product now verifies 717 tests /
+  24,997 assertions / 43 Rust tests.
 - **Fix:** updated the README in `SHIVAM73566/venturex-deploy-action` and pushed
-  to `main` (`dc8fa55`); that repository's CI passed
-  (run 49133490409). Marketplace listing text renders from the default branch,
+  to `main` (`bb28ae4`, after the 717/24,997 count refresh); that repository's
+  CI passed (run 49141430186). Marketplace listing text renders from the default branch,
   so no new release tag was required for the text fix. A new *release*
   (v1.3.6) still requires owner auth/2FA.
 - **Status:** FIXED for listing text; new release tag BLOCKED (owner auth).
@@ -181,8 +181,10 @@ reproduced locally).
   `config(['security.mfa.enforce' => true])`.
 - **Verification:** reproduced locally with `MFA_ENFORCE=true` (same 47
   failures), then re-ran the previously failing classes with the same env:
-  `OK (140 tests, 521 assertions)`; full suite re-run with `MFA_ENFORCE=true`
-  is recorded in `ZERO-ERROR-VERIFICATION-2026-12-13.md`.
+  `OK (140 tests, 521 assertions)`. The full suite then passed locally with
+  `MFA_ENFORCE=true`: **717 tests / 24,997 assertions / 0 failures / 0 errors**
+  (32:53.61), and Ubuntu CI run 49138430713 passed every step including the
+  MySQL 8 smoke test.
 - **Status:** FIXED.
 
 ## 7. Definition of "556" / "5,556"

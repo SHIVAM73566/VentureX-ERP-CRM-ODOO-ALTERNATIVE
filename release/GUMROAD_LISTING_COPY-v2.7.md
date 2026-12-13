@@ -226,6 +226,6 @@ Use these naturally, not as a keyword dump:
 
 ## 11. Verification summary you can safely publish
 
-**Release verification:** v2.7 universal master ZIP — 716 tests passed / 24,995 assertions / 0 failures / 0 errors; 555 first-party PHP files (CI lint scope) with 0 syntax failures; 520 routes with 0 debug routes; `APP_DEBUG=false`; no real `.env`, `.git`, logs, tokens, or secrets in the package.
+**Release verification:** v2.7 universal master ZIP — 717 tests passed / 24,997 assertions / 0 failures / 0 errors; 555 first-party PHP files (CI lint scope) with 0 syntax failures; 520 routes with 0 debug routes; `APP_DEBUG=false`; no real `.env`, `.git`, logs, tokens, or secrets in the package.
 
 **Support:** `chaturvedishivam179@gmail.com`

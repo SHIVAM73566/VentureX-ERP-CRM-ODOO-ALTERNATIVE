@@ -12,7 +12,7 @@ filenames remain `v2.7` by design.
 
 | # | Gate | Command | Result |
 |---|------|---------|--------|
-| 1 | Full PHP suite | `php vendor/bin/phpunit` | **OK (716 tests, 24,995 assertions)** — 0 failures, 0 errors, exit 0, 55:49 |
+| 1 | Full PHP suite | `php artisan test --no-coverage` | **OK (717 tests, 24,997 assertions)** — 0 failures, 0 errors. Local Windows run with `MFA_ENFORCE=true` (CI-equivalent `.env`): 32:53.61. Ubuntu CI run 49138430713: success |
 | 2 | Sentinel regression suite | `php artisan test --filter=SentinelBrainTest` | **12 passed, 63 assertions**, 0 failed |
 | 3 | Rust suite | `cargo test --release` | **43 passed, 0 failed** (39 lib + 2 CLI + 2 integration), exit 0 |
 | 4 | Rust format | `cargo fmt -- --check` | clean, exit 0 |
@@ -45,10 +45,11 @@ filenames remain `v2.7` by design.
 
 | Item | Evidence | Status |
 |---|---|---|
-| Branch CI (`ci.yml`) | run 49133099425 @ `c73d1fd` | **failed** — 47 tests tripped over `MFA_ENFORCE=true` from `.env.example`; fixed by E-22, see below |
-| Security Audit (`security.yml`) | run 49133099473 @ `c73d1fd` | **success** (composer audit + secret scan + composer validate) |
-| Marketplace Action repo CI | run 49133490409 @ `dc8fa55` | **success** |
-| Marketplace Action repo `main` | `dc8fa55` = pinned submodule commit | in sync |
+| Branch CI (`ci.yml`) | run **49138430713** @ `c9b5a90` | **success** — all steps, including step 29 test suite (**717 passed / 24,997 assertions**) and step 30 MySQL 8 smoke test |
+| Branch CI (first attempt) | run 49133099425 @ `c73d1fd` | failed on E-22 (47 tests); root cause and fix documented below |
+| Security Audit (`security.yml`) | run **49138430923** @ `c9b5a90` | **success** (composer audit + secret scan + composer validate) |
+| Marketplace Action repo CI | run **49141430186** @ `bb28ae4` | **success** (actionlint + Marketplace metadata + forbidden-pattern scan) |
+| Marketplace Action repo `main` | `bb28ae4` = pinned submodule commit | in sync |
 | Pages workflow | triggers on `main` only (+ manual dispatch) | unchanged, no branch deploy needed |
 
 ### CI run 49133099425 failure and fix (E-22)
@@ -69,7 +70,11 @@ Fix: `tests/TestCase::setUp()` now sets
 still opt in per test via `config(['security.mfa.enforce' => true])`, so MFA
 behaviour remains covered. This was reproduced exactly before the fix
 (`MFA_ENFORCE=true` → same 47 failures) and the previously failing classes then
-passed: **OK (140 tests, 521 assertions)**.
+passed: **OK (140 tests, 521 assertions)**. The next full branch run,
+**49138430713 @ `c9b5a90`**, completed **success** at
+2026-12-13T17:32:07Z: step 29 `Run test suite` → 717 passed / 24,997
+assertions, step 30 `MySQL 8 migration and tenant-isolation smoke test` →
+**OK (9 tests, 40 assertions)**.
 
 ### Why the branch previously had zero runs
 
@@ -93,8 +98,8 @@ and Scheduled Full Test Suite runs are green (e.g. scheduled run 49129302974,
   (HTTP 200).
 - Latest published release: `v1.3.5`.
 - Listing text (rendered from the action repository default branch) refreshed on
-  2026-12-13 to **716 tests / 24,995 assertions / 555 first-party PHP files /
-  43 Rust tests / 31 Python tests**, commit `dc8fa55`, CI green.
+  2026-12-13 to **717 tests / 24,997 assertions / 555 first-party PHP files /
+  43 Rust tests / 31 Python tests**, commit `bb28ae4`, CI green (run 49141430186).
 - Publishing a *new* release tag (v1.3.6) requires the repository owner to
   authenticate with 2FA. `gh auth status` reports no login and no token is
   present. This is an authentication blocker for the owner, not a failing build.

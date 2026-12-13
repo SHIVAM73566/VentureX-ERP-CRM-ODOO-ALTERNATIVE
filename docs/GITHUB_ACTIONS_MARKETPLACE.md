@@ -164,7 +164,7 @@ Latest published release=v1.3.5
 
 The action repository `README.md` (rendered on the Marketplace listing) was
 updated on 2026-12-13 from the 2026-12-11 counts to the current verified
-`716 tests / 24,995 assertions / 555 first-party PHP files linted with 0
+`717 tests / 24,997 assertions / 555 first-party PHP files linted with 0
 failures / 43 Rust tests / 31 Python tests`. The listing text renders from the
 action repository's default branch, so this content fix does not require a new
 Marketplace release. The latest *published* release remains `v1.3.5`.

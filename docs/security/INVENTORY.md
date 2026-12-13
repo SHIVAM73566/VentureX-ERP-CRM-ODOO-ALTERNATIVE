@@ -117,7 +117,7 @@ result `Benchmark PASSED`.
 
 | Asset | Evidence |
 |---|---|
-| PHP suite | 716 tests / 24,995 assertions / 0 failures / 0 errors (includes Sentinel). |
+| PHP suite | 717 tests / 24,997 assertions / 0 failures / 0 errors (includes Sentinel; Ubuntu CI run 49138430713). |
 | Sentinel tests | `SentinelBrainTest`: 12 passed, 63 assertions. |
 | Rust suite | 43 passed, 0 failed. |
 | Python repetition gate | `requested=5556, completed=5556, failed=0, skipped=0` (6,554 s). |
