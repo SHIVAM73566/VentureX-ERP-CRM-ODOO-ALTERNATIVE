@@ -159,12 +159,19 @@ class ImportEnterpriseDataCommand extends Command
             }
 
             $driver = DB::connection()->getDriverName();
+            // MySQL's prepared-statement placeholder ceiling (65,535) counts
+            // both the INSERT values and the ON DUPLICATE KEY UPDATE bindings,
+            // so keep combined bindings comfortably below it.
             $maxParams = match ($driver) {
                 'sqlite' => 900,
-                'pgsql' => 30000,
-                default => 60000,
+                'pgsql' => 25000,
+                default => 30000,
             };
-            $maxRows = max(1, intdiv($maxParams, max(1, count($columns))));
+            $updateColumns = array_values(array_unique(array_diff(
+                array_merge($columns, ['updated_at']),
+                [$dataset['unique']]
+            )));
+            $maxRows = max(1, intdiv($maxParams, max(1, count($columns) + count($updateColumns))));
 
             $rows = [];
             $total = 0;
@@ -185,12 +192,12 @@ class ImportEnterpriseDataCommand extends Command
                 $total++;
 
                 if (count($rows) >= $chunkSize) {
-                    DB::transaction(function () use (&$rows, $dataset, $columns, $maxRows): void {
+                    DB::transaction(function () use (&$rows, $dataset, $updateColumns, $maxRows): void {
                         foreach (array_chunk($rows, $maxRows) as $subBatch) {
                             DB::table($dataset['table'])->upsert(
                                 $subBatch,
                                 [$dataset['unique']],
-                                array_values(array_diff(array_merge($columns, ['updated_at']), [$dataset['unique']])),
+                                $updateColumns,
                             );
                         }
                     });
@@ -199,12 +206,12 @@ class ImportEnterpriseDataCommand extends Command
             }
 
             if ($rows !== []) {
-                DB::transaction(function () use (&$rows, $dataset, $columns, $maxRows): void {
+                DB::transaction(function () use (&$rows, $dataset, $updateColumns, $maxRows): void {
                     foreach (array_chunk($rows, $maxRows) as $subBatch) {
                         DB::table($dataset['table'])->upsert(
                             $subBatch,
                             [$dataset['unique']],
-                            array_values(array_diff(array_merge($columns, ['updated_at']), [$dataset['unique']])),
+                            $updateColumns,
                         );
                     }
                 });

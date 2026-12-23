@@ -149,6 +149,13 @@ class EnterpriseScaleBenchmarkCommand extends Command
             return;
         }
 
+        // A bare database name (e.g. a MySQL schema passed by a concurrent
+        // worker) is not a SQLite file path. Never create a stray file in the
+        // project root or switch drivers when no path was actually supplied.
+        if (! preg_match('/[\\\\\/]/', $path)) {
+            return;
+        }
+
         if (! preg_match('/^(?:[A-Za-z]:[\\\\\\/]|[\\\\\\/])/', $path)) {
             $path = base_path($path);
         }
@@ -546,12 +553,33 @@ class EnterpriseScaleBenchmarkCommand extends Command
     private function plan(string $sql, array $bindings): string
     {
         try {
-            $rows = DB::select('EXPLAIN QUERY PLAN '.$sql, $bindings);
+            $driver = DB::connection()->getDriverName();
 
-            return implode(' | ', array_map(
-                static fn (object $row): string => (string) ($row->detail ?? ''),
-                $rows
-            ));
+            if ($driver === 'sqlite') {
+                $rows = DB::select('EXPLAIN QUERY PLAN '.$sql, $bindings);
+
+                return implode(' | ', array_map(
+                    static fn (object $row): string => (string) ($row->detail ?? ''),
+                    $rows
+                ));
+            }
+
+            if ($driver === 'mysql' || $driver === 'mariadb') {
+                $rows = DB::select('EXPLAIN '.$sql, $bindings);
+
+                return implode(' | ', array_map(static function (object $row): string {
+                    $parts = [];
+                    foreach (['table', 'type', 'possible_keys', 'key', 'rows', 'Extra'] as $field) {
+                        if (isset($row->{$field}) && (string) $row->{$field} !== '') {
+                            $parts[] = $field.'='.$row->{$field};
+                        }
+                    }
+
+                    return implode(' ', $parts);
+                }, $rows));
+            }
+
+            return 'unavailable: unsupported driver '.$driver;
         } catch (Throwable $e) {
             return 'unavailable: '.$e->getMessage();
         }
@@ -562,19 +590,24 @@ class EnterpriseScaleBenchmarkCommand extends Command
      */
     private function concurrent(int $workers, int $queries): array
     {
-        $database = (string) DB::connection()->getDatabaseName();
+        // The --database option is a SQLite file path override. On MySQL /
+        // MariaDB the child processes inherit the same DB_* environment as the
+        // parent, so passing a schema name as a path would misdirect them.
+        $databaseOption = DB::connection()->getDriverName() === 'sqlite'
+            ? ['--database='.(string) DB::connection()->getDatabaseName()]
+            : [];
         $processes = [];
 
         for ($worker = 0; $worker < $workers; $worker++) {
-            $process = new Process([
+            $process = new Process(array_merge([
                 PHP_BINARY,
                 base_path('artisan'),
                 'enterprise:scale-benchmark',
                 '--mode=bench',
-                '--database='.$database,
+            ], $databaseOption, [
                 '--queries='.$queries,
                 '--json',
-            ]);
+            ]));
             $process->setTimeout(900);
             $process->start();
             $processes[] = $process;
@@ -591,7 +624,7 @@ class EnterpriseScaleBenchmarkCommand extends Command
             $lastBrace = strrpos($output, '}');
 
             if ($process->getExitCode() !== 0) {
-                $errors[] = 'worker '.$index.' exited '.$process->getExitCode().': '.trim($process->getErrorOutput());
+                $errors[] = 'worker '.$index.' exited '.$process->getExitCode().': '.trim($process->getErrorOutput().' '.$process->getOutput());
 
                 continue;
             }

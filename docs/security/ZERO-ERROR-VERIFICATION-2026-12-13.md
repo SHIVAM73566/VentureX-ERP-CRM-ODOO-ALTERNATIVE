@@ -109,9 +109,56 @@ and Scheduled Full Test Suite runs are green (e.g. scheduled run 49129302974,
 1. Marketplace release v1.3.6 not published — owner auth/2FA required.
 2. Live AI / AERO X provider calls not executed — no operator API keys; gating
    and scoring are tested with fakes.
-3. MySQL parity is exercised only in CI; local database is SQLite.
+3. MySQL parity is exercised in CI and in the 2026-12-22 local MySQL 8 company/
+   workforce pilot (section 5); the default local database is SQLite.
 4. The 18 upgrade packs remain 0/18 end-to-end verified and are not claimed.
 5. Sentinel runtime mode remains `monitor` by design until false-positive
    tuning; enforcement was not switched on.
 6. The "556 / 5,556" counts are Python-suite repetitions only; no PHP full-suite
-   repetition is claimed.
+   repetition is claimed. On 2026-12-22, an additional **556 targeted PHP
+   regression iterations** and **556 Python verification-suite runs (31 tests per
+   run)** were executed; these are targeted/Python repetitions, **not** 556 full
+   717-test PHP suite runs.
+
+## 5. 2026-12-22 verification addendum (MySQL 8 workforce pilot + repetitions)
+
+- Fresh full PHP suite locally with `MFA_ENFORCE=true` (CI-equivalent env):
+  **717 passed / 24,997 assertions / 0 failures**.
+- Python verification suite repeated **556 times**: `requested=556 completed=556
+  failed=0 elapsed_seconds=457` (31 tests per run, exit 0).
+- Targeted PHP regression suite (`Phase5(Hardening|Verification)Test`) repeated
+  **556 times**: see `AUDIT/evidence/repeat_556_manual.log`
+  (`FINAL runs=556 failures=0`).
+- GitHub state re-verified: latest `Scheduled Full Test Suite` **50908840410**
+  @ `c19f180` success; `Security Audit` **50824991575** success; branch CI
+  **49141846262** @ `679333a` success (717/24,997 + MySQL 8 smoke OK 9/40);
+  `Security Audit` **49141846255** success; check-runs on `679333a`
+  (151168369240 `test`, 151168369243 `Dependency & secret audit`) both success;
+  Marketplace Action `main` `bb28ae4`, CI **49141430186** success.
+- Release ZIPs rebuilt from the final source tree
+  (`ZIP_REBUILD_AND_SAFETY_CHECKS_PASSED`, `REAL_ENV=0`, `FORBIDDEN=0`,
+  `DEBUG_TRUE=0`). Updated hashes in `release/SHA256SUMS.txt`:
+  `8c25471fe0b0f759454075562bfbc5c7ebb95681d5cddaac7fefe010220a4dc6`
+  (UNIVERSAL) and
+  `fb8fd7fa7704d3ea793c02f69d1fe259c92deb50f4b1989866a441e601ef110a`
+  (APPSUMO).
+
+### Real MySQL 8 company/workforce pilot (local isolated databases)
+
+Two genuine MySQL-only defects were found and fixed (E-23, E-24 in
+`docs/security/ERROR-INVENTORY.md`), plus one pilot role-seeding issue (E-25):
+
+| Gate | Evidence | Result |
+|---|---|---|
+| MySQL 8 migrations | `venturex_pilot` | **60/60 OK** |
+| 9-dataset enterprise import | `venturex:import-enterprise-data --truncate --verify` | **1,390,004 rows, 0 errors, 60 MB peak**, manifest match |
+| 100k-employee / 25-company scale benchmark | `enterprise:scale-benchmark --mode=bench --queries=100 --workers=4` | **4/4 workers, 2,400 queries, 0 errors, 0 cross-tenant hits**, index-backed plans, max p95 52.89 ms |
+| Real HTTP workforce workload | 40 employees (2 companies), 160 concurrent requests across 5 API modules | **160/160 HTTP 200, 0 5xx, 0 isolation breaches**; 4/4 direct cross-tenant probes blocked (403) |
+| Staff query load simulation | `enterprise:load-test --users=500` | **1,359 queries, 0 errors** |
+| Enterprise index benchmark | `venturex:benchmark-enterprise-data` | **16/16 index-backed <100 ms PASS** |
+| Sentinel chain / self-audit | `sentinel:verify`, `sentinel:self-audit` | chain OK, exit 0; 0 incidents, 0 pending proposals (monitor-mode WARNs by design) |
+
+Full pilot record: `AUDIT/evidence/WORKFORCE-MYSQL-PILOT-2026-12-22.md`.
+This is a realistic local pilot, not a live production deployment with external
+employees; live AI/AERO-X provider calls and the 18 upgrade packs remain untested
+as stated in section 4.

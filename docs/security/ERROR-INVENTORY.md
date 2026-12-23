@@ -187,9 +187,64 @@ reproduced locally).
   MySQL 8 smoke test.
 - **Status:** FIXED.
 
+## 6b. MySQL 8 company/workforce pilot errors fixed (2026-12-22)
+
+### E-23 - Enterprise data import failed on MySQL with prepared-statement placeholder overflow.
+- **Symptom:** `venturex:import-enterprise-data --verify` on MySQL 8.0.46
+  failed with `SQLSTATE[HY000]: General error: 1390 Prepared statement contains
+  too many placeholders` on `enterprise_employees`.
+- **Cause:** `upsert` binds both `INSERT` values and `ON DUPLICATE KEY UPDATE`
+  values. The 60,000-parameter ceiling accounted only for insert columns, so
+  combined bindings exceeded MySQL's 65,535 placeholder limit; `updated_at`
+  was also duplicated in the update column list.
+- **Fix:** `ImportEnterpriseDataCommand::importFile()` now caps *combined*
+  insert/update bindings at 30,000 for MySQL/MariaDB (25,000 pgsql, 900 sqlite)
+  and deduplicates update columns.
+- **Verification:** MySQL 8 import completed **1,390,004 rows / 9 datasets,
+  0 errors, peak memory 60 MB**, row counts matching the generator manifest.
+- **Status:** FIXED.
+
+### E-24 - Scale benchmark failed on MySQL (SQLite EXPLAIN and stray SQLite file).
+- **Symptom:** `enterprise:scale-benchmark` on MySQL reported
+  `plan: unavailable: SQLSTATE[42000] ... near 'SELECT count(*) ...'` and
+  `concurrent.workers_completed=0` with 4/4 workers exiting 1.
+- **Cause:** `plan()` hard-coded SQLite's `EXPLAIN QUERY PLAN`, and `concurrent()`
+  passed the MySQL schema name via `--database=`, which `applyDatabaseOverride()`
+  interpreted as a SQLite path (creating a stray `scale_benchmark_pilot` file in
+  the project root and switching children to an empty SQLite database).
+- **Fix:** `EnterpriseScaleBenchmarkCommand` now uses driver-aware `EXPLAIN`
+  (SQLite `EXPLAIN QUERY PLAN`; MySQL/MariaDB `EXPLAIN` with key/type/rows/Extra),
+  treats `--database` as a SQLite path override only (bare names never create
+  files or switch drivers), omits `--database` for concurrent MySQL workers so
+  they inherit `DB_*`, and includes stdout in worker failure diagnostics.
+- **Verification:** MySQL 8 benchmark with **100,000 employees / 25 companies /
+  4 concurrent workers / 100 queries per type** completed **4/4 workers,
+  2,400 queries, 0 errors, 0 cross-tenant hits**, index-backed plans, max p95
+  52.89 ms / max p99 60.357 ms.
+- **Status:** FIXED.
+
+### E-25 - HTTP workforce pilot returned 32 x HTTP 500 on /api/inventory/products.
+- **Symptom:** `PermissionDoesNotExist: There is no permission named
+  inventory.view for guard web` (self-healing fingerprint `1549dcebb77d`).
+- **Cause:** The pilot seed assigned a partial custom role with `products.view`
+  instead of the application's real `PermissionSeeder`/`RoleSeeder` permission
+  `inventory.view` used by `ProductPolicy`. This was a pilot setup error, not an
+  application regression.
+- **Fix:** Ran `PermissionSeeder` + `RoleSeeder` on the pilot MySQL database and
+  assigned the seeded `company_admin` role to the 40 pilot employees, then
+  flushed the permission cache.
+- **Verification:** Final real HTTP workload: **160/160 HTTP 200, 0 5xx,
+  0 isolation breaches**, 4/4 direct cross-tenant probes blocked with 403.
+- **Status:** FIXED (pilot configuration).
+
 ## 7. Definition of "556" / "5,556"
 
 The 556 / 5,556 counts refer **only** to repetitions of the Python verification
-suite, never to PHP full-suite runs. Evidence:
+suite or targeted PHP regression suites, never to full 717-test PHP suite runs
+(one full local run takes ~44 minutes). Evidence:
 `python_repetitions_state.json` → `requested=5556, completed=5556, failed=0,
-skipped=0` (6,554 s). Release filenames stay `v2.7`; content version is `2.7.1`.
+skipped=0` (6,554 s); `python_556_dec22_state.json` →
+`requested=556, completed=556, failed=0` (457 s, 31 tests/run);
+`AUDIT/evidence/repeat_556_manual.log` → 556 targeted PHP
+`Phase5(Hardening|Verification)Test` iterations, 0 failures.
+Release filenames stay `v2.7`; content version is `2.7.1`.
