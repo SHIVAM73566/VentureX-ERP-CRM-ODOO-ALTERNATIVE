@@ -237,6 +237,32 @@ reproduced locally).
   0 isolation breaches**, 4/4 direct cross-tenant probes blocked with 403.
 - **Status:** FIXED (pilot configuration).
 
+## 6c. Newly disclosed dependency advisories fixed (2026-12-23)
+
+### E-26 - `Security Audit` failed: 29 Composer advisories disclosed Dec 16-22.
+- **Symptom:** GitHub Security Audit run 51298508493 on `decb72b`, step
+  `Audit Composer dependencies` (`composer audit --locked --format=summary`)
+  exited 1 with 29 advisories across 8 packages (`guzzlehttp/guzzle`,
+  `league/commonmark`, `symfony/error-handler`, `symfony/http-foundation`,
+  `symfony/http-kernel`, `symfony/mailer`, `symfony/mime`, `symfony/routing`).
+- **Fix:** targeted minor/patch lock-file update (no major upgrades):
+  `guzzlehttp/guzzle` 8.8.1, `guzzlehttp/psr7` 3.7.0, `league/commonmark`
+  2.11.1, `symfony/*` 8.2.2. Verified locally:
+  `composer audit --locked --format=summary` → **No security vulnerability
+  advisories found (0)**, `composer validate --no-check-publish` → valid.
+- **Status:** FIXED (commit `ef2557b`; GitHub check `158481811736` success).
+
+### E-27 - CI `test` failed: `npm audit --audit-level=high` reported 2 advisories.
+- **Symptom:** GitHub CI run 51298508540 on `decb72b`, step
+  `Audit npm dependencies` exited 1: `es-toolkit` high
+  (GHSA-mc5p-3gj7-h877, `>=1.26.0 <1.53.1`) and `vite` critical
+  (GHSA-p4f5-76q4-ffq7, `8.3.0 - 8.3.6`).
+- **Fix:** `npm audit fix` upgraded `vite` to 8.4.5 and `es-toolkit` to 1.54.0
+  within the existing `^8.0.0` constraint; rebuilt production Vite assets.
+  Verified locally: `npm ci`, `npm run build`, and
+  `npm audit --audit-level=high` → **found 0 vulnerabilities**.
+- **Status:** FIXED (commit `ef2557b`).
+
 ## 7. Definition of "556" / "5,556"
 
 The 556 / 5,556 counts refer **only** to repetitions of the Python verification

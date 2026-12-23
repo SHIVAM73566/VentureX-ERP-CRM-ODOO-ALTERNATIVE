@@ -162,3 +162,22 @@ Full pilot record: `AUDIT/evidence/WORKFORCE-MYSQL-PILOT-2026-12-22.md`.
 This is a realistic local pilot, not a live production deployment with external
 employees; live AI/AERO-X provider calls and the 18 upgrade packs remain untested
 as stated in section 4.
+
+## 6. 2026-12-23 advisory remediation addendum (commit `ef2557b`)
+
+New advisories published Dec 16-22 caused real GitHub CI / Security Audit
+failures on `decb72b`. Both were fixed by targeted patch/minor dependency
+updates (E-26, E-27 in `docs/security/ERROR-INVENTORY.md`):
+
+| Gate | Before | After |
+|---|---|---|
+| `composer audit --locked --format=summary` | 29 advisories / 8 packages (CI failed) | **No security vulnerability advisories found (0)** |
+| `npm audit --audit-level=high` | 2 vulnerabilities (1 high, 1 critical; CI failed) | **found 0 vulnerabilities** |
+| `composer validate --no-check-publish` | valid | **valid** |
+| `npm ci && npm run build` | n/a | **OK, Vite 8.4.5 built assets** |
+| Tracked-file secret scan | clean | **clean (0 matches)** |
+| GitHub `Dependency & secret audit` | 158467284464 failure | **158481811736 success** |
+
+Updated lock files: `guzzlehttp/guzzle` 8.8.1, `guzzlehttp/psr7` 3.7.0,
+`league/commonmark` 2.11.1, `symfony/*` 8.2.2, `vite` 8.4.5, `es-toolkit`
+1.54.0. No Dependabot major PRs were merged.
