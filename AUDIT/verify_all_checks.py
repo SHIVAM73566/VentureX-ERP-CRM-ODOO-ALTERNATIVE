@@ -142,8 +142,20 @@ def check_secrets() -> tuple[bool, str]:
 
 
 def check_validation() -> tuple[bool, str]:
-    c1, o1 = run([sys.executable, "AUDIT/validate_github.py"])
-    c2, o2 = run([sys.executable, "AUDIT/validate_workflows.py"])
+    # The legacy validators rewrite evidence .txt files as a side effect;
+    # restore them so running this checker never dirties the working tree.
+    evidence = [
+        ROOT / "AUDIT/evidence/github_validation.txt",
+        ROOT / "AUDIT/evidence/secret_scan_current.txt",
+        ROOT / "AUDIT/evidence/secret_scan_history.txt",
+    ]
+    snapshot = {p: p.read_bytes() for p in evidence if p.exists()}
+    try:
+        c1, o1 = run([sys.executable, "AUDIT/validate_github.py"])
+        c2, o2 = run([sys.executable, "AUDIT/validate_workflows.py"])
+    finally:
+        for path, data in snapshot.items():
+            path.write_bytes(data)
     ok = c1 == 0 and c2 == 0 and "Errors: 0" in o1 and "ALL_WORKFLOW_AND_MARKETPLACE_VALIDATIONS_PASSED" in o2
     m = re.search(r"Checks executed:\s*(\d+)", o1)
     return ok, (f"{m.group(1)} GitHub checks, 0 errors" if m else o1.strip().splitlines()[-1])
