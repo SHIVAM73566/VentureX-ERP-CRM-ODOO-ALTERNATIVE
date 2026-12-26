@@ -37,6 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
         web: [
             __DIR__.'/../routes/web.php',
             __DIR__.'/../routes/installer.php',
+            __DIR__.'/../routes/venturex_modules.php',
         ],
         api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
@@ -85,6 +86,7 @@ return Application::configure(basePath: dirname(__DIR__))
             // Stripe authenticates with a signed raw payload instead of a
             // browser CSRF token. All other POST routes stay protected.
             'billing/stripe/webhook',
+            'billing/razorpay/webhook',
         ]);
 
         $middleware->alias([

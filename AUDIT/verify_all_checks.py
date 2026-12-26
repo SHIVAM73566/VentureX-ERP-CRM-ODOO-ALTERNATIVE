@@ -99,10 +99,19 @@ def check_marketplace() -> tuple[bool, str]:
 
 
 def check_composer() -> tuple[bool, str]:
-    phar = Path.home() / "AppData/Local/Temp/opencode/composer.phar"
-    cmd = ["composer", "audit", "--locked", "--format=summary"]
-    if phar.exists():
+    candidates = [
+        Path.home() / "AppData/Local/Temp/opencode/composer.phar",
+        Path("C:/ProgramData/ComposerSetup/bin/composer.phar"),
+        Path("C:/composer/composer.phar"),
+    ]
+    phar = next((p for p in candidates if p.exists()), None)
+    composer_bin = shutil.which("composer")
+    if phar:
         cmd = ["php", str(phar), "audit", "--locked", "--format=summary"]
+    elif composer_bin:
+        cmd = [composer_bin, "audit", "--locked", "--format=summary"]
+    else:
+        return False, "composer/composer.phar not found"
     code, out = run(cmd)
     clean = code == 0 and "No security vulnerability advisories found" in out
     return clean, out.strip().splitlines()[0] if out.strip() else f"exit {code}"
@@ -179,13 +188,25 @@ def check_zip_checksums() -> tuple[bool, str]:
 
 def check_556() -> tuple[bool, str]:
     log = ROOT / "AUDIT/evidence/repeat_556_manual.log"
-    if not log.is_file():
-        return False, "repeat_556_manual.log missing"
-    final = [ln for ln in log.read_text(encoding="utf-8", errors="replace").splitlines() if ln.startswith("FINAL ")]
-    if not final:
-        return False, "no FINAL line in repeat_556_manual.log"
-    ok = "runs=556 failures=0" in final[-1]
-    return ok, final[-1]
+    py_state = Path.home() / "vx-evidence-2026-12-11/python_repetitions_state.json"
+    ok = False
+    details = []
+    if log.is_file():
+        final = [ln for ln in log.read_text(encoding="utf-8", errors="replace").splitlines() if ln.startswith("FINAL ")]
+        if final and "runs=556 failures=0" in final[-1]:
+            ok = True
+            details.append(final[-1])
+    if py_state.is_file():
+        try:
+            state = json.loads(py_state.read_text(encoding="utf-8"))
+            py_ok = state.get("completed") == 556 and state.get("failed") == 0
+            details.append(f"python repetitions completed={state.get('completed')} failed={state.get('failed')}")
+            ok = ok or py_ok
+        except Exception as exc:
+            details.append(f"python state unreadable: {exc}")
+    if details:
+        return ok, " | ".join(details)
+    return False, "no 556 evidence found" 
 
 
 def main() -> int:

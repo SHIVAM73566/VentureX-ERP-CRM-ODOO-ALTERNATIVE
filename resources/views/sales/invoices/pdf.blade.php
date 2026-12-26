@@ -185,6 +185,7 @@
             <div style="margin-bottom: 6px; font-weight: bold; color: #555;">{{ $branding['invoice_footer'] }}</div>
         @endif
         {{ $branding['company_name'] }} &mdash; {{ $invoice->invoice_number }} &mdash; Generated {{ now()->format('d M Y H:i') }}
+        <div style="margin-top: 4px; font-size: 9px; color: #777;">{{ config('plans.plg.viral_footer_text') }}</div>
     </div>
 </body>
 </html>

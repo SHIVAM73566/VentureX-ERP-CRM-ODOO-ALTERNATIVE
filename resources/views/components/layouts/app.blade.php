@@ -135,6 +135,11 @@
             ['label' => 'Announcements', 'icon' => 'bell', 'route' => 'admin.control-center.announcements', 'active' => request()->routeIs('admin.control-center.announcements'), 'visible' => $user?->hasRole('super_admin')],
             ['label' => 'Product Updates', 'icon' => 'arrow-up', 'route' => 'admin.control-center.updates', 'active' => request()->routeIs('admin.control-center.updates'), 'visible' => $user?->hasRole('super_admin')],
         ],
+        'VentureX Suite' => [
+            ['label' => 'Unified Workspace', 'icon' => 'columns', 'route' => 'workspace.index', 'active' => request()->routeIs('workspace.*')],
+            ['label' => 'Warehouse Workflows', 'icon' => 'box', 'route' => 'warehouse.workflows', 'active' => request()->routeIs('warehouse.*')],
+            ['label' => 'Billing & Growth', 'icon' => 'chart', 'route' => 'billing.growth', 'active' => request()->routeIs('billing.growth', 'billing.trial.*', 'billing.plan.*')],
+        ],
     ];
 
     $icons = [

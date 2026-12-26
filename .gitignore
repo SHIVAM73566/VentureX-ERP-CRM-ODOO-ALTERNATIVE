@@ -66,6 +66,7 @@ AUDIT/backups/
 
 # Release binaries are never tracked; listing documents are trackable.
 *.zip
+*.zip.tmp
 
 # Local generated test output (may contain verbose logs, never commit)
 final-test-report.txt
@@ -76,6 +77,7 @@ test_output.txt
 AUDIT/evidence/full_test_final_*.txt
 AUDIT/evidence/targeted_audit_*.txt
 AUDIT/evidence/repeat_556_*.txt
+AUDIT/evidence/repeat_556_*_state.json
 !release/*.md
 !release/*.txt
 !release/*.html

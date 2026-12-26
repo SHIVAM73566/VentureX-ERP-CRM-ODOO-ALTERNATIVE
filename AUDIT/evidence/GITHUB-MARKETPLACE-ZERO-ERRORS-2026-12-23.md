@@ -77,3 +77,32 @@ Action against a real Ubuntu host with owner secrets has not been executed.
 - 18 upgrade packs, live AI/AERO-X provider calls with operator keys, and a
   live production deployment with external employees remain untested
   (`docs/security/ZERO-ERROR-VERIFICATION-2026-12-13.md` section 4).
+
+## 5. 2026-12-26 re-verification (Phase 2-4 delivery + full gates)
+
+**Scope:** Phase 2-4 additive modules (Workspace suite, Warehouse workflows, Micro-trial/PLG billing), `SKILL.md`, and release rebuild on current working tree. No secrets, no `.env`, no AppSumo code CSVs committed or zipped.
+
+| Gate | Result |
+|---|---|
+| `php vendor/bin/pint --test` | **PASS** (exit 0) |
+| `php artisan test --no-coverage --colors=never` (`MFA_ENFORCE=true`, PHP 8.4.29) | **PASS — 724 passed, 0 failed (25084 assertions)** |
+| `tests/Feature/VenturexPhases234Test.php` | **PASS — 7 passed (87 assertions)** (tenant isolation, $1->$1.99 30-day DB cap, 100% rebate, non-destructive upscale, AppSumo-adjacent billing guards, warehouse FIFO/GRN/QC/quarantine/returns/cycle count/5S, Razorpay HMAC webhook idempotency) |
+| `tests/Feature/RustIntegrationTest.php` | **PASS — 7 passed** |
+| Python trainer `python ai-trainer/venturex_trainer.py` | **PASS — status OK, cycles 1, passed 6, failed 0, score 100.0, verified true** (exit 0) |
+| Python unittest `python -m unittest discover -s ai-trainer -p "test_*.py" -v` | **PASS — 31 tests, OK** (exit 0) |
+| Python 556-iteration repetition (`AUDIT/run_python_repetitions.py 556 4`) | **PASS — requested 556, completed 556, failed 0, skipped 0** (2026-12-26, state `~/vx-evidence-2026-12-11/python_repetitions_state.json`) |
+| Rust `cargo +stable-x86_64-pc-windows-gnu fmt --check` | **PASS** (exit 0) |
+| Rust `cargo +stable-x86_64-pc-windows-gnu clippy --all-targets -- -D warnings` | **PASS** (exit 0) |
+| Rust `cargo +stable-x86_64-pc-windows-gnu test` | **PASS — 43 passed (39+2+2), 0 failed** (exit 0) |
+| `composer audit --locked --format=summary` | **PASS — No security vulnerability advisories found (0)** |
+| `npm audit --audit-level=high` | **PASS — found 0 vulnerabilities** |
+| `AUDIT/scan_secrets.py` | **PASS — 0 active token/key patterns, 0 APP_DEBUG=true defaults** |
+| `AUDIT/validate_workflows.py` | **PASS — ALL_WORKFLOW_AND_MARKETPLACE_VALIDATIONS_PASSED** |
+| `AUDIT/validate_github.py` | **PASS — 1446 checks, 0 errors** |
+| GitHub check-runs on `dc2d968` (main/feature) | **PASS — CI/Security Audit/deploy/build all success** (2026-12-26 recheck) |
+| GitHub Dependabot open alerts / Secret scanning open alerts | **PASS — 0 / 0** |
+| Marketplace Action `SHIVAM73566/venturex-deploy-action` latest release | **PASS — v1.3.5, listing HTTP 200, action.yml raw HTTP 200, CI success** |
+
+**New additive tables (34):** warehouse workflows (9), micro-trial/PLG/billing (7), workspace suite (18). Migrations applied on local MySQL 8 pilot (`venturex_pilot`, Docker) with no destructive data operations.
+
+**Limitations unchanged:** 14 open Dependabot major-upgrade PRs remain (owner review; not merged). Live AI/AERO-X provider calls with operator keys, 18 upgrade packs, and live production deployment with external employees remain untested. Code-scanning alerts API returns 404 (CodeQL not configured) — not an error. The compact PHP feature-stress script (`AUDIT/run_556_stress.py`) completed 25/556 iterations with 0 failures before environment restart; the full 724-test suite and Python 556/556 loop both passed with 0 failures on the same tree.
