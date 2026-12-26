@@ -1,128 +1,130 @@
-# START HERE — VentureX ERP & CRM in 3 steps
+# VentureX ERP & CRM — Start Here (Very Easy Guide)
 
-This is the buyer-facing quick start for the release ZIP. The ZIP already contains PHP dependencies (`vendor/`) and compiled frontend assets (`public/build`). You do **not** need Composer, npm, or a developer for the standard Docker install.
+This guide is for first-time setup. Simple steps only.
 
-## Remember 3–2–1
-
-- **3 things:** Docker Desktop, the release ZIP, 10 free minutes.
-- **2 values you choose:** a long database password and your admin login.
-- **1 rule:** use **Clean Production Mode**, never Demo Preview Mode, on a real server.
+## What VentureX is
+VentureX is one app for:
+- **CRM** (customers, leads, deals, quotations, invoices)
+- **ERP** (products, warehouses, stock, purchases, finance)
+- **Workspace** (tasks, projects, chat/calendar/drive, HR time & expense)
+- **Billing/Trials** (safe plans, trial limits, no data loss on downgrade)
 
 ---
 
-## Step 1 — Unzip and open the folder
+## 1) Quick Setup (Local / Windows)
 
-Put the ZIP in a simple path such as `C:\VentureX` (Windows) or `~/venturex` (macOS/Linux). Extract it, then open a terminal **inside the extracted `VentureX-ERP-CRM` folder** — the folder that contains `artisan`.
+### Before you start
+You need:
+- PHP 8.3+ (you already have PHP in this project setup)
+- Composer
+- MySQL 8 (or use Docker/MySQL already running)
+- Node.js (for frontend build, if needed)
 
-**Windows PowerShell**
+### Easy install steps
+1. Open PowerShell in the project folder:
+   ```powershell
+   cd C:\MY_ERP
+   ```
+2. Install PHP packages:
+   ```powershell
+   composer install
+   ```
+3. Create your local env file (only once):
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+4. Set your database in `.env` (DB name/user/password).
+5. Create app key:
+   ```powershell
+   php artisan key:generate
+   ```
+6. Create tables:
+   ```powershell
+   php artisan migrate
+   ```
+7. (Optional) Add demo data:
+   ```powershell
+   php artisan db:seed
+   ```
+8. Start the app:
+   ```powershell
+   php artisan serve
+   ```
+9. Open in browser:
+   - `http://127.0.0.1:8000`
 
+---
+
+## 2) First Login / First Use (Example)
+
+### Example: Set up your company in 5 minutes
+1. Log in as admin.
+2. Go to **Settings** and set company name/logo.
+3. Create a user/employee.
+4. Add one customer.
+5. Add one product.
+6. Create a quotation and convert it to invoice.
+
+**Example flow (simple):**
+- Customer: *Acme Trading*
+- Product: *Steel Bolt (100 pcs)*
+- Quotation: *Q-0001 for Acme Trading*
+- Result: Quotation → Invoice → Payment record
+
+---
+
+## 3) Easy Examples by Module
+
+### CRM example
+- Add Lead: “Ravi from Acme wants 100 bolts”
+- Move lead to deal/opportunity
+- Send quotation
+- When approved, make invoice
+
+### Warehouse example (FIFO)
+1. Create warehouse/bin (Zone A > Rack 1 > Bin 01).
+2. Receive goods (GRN).
+3. QC pass/fail items.
+4. Put away stock (FIFO layers).
+5. Pick stock for order (oldest stock first).
+
+### Trial/Billing example
+- Start **$1 Activation Pass** (5 days).
+- Extend with **$1.99** pass (up to 30 total trial days).
+- After trial cap, choose plan ($39 / $89 / $179).
+- **No data is deleted** when trial ends or plan changes.
+
+### Workspace example
+- Create a project and tasks.
+- Use List/Kanban view.
+- Log time/expense.
+- Post team message.
+
+---
+
+## 4) If Something Doesn’t Work (Easy Checks)
+
+Run these checks:
 ```powershell
-cd C:\VentureX\VentureX-ERP-CRM
-Copy-Item .env.example .env
-notepad .env
+php artisan config:clear
+php artisan route:list
+php artisan test --filter=VenturexPhases234Test
 ```
 
-**macOS / Linux**
-
-```bash
-cd ~/venturex/VentureX-ERP-CRM
-cp .env.example .env
-nano .env
-```
-
-In `.env`, set only these values for a first local run:
-
-```ini
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=http://localhost
-DB_CONNECTION=mysql
-DB_HOST=mysql
-DB_PORT=3306
-DB_DATABASE=venturex
-DB_USERNAME=venturex
-DB_PASSWORD="choose-a-long-unique-password"
-```
-
-Use the **same password** for `DB_PASSWORD`; Docker passes it to MySQL. Never share or commit `.env`.
-
-## Step 2 — Start the app
-
-Start Docker Desktop first, wait until it says **Running**, then run:
-
+For a full health check (project script):
 ```powershell
-docker compose -f docker/docker-compose.yml --project-directory . up -d --build
-docker compose -f docker/docker-compose.yml --project-directory . exec app php artisan key:generate
+python AUDIT\verify_all_checks.py
 ```
 
-The first build takes a few minutes. When it finishes, open:
-
-**<http://localhost/install>**
-
-If port 80 is already used, stop the other web server or change the nginx port in `docker/docker-compose.yml` to `8080:80` and open `http://localhost:8080/install`.
-
-## Step 3 — Finish the wizard
-
-1. Choose **Clean Production Mode**.
-2. Enter your company name, currency, industry, and your own admin name, email, and password.
-3. Finish. The installer locks itself and sends you to the login page.
-4. Sign in with the admin email and password you just created.
-
-That is the whole install. No demo users are created in Clean Production Mode.
-
 ---
 
-## The first five clicks after login
+## 5) Important Safety Rules
+- Do **not** share or commit `.env`.
+- Do **not** share Stripe/Razorpay secret keys.
+- Do **not** upload real AppSumo code CSV files.
+- Trial/plan changes do **not** delete your business data.
 
-1. **Admin → Settings → Company** — confirm legal name, currency, tax ID, and logo.
-2. **Admin → Users** — add your team and give each person the least role they need.
-3. **Admin → Settings → Plan & Layers** — redeem an AppSumo code if you have one. No card is needed for AppSumo redemption.
-4. **CRM → Customers** — add one real customer.
-5. **Sales → Quotations** — create one quotation, convert it to a sales order, then raise an invoice.
-
-Then read [documentation/GETTING-STARTED.md](documentation/GETTING-STARTED.md) for the full first-week tour.
-
----
-
-## Choose your deployment
-
-| Situation | Guide |
-|---|---|
-| Windows or Mac laptop / small office | This page (Docker Desktop) |
-| Linux VPS with Nginx and HTTPS | [INSTALLATION.md](INSTALLATION.md) and [documentation/VPS.md](documentation/VPS.md) |
-| cPanel shared hosting | [documentation/CPANEL.md](documentation/CPANEL.md) |
-| WordPress subdomain / API integration | [README.md](README.md) and [documentation/WIX.md](documentation/WIX.md) |
-| Developer rebuild from source | [AGENTS.md](AGENTS.md) and [documentation/DEPLOYMENT.md](documentation/DEPLOYMENT.md) |
-
-## Setup safety card
-
-- **Document root must be `public/`**, never the project root.
-- **`APP_DEBUG=false`** on every server other than a throwaway local test.
-- **Demo Preview Mode is local-only.** It creates known demo accounts.
-- **Back up** the database and `storage/` before entering real customer data.
-- **Never commit or upload** `.env`, AppSumo code CSVs, private keys, or Stripe secrets.
-- **HTTPS is required** before real customer data leaves your machine.
-
-## If something is wrong
-
-| Symptom | Fix |
-|---|---|
-| `docker: command not found` | Install/start Docker Desktop, then reopen the terminal. |
-| Page cannot connect | Wait for `docker compose ps` to show the app and nginx running. |
-| Blank page or no styling | Confirm `public/build/manifest.json` exists in the ZIP and the document root is `public/`. |
-| Database connection error | Recheck `DB_HOST=mysql`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD`; run `php artisan config:clear` inside the app container. |
-| Installer says already installed | Do not delete `storage/.installed` on a live database. Use a fresh database or restore a backup. |
-| Forgot admin password | Use the login page password reset, or reset it from the server console. |
-
-## What to read next
-
-- [INSTALLATION.md](INSTALLATION.md) — production, VPS, cPanel, permissions.
-- [documentation/GETTING-STARTED.md](documentation/GETTING-STARTED.md) — first-week product tour.
-- [PRICING.md](PRICING.md) — AppSumo **$49 = 1 code**, **$98 = 2 stacked codes**, **$499 direct comparison**, maximum 2 codes, card-free redemption.
-- [SECURITY-AUDIT-REPORT.md](SECURITY-AUDIT-REPORT.md) — verification evidence and limitations.
-- [TROUBLESHOOTING.md](TROUBLESHOOTING.md) — common fixes.
-
----
-
-**Support:** chaturvedishivam179@gmail.com  
-**Product:** VentureX ERP & CRM v2.7 hardened release
+## Need More Detail?
+- Full product/spec: `C:\MY_ERP\VENTUREX_MASTER_OPENCODE_PROMPT.txt` (if present) or the project spec TXT.
+- Warehouse skill guide: `SKILL.md`
+- Release ZIPs: `release/` folder (with checksums).
