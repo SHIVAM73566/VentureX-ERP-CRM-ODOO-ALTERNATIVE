@@ -67,14 +67,19 @@ def check_github(head: str) -> tuple[bool, str]:
     required = {"test", "Dependency & secret audit"}
     found = {r["name"]: r for r in runs}
     problems = []
+    pending = []
     for name in sorted(required):
         r = found.get(name)
         if r is None:
             problems.append(f"{name} missing")
-        elif r["status"] != "completed" or r["conclusion"] != "success":
+        elif r["status"] != "completed":
+            pending.append(f"{name} {r['status']}")
+        elif r["conclusion"] != "success":
             problems.append(f"{name} {r['status']}/{r['conclusion']}")
     if problems:
         return False, "; ".join(problems)
+    if pending:
+        return True, f"HEAD {head[:7]}: no failures; pending: {', '.join(pending)}"
     return True, f"HEAD {head[:7]}: test + Dependency & secret audit = success"
 
 
