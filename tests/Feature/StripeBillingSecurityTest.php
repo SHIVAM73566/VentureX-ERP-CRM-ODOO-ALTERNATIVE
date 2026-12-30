@@ -289,12 +289,48 @@ class StripeBillingSecurityTest extends TestCase
             ->assertSee('Manage billing &amp; invoices in Stripe', false);
     }
 
-    public function test_billing_portal_fails_closed_without_a_stripe_customer(): void
+    public function test_billing_portal_creates_a_customer_on_demand_without_a_legacy_upgrade(): void
     {
+        Http::fake([
+            'api.stripe.com/v1/customers' => Http::response(['id' => 'cus_created_123'], 200),
+            'api.stripe.com/v1/billing_portal/sessions' => Http::response([
+                'url' => 'https://billing.stripe.com/p/session/self_serve',
+            ], 200),
+        ]);
+
         $this->withSession($this->adminSession())
             ->actingAs($this->admin)
             ->post(route('admin.settings.billing.portal'))
-            ->assertRedirect(route('admin.settings.index', ['tab' => 'plan']));
+            ->assertRedirect('https://billing.stripe.com/p/session/self_serve');
+
+        $this->assertSame('cus_created_123', $this->company->fresh()->stripe_customer_id);
+        $this->assertSame(0, LayerEntitlement::count());
+        Http::assertSent(fn ($request) => $request->url() === 'https://api.stripe.com/v1/customers'
+            && str_contains($request->body(), (string) $this->company->id));
+    }
+
+    public function test_billing_portal_fails_closed_when_customer_creation_is_rejected(): void
+    {
+        Http::fake([
+            'api.stripe.com/v1/customers' => Http::response(['error' => 'declined'], 402),
+        ]);
+
+        $this->withSession($this->adminSession())
+            ->actingAs($this->admin)
+            ->post(route('admin.settings.billing.portal'))
+            ->assertRedirect(route('admin.settings.index', ['tab' => 'plan']))
+            ->assertSessionHas('error', 'Stripe billing management is temporarily unavailable.');
+
+        $this->assertNull($this->company->fresh()->stripe_customer_id);
+    }
+
+    public function test_plan_tab_enables_self_service_billing_with_stripe_keys_and_no_upgrade(): void
+    {
+        $this->actingAs($this->admin)
+            ->get(route('admin.settings.index', ['tab' => 'plan']))
+            ->assertOk()
+            ->assertSee('data-stripe-action="portal"', false)
+            ->assertDontSee('Complete a Stripe upgrade first');
     }
 
     // ------------------------------------------------------------ security
@@ -506,6 +542,24 @@ class StripeBillingSecurityTest extends TestCase
             ->assertSessionHas('error', 'Stripe billing management is temporarily unavailable.');
 
         Http::assertNothingSent();
+    }
+
+    public function test_blank_stripe_api_base_env_falls_back_to_allowlisted_endpoint(): void
+    {
+        $hadValue = array_key_exists('STRIPE_API_BASE', $_ENV);
+        $previous = $_ENV['STRIPE_API_BASE'] ?? null;
+        $_ENV['STRIPE_API_BASE'] = '';
+
+        try {
+            $services = require base_path('config/services.php');
+            $this->assertSame('https://api.stripe.com', $services['stripe']['api_base']);
+        } finally {
+            if ($hadValue) {
+                $_ENV['STRIPE_API_BASE'] = $previous;
+            } else {
+                unset($_ENV['STRIPE_API_BASE']);
+            }
+        }
     }
 
     public function test_async_payment_succeeded_activates_entitlement(): void

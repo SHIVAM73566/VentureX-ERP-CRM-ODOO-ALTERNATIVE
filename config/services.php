@@ -37,6 +37,29 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | PayPal Standard (hosted checkout + IPN, server-side only)
+    |--------------------------------------------------------------------------
+    | business_email is the non-secret merchant PayPal account that receives
+    | payments. It defaults to the owner's PayPal ID and can be overridden in
+    | the server environment. No PayPal API password or client secret is used.
+    */
+    'paypal' => [
+        'business_email' => env('PAYPAL_BUSINESS_EMAIL', 'chaturvedishivam179@gmail.com'),
+        'sandbox' => filter_var(
+            env('PAYPAL_SANDBOX', env('PAYPAL_MODE', 'live')),
+            FILTER_VALIDATE_BOOLEAN
+        ),
+        // Optional HMAC key for the signed IPN `custom` field; APP_KEY is the
+        // automatic fallback so checkout payloads are tamper-proof by default.
+        'ipn_secret' => env('PAYPAL_IPN_SECRET'),
+        'live_checkout_url' => 'https://www.paypal.com/cgi-bin/webscr',
+        'sandbox_checkout_url' => 'https://www.sandbox.paypal.com/cgi-bin/webscr',
+        'live_ipn_url' => 'https://ipnpb.paypal.com/cgi-bin/webscr',
+        'sandbox_ipn_url' => 'https://ipnpb.sandbox.paypal.com/cgi-bin/webscr',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Stripe (server-side only)
     |--------------------------------------------------------------------------
     | Secret, webhook secret and price IDs must only ever come from the
@@ -47,7 +70,7 @@ return [
     'stripe' => [
         'secret' => env('STRIPE_SECRET'),
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
-        'api_base' => rtrim(env('STRIPE_API_BASE', 'https://api.stripe.com'), '/'),
+        'api_base' => rtrim((string) (env('STRIPE_API_BASE') ?: 'https://api.stripe.com'), '/'),
         // The bearer secret is only ever sent to these exact endpoints.
         'api_base_allowed' => ['https://api.stripe.com'],
         // Stripe-hosted session URLs must stay on these exact hosts.

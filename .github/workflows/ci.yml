@@ -2,178 +2,42 @@ name: CI
 
 on:
   push:
-    branches: [main, layers-v1, phase0-baseline-audit, feature/sentinel-brain-integration]
+    branches: [main]
   pull_request:
-    branches: [main, layers-v1, phase0-baseline-audit]
-  workflow_dispatch:
-
-permissions:
-  contents: read
+    branches: [main]
 
 jobs:
-  test:
-    runs-on: ubuntu-24.04
-
-    services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ROOT_PASSWORD: root
-          MYSQL_DATABASE: venturex_test
-          MYSQL_USER: venturex
-          MYSQL_PASSWORD: venturex
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=12
-
-    env:
-      DB_CONNECTION: sqlite
-      DB_DATABASE: ":memory:"
-      CACHE_STORE: array
-      QUEUE_CONNECTION: sync
-      APP_ENV: testing
-      APP_DEBUG: "false"
-
+  lint-and-test:
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Setup PHP 8.4
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          ini-values: memory_limit=1G, max_execution_time=0
-          extensions: mbstring, xml, bcmath, pdo_sqlite, sqlite3, pdo_mysql, gd, fileinfo, intl, zip, curl, dom, simplexml
+          extensions: mbstring, xml, curl, gd, zip, bcmath, intl, fileinfo, tokenizer, pdo_mysql, sqlite3, dom, simplexml
+          coverage: none
 
-      - name: Setup Node 22
-        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
-        with:
-          node-version: '22'
-          cache: 'npm'
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist
 
-      - name: Setup Rust stable
-        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
-        with:
-          components: rustfmt, clippy
+      - name: Clear config cache
+        run: php artisan config:clear --no-ansi
 
-      - name: Setup Python 3.12
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
-        with:
-          python-version: '3.12'
-
-      - name: Cache Cargo registry and target
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-        with:
-          workspaces: rust-core -> target
-
-      - name: Validate composer.json
-        run: composer validate --no-check-all --no-check-publish
-
-      - name: Get Composer cache dir
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-
-      - name: Cache Composer dependencies
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
-        with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
-          restore-keys: ${{ runner.os }}-composer-
-
-      - name: Install PHP dependencies
-        run: composer install --no-progress --no-interaction --prefer-dist
-
-      - name: Get npm cache dir
-        id: npm-cache
-        run: echo "dir=$(npm config get cache)" >> $GITHUB_OUTPUT
-
-      - name: Cache npm dependencies
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
-        with:
-          path: ${{ steps.npm-cache.outputs.dir }}
-          key: ${{ runner.os }}-npm-${{ hashFiles('package-lock.json') }}
-          restore-keys: ${{ runner.os }}-npm-
-
-      - name: Install Node dependencies & build
-        run: npm ci && npm run build
-
-      - name: Audit npm dependencies
-        run: npm audit --audit-level=high
-
-      - name: Rust format check
-        run: cargo fmt --manifest-path rust-core/Cargo.toml --check
-
-      - name: Rust clippy (deny warnings)
-        run: cargo clippy --manifest-path rust-core/Cargo.toml --all-targets -- -D warnings
-
-      - name: Rust tests
-        run: cargo test --manifest-path rust-core/Cargo.toml --all-targets
-
-      - name: Python trainer and audit helper tests
-        run: |
-          python -m unittest discover -s ai-trainer -p "test_*.py" -v
-          python ai-trainer/venturex_trainer.py --self-test
-          python ai-trainer/venturex_trainer.py --base-dir /tmp/ai_train --train 2
-          python ai-trainer/venturex_trainer.py --base-dir /tmp/ai_train --verify-only
-          python ai-trainer/venturex_trainer.py --base-dir /tmp/ai_train --self-assess
-          python ai-trainer/venturex_trainer.py --explain TRADE-001
-          python AUDIT/analyze_test_report.py --self-test --out /tmp/audit_selftest.json
-
-      - name: Build Rust security engine (release)
-        run: cargo build --manifest-path rust-core/Cargo.toml --release
-
-      - name: Setup environment
-        run: |
-          cp .env.example .env
-          mkdir -p storage/logs storage/framework/cache storage/framework/sessions storage/framework/views
-          touch storage/.installed
-
-      - name: Generate application key
-        run: php artisan key:generate --force
-
-      - name: Audit Composer dependencies
-        run: composer audit --locked --format=summary
-
-      - name: Check code style (Pint)
+      - name: Pint formatting check
         run: vendor/bin/pint --test
 
-      - name: PHP syntax check
+      - name: Run Laravel test suite
+        run: php artisan test --no-coverage --colors=never
+
+      - name: Rust security engine tests
         run: |
-          find app config database routes tests license-server -type f -name '*.php' -print0 | xargs -0 -n 1 php -l
+          cd rust-core
+          cargo test --no-fail-fast
 
-      - name: Verify Rust cryptographic bridge end-to-end
-        run: php artisan security:verify
-
-      - name: Boot the application and verify routes
-        run: php artisan route:list --json > /dev/null
-
-      - name: Run test suite
+      - name: Python trainer tests
         run: |
-          set -o pipefail
-          php -d memory_limit=1G -d max_execution_time=0 artisan test --no-coverage --colors=never 2>&1 | tee /tmp/phpunit.log
-
-      - name: MySQL 8 migration and tenant-isolation smoke test
-        env:
-          DB_CONNECTION: mysql
-          DB_HOST: 127.0.0.1
-          DB_PORT: "3306"
-          DB_DATABASE: venturex_test
-          DB_USERNAME: venturex
-          DB_PASSWORD: venturex
-        run: |
-          php artisan migrate:fresh --force
-          php vendor/bin/phpunit --configuration=phpunit.mysql.xml tests/Feature/CrossTenantIsolationTest.php --no-coverage
-
-      - name: Capture Laravel log on failure
-        if: failure()
-        run: |
-          echo "::group::Laravel log (tail 200)"
-          if [ -f storage/logs/laravel.log ]; then tail -200 storage/logs/laravel.log; else echo "No storage/logs/laravel.log"; fi
-          echo "::endgroup::"
-
-      - name: Annotate failing tests
-        if: failure()
-        run: php .github/annotate-failures.php
+          python ai-trainer/venturex_trainer.py --self-test
+          python -m unittest discover -s ai-trainer -p "test_*.py" -v

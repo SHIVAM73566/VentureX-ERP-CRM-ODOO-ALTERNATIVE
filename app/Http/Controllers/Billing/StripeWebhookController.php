@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Billing;
 use App\Http\Controllers\Controller;
 use App\Models\BillingEvent;
 use App\Services\Billing\EntitlementActivationService;
+use App\Services\Billing\PlgEntitlementActivator;
+use App\Services\Billing\StripeCustomerBinding;
 use App\Services\Billing\StripeSignatureVerifier;
 use Carbon\CarbonImmutable;
 use DateTimeInterface;
@@ -181,6 +183,12 @@ class StripeWebhookController extends Controller
                     return;
                 }
 
+                if ((string) data_get($object, 'metadata.plg') === '1') {
+                    $this->activatePlgFromCheckout($object, $eventId);
+
+                    break;
+                }
+
                 $subscriptionId = $this->stringId(data_get($object, 'subscription'));
                 $this->applyFromTarget(
                     $object,
@@ -338,6 +346,10 @@ class StripeWebhookController extends Controller
             return;
         }
 
+        if ($target['customer_id'] !== '') {
+            app(StripeCustomerBinding::class)->remember($target['company_id'], $target['customer_id']);
+        }
+
         $this->entitlements->activate(
             $target['company_id'],
             $target['layer_key'],
@@ -467,5 +479,18 @@ class StripeWebhookController extends Controller
         }
 
         return is_scalar($value) ? (string) $value : '';
+    }
+
+    /**
+     * Billing & Growth PLG checkout sessions carry signed server-side metadata
+     * and are activated only after Stripe confirms payment_status=paid. Event
+     * idempotency is enforced by the billing_events claim above.
+     */
+    protected function activatePlgFromCheckout(array $object, string $eventId): void
+    {
+        $activator = app(PlgEntitlementActivator::class);
+        if (! $activator->activate($object, $eventId)) {
+            Log::warning('stripe.webhook.plg_unattributed', ['event_id' => $eventId]);
+        }
     }
 }

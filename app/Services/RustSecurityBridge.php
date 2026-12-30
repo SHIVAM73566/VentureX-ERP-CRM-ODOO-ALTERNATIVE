@@ -184,9 +184,48 @@ class RustSecurityBridge
             throw new RuntimeException('Could not encode the Rust security payload.');
         }
 
-        $result = Process::timeout($timeout ?? (int) config('rust.timeout', 120))
-            ->input($input)
-            ->run([$binary, $command]);
+        // Symfony Process writes stdin to a temporary file in sys_get_temp_dir().
+        // On Windows web servers TMP/TEMP can point to an unwritable system
+        // directory (e.g. C:\WINDOWS), which makes every bridge call fail with
+        // "A temporary file could not be opened ... Permission denied".
+        // Use a private, writable application temp directory for the call.
+        $tempDir = $this->temporaryDirectory();
+        $previous = [
+            'getenv_TMP' => getenv('TMP'),
+            'getenv_TEMP' => getenv('TEMP'),
+            'env_TMP' => $_ENV['TMP'] ?? null,
+            'env_TEMP' => $_ENV['TEMP'] ?? null,
+            'server_TMP' => $_SERVER['TMP'] ?? null,
+            'server_TEMP' => $_SERVER['TEMP'] ?? null,
+        ];
+        putenv('TMP='.$tempDir);
+        putenv('TEMP='.$tempDir);
+        $_ENV['TMP'] = $_SERVER['TMP'] = $tempDir;
+        $_ENV['TEMP'] = $_SERVER['TEMP'] = $tempDir;
+
+        try {
+            $result = Process::timeout($timeout ?? (int) config('rust.timeout', 120))
+                ->env(['TMP' => $tempDir, 'TEMP' => $tempDir])
+                ->input($input)
+                ->run([$binary, $command]);
+        } finally {
+            $previous['getenv_TMP'] === false ? putenv('TMP') : putenv('TMP='.$previous['getenv_TMP']);
+            $previous['getenv_TEMP'] === false ? putenv('TEMP') : putenv('TEMP='.$previous['getenv_TEMP']);
+            foreach (['TMP', 'TEMP'] as $key) {
+                $envKey = 'env_'.$key;
+                $serverKey = 'server_'.$key;
+                if ($previous[$envKey] === null) {
+                    unset($_ENV[$key]);
+                } else {
+                    $_ENV[$key] = $previous[$envKey];
+                }
+                if ($previous[$serverKey] === null) {
+                    unset($_SERVER[$key]);
+                } else {
+                    $_SERVER[$key] = $previous[$serverKey];
+                }
+            }
+        }
 
         if ($result->failed()) {
             $error = trim($result->errorOutput());
@@ -210,5 +249,18 @@ class RustSecurityBridge
         }
 
         return $decoded;
+    }
+
+    /**
+     * Writable, private temp directory for Symfony Process stdin files.
+     */
+    protected function temporaryDirectory(): string
+    {
+        $dir = storage_path('framework/rust-process-tmp');
+        if (! is_dir($dir)) {
+            @mkdir($dir, 0700, true);
+        }
+
+        return is_dir($dir) && is_writable($dir) ? $dir : sys_get_temp_dir();
     }
 }

@@ -83,7 +83,7 @@ class BillingController extends Controller
         }
 
         try {
-            $session = $portal->createSession($companyId);
+            $session = $portal->createSession($companyId, auth()->user()?->email);
         } catch (RuntimeException $e) {
             logger()->warning('billing.portal.unavailable', [
                 'company_id' => $companyId,

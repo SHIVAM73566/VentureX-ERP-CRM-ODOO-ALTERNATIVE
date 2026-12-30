@@ -5,7 +5,7 @@
 //! `HMAC-SHA512(secret, entry hash)`. Altering any field, reordering entries,
 //! or removing an entry breaks the chain and is reported by [`verify_chain`].
 
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256, Sha512};
 
@@ -56,8 +56,8 @@ fn canonical(entry: &UnsignedAuditEntry, prev_hash: Option<&str>) -> String {
 }
 
 fn hmac_hex(secret: &[u8], data: &[u8]) -> Result<String, String> {
-    let mut mac =
-        <HmacSha512 as Mac>::new_from_slice(secret).map_err(|_| "invalid HMAC key".to_string())?;
+    let mut mac = <HmacSha512 as KeyInit>::new_from_slice(secret)
+        .map_err(|_| "invalid HMAC key".to_string())?;
     mac.update(data);
     Ok(hex::encode(mac.finalize().into_bytes()))
 }

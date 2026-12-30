@@ -66,7 +66,20 @@ final class StripeUrlGuard
         $appHost = strtolower(trim((string) parse_url((string) config('app.url'), PHP_URL_HOST)));
 
         if ($configured === '') {
-            return self::assertProductionFallback($fallback);
+            if (app()->environment('production')) {
+                return self::assertProductionFallback($fallback);
+            }
+            $fallbackHost = strtolower(trim((string) parse_url($fallback, PHP_URL_HOST)));
+            $localAllowed = array_filter(array_map(
+                fn ($value) => strtolower(trim((string) $value)),
+                array_merge([$appHost], (array) config('services.stripe.return_hosts', []))
+            ));
+
+            if ($fallbackHost === '' || ! in_array($fallbackHost, $localAllowed, true)) {
+                throw new RuntimeException('Stripe return URL is not configured safely.');
+            }
+
+            return $fallback;
         }
 
         $parts = parse_url($configured);

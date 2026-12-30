@@ -102,8 +102,8 @@ class WorkspaceSuiteService
             'subject' => $data['subject'] ?? null,
             'body' => (string) $data['body'],
             'timeline_at' => $data['timeline_at'] ?? now(),
-            'related_customer_id' => $data['related_customer_id'] ?? ($duplicates[0]['type'] === 'customer' ? $duplicates[0]['id'] : null),
-            'related_lead_id' => $data['related_lead_id'] ?? ($duplicates[0]['type'] === 'lead' ? $duplicates[0]['id'] : null),
+            'related_customer_id' => $data['related_customer_id'] ?? (($duplicates[0]['type'] ?? null) === 'customer' ? $duplicates[0]['id'] : null),
+            'related_lead_id' => $data['related_lead_id'] ?? (($duplicates[0]['type'] ?? null) === 'lead' ? $duplicates[0]['id'] : null),
             'status' => $data['status'] ?? 'new',
         ]);
 

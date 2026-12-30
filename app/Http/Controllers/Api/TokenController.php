@@ -29,6 +29,7 @@ class TokenController extends ApiController
         'journal.read', 'journal.write',
         'ai.read', 'ai.write',
         'tickets.read', 'tickets.write',
+        'billing.read', 'billing.write',
     ];
 
     public function index(Request $request): JsonResponse

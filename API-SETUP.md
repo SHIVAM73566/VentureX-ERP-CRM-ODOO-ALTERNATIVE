@@ -543,6 +543,38 @@ All endpoints live under version-stable namespaces:
 | GET/POST/PUT/DELETE | `/api/support/tickets`      | Support tickets           |
 | GET/POST           | `/api/ai/conversations`     | AI conversations          |
 | GET                | `/api/ai/insights`          | ERP AI insights           |
+| GET                | `/api/billing/status`       | Stripe + PayPal readiness, subscription & tiers |
+| POST               | `/api/billing/checkout`     | Unified Stripe/PayPal hosted checkout |
+| GET                | `/api/billing/stripe/status` | Stripe connection status & endpoints |
+| POST               | `/api/billing/stripe/checkout` | Create Stripe Checkout session |
+| POST               | `/api/billing/stripe/portal`   | Create Stripe Billing Portal session |
+| GET                | `/api/billing/paypal/status`  | PayPal connection status & tiers |
+| POST/GET           | `/api/billing/paypal/checkout` | Signed PayPal Standard hosted checkout fields |
+| POST (public)      | `/api/billing/stripe/webhook` | Signature-verified Stripe webhook |
+| POST (public)      | `/api/billing/paypal/ipn`     | PayPal IPN postback verification |
+
+#### Billing & Payments API (Stripe + PayPal)
+
+Create a Sanctum token with `billing.read` (status calls) or `billing.write` (checkout/portal calls), then:
+
+```bash
+# 1) Check which providers are connected and what plans exist
+curl -H "Authorization: Bearer <token>" https://<your-domain>/api/billing/status
+
+# 2a) Stripe Checkout — returns checkout_url (GET redirect)
+curl -X POST -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
+  -d '{"provider":"stripe","plan_key":"growth","annual":true}' \
+  https://<your-domain>/api/billing/checkout
+
+# 2b) PayPal Standard — returns checkout_url + signed POST fields (auto-submit form)
+curl -X POST -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
+  -d '{"provider":"paypal","plan_key":"growth","annual":true}' \
+  https://<your-domain>/api/billing/checkout
+```
+
+Valid `plan_key` values: `trial_0a` ($1 / 5 days), `trial_0b` ($1.99 / 7 days, up to 30 cumulative trial days), `starter` ($39), `growth` ($89), `scale` ($179).
+
+**Payment confirmation is strictly server-side:** neither the API nor the browser can activate a paid plan directly. Register `POST https://<your-domain>/api/billing/stripe/webhook` in Stripe (or `/billing/stripe/webhook`) and `https://<your-domain>/api/billing/paypal/ipn` (or `/billing/paypal/ipn`) as the PayPal IPN URL. Only verified, amount-checked, idempotent provider callbacks grant access. Secrets, Price IDs and API passwords are never returned by any endpoint.
 
 #### Pagination
 

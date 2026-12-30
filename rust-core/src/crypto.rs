@@ -9,11 +9,12 @@ use aes_gcm::aead::{Aead, KeyInit, Payload};
 use aes_gcm::{Aes256Gcm, Nonce};
 use base64::engine::general_purpose::STANDARD;
 use base64::Engine;
-use rand::RngCore;
+use rand::rngs::SysRng;
+use rand_core::TryRng;
 use rsa::pkcs8::{
     DecodePrivateKey, DecodePublicKey, EncodePrivateKey, EncodePublicKey, LineEnding,
 };
-use rsa::{Oaep, RsaPrivateKey, RsaPublicKey};
+use rsa::{Oaep, PrivateKey as RsaPrivateKey, PublicKey as RsaPublicKey};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use zeroize::Zeroize;
@@ -37,7 +38,7 @@ pub fn generate_keypair(bits: usize) -> Result<(RsaPrivateKey, RsaPublicKey), St
         return Err("RSA modulus must be at least 2048 bits".to_string());
     }
 
-    let mut rng = rand::rngs::OsRng;
+    let mut rng = SysRng;
     let private = RsaPrivateKey::new(&mut rng, bits)
         .map_err(|_| "failed to generate RSA private key".to_string())?;
     let public = RsaPublicKey::from(&private);
@@ -77,13 +78,15 @@ pub fn public_key_fingerprint(public: &RsaPublicKey) -> Result<String, String> {
 /// Encrypt a UTF-8 payload with a fresh AES-256-GCM key wrapped by RSA-OAEP.
 pub fn encrypt(public_key_pem: &str, plaintext: &str) -> Result<Envelope, String> {
     let public = public_key_from_pem(public_key_pem)?;
-    let mut rng = rand::rngs::OsRng;
+    let mut rng = SysRng;
 
     let mut key = [0u8; AES_KEY_BYTES];
-    rng.fill_bytes(&mut key);
+    rng.try_fill_bytes(&mut key)
+        .map_err(|_| "OS randomness unavailable for AES key".to_string())?;
 
     let mut nonce_bytes = [0u8; GCM_NONCE_BYTES];
-    rng.fill_bytes(&mut nonce_bytes);
+    rng.try_fill_bytes(&mut nonce_bytes)
+        .map_err(|_| "OS randomness unavailable for AES-GCM nonce".to_string())?;
 
     let cipher = Aes256Gcm::new_from_slice(&key)
         .map_err(|_| "failed to initialise AES-256-GCM".to_string())?;
@@ -101,7 +104,7 @@ pub fn encrypt(public_key_pem: &str, plaintext: &str) -> Result<Envelope, String
     plaintext_bytes.zeroize();
 
     let wrapped_key = public
-        .encrypt(&mut rng, Oaep::new::<Sha256>(), &key)
+        .encrypt(&mut rng, Oaep::<Sha256>::new(), &key)
         .map_err(|_| "RSA-OAEP key wrapping failed".to_string())?;
     key.zeroize();
 
@@ -136,7 +139,7 @@ pub fn decrypt(private_key_pem: &str, envelope: &Envelope) -> Result<String, Str
     }
 
     let mut key = private
-        .decrypt(Oaep::new::<Sha256>(), &wrapped_key)
+        .decrypt(Oaep::<Sha256>::new(), &wrapped_key)
         .map_err(|_| "RSA-OAEP key unwrapping failed".to_string())?;
 
     let cipher = Aes256Gcm::new_from_slice(&key)

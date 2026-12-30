@@ -10,6 +10,8 @@ use App\Models\Billing\TrialCycle;
 use App\Models\Billing\VendorPortalInvite;
 use App\Models\BillingEvent;
 use App\Models\Company;
+use App\Services\Billing\PaypalStandardService;
+use App\Services\Billing\PlgStripeCheckoutService;
 use App\Services\Billing\TrialEntitlementService;
 use App\Services\CompanyContext;
 use Illuminate\Http\RedirectResponse;
@@ -18,12 +20,13 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use RuntimeException;
 
 class PlgBillingController extends Controller
 {
     public function __construct(private readonly TrialEntitlementService $billing) {}
 
-    public function index(): View
+    public function index(PaypalStandardService $paypal): View
     {
         return view('billing.growth', [
             'banner' => $this->billing->countdownBanner(),
@@ -36,20 +39,118 @@ class PlgBillingController extends Controller
             'tiers' => config('plans.tiers'),
             'bundles' => config('plans.bundles'),
             'roi' => config('plans.feature_roi'),
+            // Readiness booleans + non-secret PayPal business email only.
+            'paymentProviders' => [
+                'paypal' => [
+                    'ready' => $paypal->ready(),
+                    'business_email' => $paypal->businessEmail(),
+                    'sandbox' => $paypal->isSandbox(),
+                ],
+                'stripe' => [
+                    'ready' => trim((string) config('services.stripe.secret', '')) !== '',
+                    'webhook_ready' => trim((string) config('services.stripe.webhook_secret', '')) !== '',
+                ],
+                'razorpay' => [
+                    'ready' => trim((string) config('plans.webhooks.razorpay_secret', '')) !== '',
+                ],
+            ],
         ]);
     }
 
-    public function activateTrial(Request $request): RedirectResponse
+    /**
+     * Unified payment entry point for all 5 Billing & Growth tiers.
+     * PayPal and Stripe redirect to hosted checkout; manual/razorpay keep the
+     * existing owner-setup activation flow. No tenant data is ever deleted.
+     */
+    public function pay(Request $request, string $planKey, PlgStripeCheckoutService $stripe): RedirectResponse
     {
-        $data = $request->validate(['payment_reference' => ['nullable', 'string', 'max:128']]);
+        if (! is_array(config('plans.tiers.'.$planKey))) {
+            abort(404, 'Unknown billing tier.');
+        }
+
+        $data = $request->validate([
+            'billing_provider' => ['required', 'string', 'in:paypal,stripe,razorpay,manual'],
+            'annual' => ['sometimes', 'boolean'],
+        ]);
+        $provider = $data['billing_provider'];
+        $isTrial = in_array($planKey, ['trial_0a', 'trial_0b'], true);
+        $annual = ! $isTrial && ! empty($data['annual']);
+
+        if ($provider === 'paypal') {
+            return redirect()->route('billing.paypal.checkout', [
+                'planKey' => $planKey,
+                'annual' => $annual ? 1 : 0,
+            ]);
+        }
+
+        if ($provider === 'stripe') {
+            try {
+                $session = $stripe->createSession(
+                    $this->billing->companyId(),
+                    $planKey,
+                    $annual,
+                    auth()->user()?->email
+                );
+            } catch (RuntimeException $e) {
+                return redirect()->route('billing.growth')->with('error', $e->getMessage());
+            }
+
+            return redirect()->away($session['url']);
+        }
+
+        // Owner-managed / Razorpay fallback: preserves the existing activation
+        // behaviour for offline and manual billing setups.
+        try {
+            if ($planKey === 'trial_0a') {
+                $this->billing->activateActivationPass([
+                    'billing_provider' => $provider,
+                    'payment_reference' => 'manual_'.$planKey.'_'.bin2hex(random_bytes(4)),
+                ]);
+                $message = '$1 Activation Pass active for 5 days. Your data is safe.';
+            } elseif ($planKey === 'trial_0b') {
+                $cycle = $this->billing->extendTrialPass([
+                    'billing_provider' => $provider,
+                    'payment_reference' => 'manual_'.$planKey.'_'.bin2hex(random_bytes(4)),
+                ]);
+                $message = "Extended by {$cycle->days_granted} day(s). Total cumulative trial days: ".$this->billing->cumulativeTrialDays().' / 30.';
+            } else {
+                $subscription = $this->billing->activatePaidPlan($planKey, [
+                    'billing_provider' => $provider,
+                    'provider_subscription_id' => 'manual_'.$planKey.'_'.bin2hex(random_bytes(4)),
+                    'annual' => $annual,
+                ]);
+                $message = 'Plan '.$subscription->plan_key.' activated. Trial credits applied to your first month.';
+            }
+        } catch (ValidationException $e) {
+            return redirect()->route('billing.growth')->with('error', implode(' ', array_merge(...array_values($e->errors()))));
+        }
+
+        return redirect()->route('billing.growth')->with('success', $message);
+    }
+
+    public function activateTrial(Request $request, PlgStripeCheckoutService $stripe): RedirectResponse
+    {
+        $data = $request->validate([
+            'payment_reference' => ['nullable', 'string', 'max:128'],
+            'billing_provider' => ['nullable', 'string', 'in:stripe,paypal,razorpay,manual'],
+        ]);
+        if (in_array($data['billing_provider'] ?? null, ['stripe', 'paypal'], true)) {
+            return $this->pay($request->merge(['plan_key' => 'trial_0a']), 'trial_0a', $stripe);
+        }
         $this->billing->activateActivationPass($data);
 
         return redirect()->route('billing.growth')->with('success', '$1 Activation Pass active for 5 days. Your data is safe.');
     }
 
-    public function extendTrial(Request $request): RedirectResponse
+    public function extendTrial(Request $request, PlgStripeCheckoutService $stripe): RedirectResponse
     {
-        $data = $request->validate(['payment_reference' => ['nullable', 'string', 'max:128']]);
+        $data = $request->validate([
+            'payment_reference' => ['nullable', 'string', 'max:128'],
+            'billing_provider' => ['nullable', 'string', 'in:stripe,paypal,razorpay,manual'],
+        ]);
+        if (in_array($data['billing_provider'] ?? null, ['stripe', 'paypal'], true)) {
+            return $this->pay($request->merge(['plan_key' => 'trial_0b']), 'trial_0b', $stripe);
+        }
         $cycle = $this->billing->extendTrialPass($data);
 
         return redirect()->route('billing.growth')->with(
@@ -58,14 +159,17 @@ class PlgBillingController extends Controller
         );
     }
 
-    public function activatePlan(Request $request): RedirectResponse
+    public function activatePlan(Request $request, PlgStripeCheckoutService $stripe): RedirectResponse
     {
         $data = $request->validate([
             'plan_key' => ['required', 'string', 'in:starter,growth,scale'],
-            'billing_provider' => ['nullable', 'string', 'in:stripe,razorpay,manual'],
+            'billing_provider' => ['nullable', 'string', 'in:stripe,paypal,razorpay,manual'],
             'provider_subscription_id' => ['nullable', 'string', 'max:128'],
             'annual' => ['sometimes', 'boolean'],
         ]);
+        if (in_array($data['billing_provider'] ?? null, ['stripe', 'paypal'], true)) {
+            return $this->pay($request, $data['plan_key'], $stripe);
+        }
         $subscription = $this->billing->activatePaidPlan($data['plan_key'], $data);
 
         return redirect()->route('billing.growth')->with(

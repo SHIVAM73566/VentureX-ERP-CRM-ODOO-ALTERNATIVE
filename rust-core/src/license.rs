@@ -11,14 +11,14 @@
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use base64::Engine;
 use ed25519_dalek::{Signature as EdSignature, Signer as _, Verifier as _, VerifyingKey};
-use hmac::{Hmac, Mac};
-use rand::rngs::OsRng;
+use hmac::{Hmac, KeyInit, Mac};
+use rand::rngs::SysRng;
 use rsa::pkcs8::{DecodePrivateKey, DecodePublicKey};
 use rsa::pss::{
     Signature as PssSignature, SigningKey as PssSigningKey, VerifyingKey as PssVerifyingKey,
 };
-use rsa::signature::{RandomizedSigner, SignatureEncoding};
-use rsa::{RsaPrivateKey, RsaPublicKey};
+use rsa::signature::{RandomizedSigner, SignatureEncoding, Verifier as _};
+use rsa::{PrivateKey as RsaPrivateKey, PublicKey as RsaPublicKey};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
@@ -61,8 +61,8 @@ fn payload_for(claims: &LicenseClaims) -> Result<String, String> {
 }
 
 fn hmac_signature(secret: &[u8], payload: &str) -> Result<Vec<u8>, String> {
-    let mut mac =
-        <HmacSha256 as Mac>::new_from_slice(secret).map_err(|_| "invalid HMAC key".to_string())?;
+    let mut mac = <HmacSha256 as KeyInit>::new_from_slice(secret)
+        .map_err(|_| "invalid HMAC key".to_string())?;
     mac.update(payload.as_bytes());
     Ok(mac.finalize().into_bytes().to_vec())
 }
@@ -164,8 +164,10 @@ pub fn sign_license_rsa_pss(
         .map_err(|_| "invalid RSA private key".to_string())?;
     let payload = payload_for(claims)?;
     let signing_key = PssSigningKey::<Sha256>::new(private);
-    let signature = signing_key.sign_with_rng(&mut OsRng, payload.as_bytes());
-    Ok(format!("vx1r.{payload}.{}", encode(&signature.to_bytes())))
+    let signature = signing_key
+        .try_sign_with_rng(&mut SysRng, payload.as_bytes())
+        .map_err(|_| "RSA-PSS signing failed".to_string())?;
+    Ok(format!("vx1r.{payload}.{}", encode(&signature.to_vec())))
 }
 
 pub fn verify_license_rsa_pss(

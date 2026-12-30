@@ -2,7 +2,7 @@
 
 > **This is a separate Laravel application template.** Do **not** deploy this folder as the main ERP app. Create a new Laravel project and copy these files into it, then add the missing framework bootstrap, migrations and queue workers for your environment.
 
-The token issuer and verification endpoint in this folder are implemented. The Stripe webhook controller still delegates to Cashier; add a `stripe_events` migration with a unique `event_id` and wire signature verification before production use.
+The token issuer, verification endpoint and signature-verified, idempotent Stripe webhook are implemented in this folder (`StripeWebhookController`, `StripeEvent` model, `stripe_events` unique `event_id` migration). Register `POST /stripe/webhook` in your Stripe Dashboard and set `STRIPE_WEBHOOK_SECRET` on this server only.
 
 ## Purpose
 - Host Stripe billing (Laravel Cashier), Checkout, Customer Portal.

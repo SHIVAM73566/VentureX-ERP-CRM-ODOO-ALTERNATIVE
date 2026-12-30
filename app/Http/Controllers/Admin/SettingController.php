@@ -172,7 +172,11 @@ class SettingController extends Controller
             'prices_total' => count($layers),
             'checkout_ready' => $secretConfigured && $configuredPrices > 0,
             'webhook_ready' => $secretConfigured && $webhookConfigured,
-            'portal_ready' => $secretConfigured && $hasStripeCustomer,
+            // A Stripe customer is bound automatically after any Stripe checkout
+            // or created on demand when the portal is first opened, so Stripe
+            // connection alone is enough for self-service billing.
+            'portal_ready' => $secretConfigured,
+            'customer_bound' => $hasStripeCustomer,
         ];
     }
 

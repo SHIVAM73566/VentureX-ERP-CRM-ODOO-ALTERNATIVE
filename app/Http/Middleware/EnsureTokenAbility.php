@@ -42,6 +42,9 @@ class EnsureTokenAbility
         'procurement/purchase-orders' => 'purchase',
         'finance/accounts' => 'accounts',
         'finance/journal-entries' => 'journal',
+        'billing/stripe' => 'billing',
+        'billing/paypal' => 'billing',
+        'billing' => 'billing',
         // RAG is matched before the generic AI prefix so it gets its own
         // ai/rag ability namespace (with ai.* kept as a compatible fallback).
         'ai/rag' => 'rag',

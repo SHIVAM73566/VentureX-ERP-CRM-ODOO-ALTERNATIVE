@@ -89,10 +89,34 @@ You need:
 5. Pick stock for order (oldest stock first).
 
 ### Trial/Billing example
+- Open **Billing & Growth**, choose a payment method (**PayPal**, **Stripe**, Razorpay/manual), then click **Pay $...**.
 - Start **$1 Activation Pass** (5 days).
 - Extend with **$1.99** pass (up to 30 total trial days).
 - After trial cap, choose plan ($39 / $89 / $179).
 - **No data is deleted** when trial ends or plan changes.
+
+### Connect PayPal and Stripe
+- **PayPal (ready by default):** PayPal Standard uses the merchant email in `PAYPAL_BUSINESS_EMAIL` (default `chaturvedishivam179@gmail.com`) with no API password. In PayPal, set **IPN URL** to `https://<your-domain>/billing/paypal/ipn`. For sandbox testing set `PAYPAL_SANDBOX=true`.
+- **Stripe:** set `STRIPE_SECRET` and `STRIPE_WEBHOOK_SECRET` in the server `.env` (never in Git or the release ZIP), then in Stripe add webhook endpoint `POST https://<your-domain>/billing/stripe/webhook` subscribing to `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `invoice.paid`, `invoice.payment_failed` and `customer.subscription.updated`.
+- Stripe endpoints included in the app:
+  - `GET /billing/stripe/checkout/{planKey}` — hosted Checkout redirect (all 5 tiers)
+  - `GET /billing/stripe/success?session_id={CHECKOUT_SESSION_ID}` — server-verified activation (works even before the webhook is registered)
+  - `GET /billing/stripe/cancel` — safe cancel return
+  - `POST /billing/stripe/portal` — self-service Stripe Billing Portal
+  - `POST /billing/stripe/webhook` — signature-verified, idempotent webhook
+  - `GET /api/billing/status` and `POST /api/billing/checkout` — unified Stripe + PayPal API (`provider`, `plan_key`, `annual`)
+  - `GET /api/billing/stripe/status`, `POST /api/billing/stripe/checkout`, `POST /api/billing/stripe/portal` — Stripe Sanctum API (`billing.read` / `billing.write` token abilities)
+  - `GET /api/billing/paypal/status`, `POST /api/billing/paypal/checkout` (or `GET /api/billing/paypal/checkout/{planKey}`) — PayPal Sanctum API returning the signed hosted-checkout fields
+  - `POST /api/billing/stripe/webhook`, `POST /api/billing/paypal/ipn` — public, signature/postback-verified provider callbacks (same as `/billing/stripe/webhook` and `/billing/paypal/ipn`)
+  - See `API-SETUP.md` → “Billing & Payments API” for `curl` examples
+- Run `php artisan config:clear` after changing `.env`. **Billing & Growth** shows live connection status (booleans only, never secret values).
+- PLG checkout uses inline Stripe `price_data` for all 5 tiers, so no `STRIPE_PRICE_*` mapping is required for Billing & Growth plans.
+- **Self-service billing without a legacy upgrade:** the first verified Stripe checkout/webhook binds `companies.stripe_customer_id` automatically, and **Manage billing & invoices in Stripe** (Admin → Settings → Plan) or `/billing/stripe/portal` creates a Stripe customer on the server on demand if none exists yet — no prior Stripe add-on upgrade is required.
+- **Stripe configuration checks:**
+  - Leave `STRIPE_API_BASE` unset (or set `https://api.stripe.com`). Blank values now fall back safely to `https://api.stripe.com`.
+  - If your Stripe account is restricted from cross-border charges, Stripe rejects USD Checkout sessions with an invalid-request error ("cross border transactions"); enable cross-border transactions in your Stripe Dashboard account settings (or collect USD via PayPal, INR via Razorpay).
+  - On Windows PHP with cURL SSL error 60 (`unable to get local issuer certificate`), point `curl.cainfo` and `openssl.cafile` in `php.ini` (or `php -d` flags for `php -S`) at a current `cacert.pem` bundle.
+- AppSumo rules remain unchanged: $49 / $98 / $499, max 2 codes, card-free redemption.
 
 ### Workspace example
 - Create a project and tasks.

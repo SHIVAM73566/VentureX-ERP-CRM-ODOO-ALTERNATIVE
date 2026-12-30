@@ -6,6 +6,36 @@
         </div>
     @endif
 
+    <div class="card mt-6">
+        <h3 class="text-sm font-bold">Connected Payment Methods</h3>
+        <div class="mt-3 grid gap-3 sm:grid-cols-3 text-xs">
+            <div class="rounded-lg border border-navy-200 p-3">
+                <p class="font-semibold">PayPal — {{ $paymentProviders['paypal']['ready'] ? ($paymentProviders['paypal']['sandbox'] ? 'Sandbox' : 'Live') : 'Not configured' }}</p>
+                <p class="mt-1 text-ink-500">Merchant: {{ $paymentProviders['paypal']['business_email'] ?: 'Not set' }}</p>
+                <p class="mt-1 text-ink-500">Hosted checkout + verified IPN. No PayPal password stored.</p>
+            </div>
+            <div class="rounded-lg border border-navy-200 p-3">
+                <p class="font-semibold">Stripe — {{ $paymentProviders['stripe']['ready'] ? 'Connected' : 'Awaiting server keys' }}</p>
+                <p class="mt-1 text-ink-500">
+                    {{ $paymentProviders['stripe']['ready']
+                        ? ($paymentProviders['stripe']['webhook_ready'] ? 'Checkout, verified return and webhook signing active.' : 'Checkout and verified return active; set STRIPE_WEBHOOK_SECRET for automatic webhook activation.')
+                        : 'Set STRIPE_SECRET and STRIPE_WEBHOOK_SECRET in .env to enable Stripe checkout.' }}
+                </p>
+                <p class="mt-1 text-ink-500">Endpoints: <code>/billing/stripe/checkout</code>, <code>/billing/stripe/success</code>, <code>/billing/stripe/webhook</code>, <code>/api/billing/stripe/checkout</code></p>
+                @if ($paymentProviders['stripe']['ready'])
+                    <form method="POST" action="{{ route('billing.stripe.portal') }}" class="mt-2">
+                        @csrf
+                        <button class="btn-secondary text-xs">Manage Stripe billing</button>
+                    </form>
+                @endif
+            </div>
+            <div class="rounded-lg border border-navy-200 p-3">
+                <p class="font-semibold">Razorpay / Manual Setup</p>
+                <p class="mt-1 text-ink-500">Available as owner-managed fallback. Manual activation never deletes your records.</p>
+            </div>
+        </div>
+    </div>
+
     <div class="mt-6 grid gap-6 lg:grid-cols-3">
         @foreach ($tiers as $key => $tier)
             <div class="card">
@@ -21,28 +51,29 @@
                         <li class="text-ink-400">○ {{ $roi[$locked]['label'] ?? ucwords(str_replace('_', ' ', $locked)) }} — {{ $roi[$locked]['roi'] ?? 'Available on higher plans' }}</li>
                     @endforeach
                 </ul>
-                @if (in_array($key, ['trial_0a', 'trial_0b'], true))
-                    <form method="POST" action="{{ route($key === 'trial_0a' ? 'billing.trial.activate' : 'billing.trial.extend') }}" class="mt-4">
-                        @csrf
-                        <button class="btn-secondary">{{ $key === 'trial_0a' ? 'Start $1 Activation Pass' : 'Extend with $1.99 Pass' }}</button>
-                    </form>
-                    @if ($key === 'trial_0a')
-                        <p class="mt-2 text-xs text-ink-500">{{ $tier['day5_copy'] }}</p>
-                    @else
-                        <p class="mt-2 text-xs text-ink-500">{{ $tier['day28_copy'] }}</p>
-                    @endif
-                @else
-                    <form method="POST" action="{{ route('billing.plan.activate') }}" class="mt-4 space-y-2">
-                        @csrf
-                        <input type="hidden" name="plan_key" value="{{ $key }}">
-                        <select name="billing_provider" class="input w-full text-xs">
-                            <option value="stripe">Stripe</option>
-                            <option value="razorpay">Razorpay</option>
+                <form method="POST" action="{{ route('billing.pay', ['planKey' => $key]) }}" class="mt-4 space-y-2">
+                    @csrf
+                    <label class="block text-xs">Payment method
+                        <select name="billing_provider" class="input mt-1 w-full text-xs">
+                            <option value="paypal" @disabled(! $paymentProviders['paypal']['ready'])>
+                                PayPal{{ $paymentProviders['paypal']['ready'] ? '' : ' (not configured)' }}
+                            </option>
+                            <option value="stripe" @disabled(! $paymentProviders['stripe']['ready'])>
+                                Stripe{{ $paymentProviders['stripe']['ready'] ? '' : ' (connect STRIPE_SECRET)' }}
+                            </option>
+                            <option value="razorpay">Razorpay (owner setup)</option>
                             <option value="manual">Manual / Owner setup</option>
                         </select>
-                        <label class="flex items-center gap-2 text-xs"><input type="checkbox" name="annual" value="1"> Annual lock-in guarantee</label>
-                        <button class="btn-accent">Choose {{ $tier['name'] }}</button>
-                    </form>
+                    </label>
+                    @if (! in_array($key, ['trial_0a', 'trial_0b'], true))
+                        <label class="flex items-center gap-2 text-xs"><input type="checkbox" name="annual" value="1"> 12-month rate lock (billed monthly)</label>
+                    @endif
+                    <button class="btn-accent w-full">Pay ${{ number_format($tier['price_usd'], 2) }} — {{ $tier['name'] }}</button>
+                </form>
+                @if ($key === 'trial_0a')
+                    <p class="mt-2 text-xs text-ink-500">{{ $tier['day5_copy'] }}</p>
+                @elseif ($key === 'trial_0b')
+                    <p class="mt-2 text-xs text-ink-500">{{ $tier['day28_copy'] }}</p>
                 @endif
             </div>
         @endforeach

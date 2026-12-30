@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\Api\AccountController;
 use App\Http\Controllers\Api\AiController;
+use App\Http\Controllers\Api\BillingCheckoutController;
+use App\Http\Controllers\Api\BillingPaypalController;
+use App\Http\Controllers\Api\BillingStripeController;
 use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\InvoiceController;
@@ -19,6 +22,8 @@ use App\Http\Controllers\Api\SupplierController;
 use App\Http\Controllers\Api\SupportTicketController;
 use App\Http\Controllers\Api\TokenController;
 use App\Http\Controllers\Api\WarehouseController;
+use App\Http\Controllers\Billing\PaypalController;
+use App\Http\Controllers\Billing\StripeWebhookController;
 use App\Http\Middleware\EnsureTokenAbility;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +38,17 @@ use Illuminate\Support\Facades\Route;
 | Authentication: Bearer token via Laravel Sanctum
 |
 */
+
+// Provider server-to-server callbacks. CSRF is intentionally exempt;
+// authenticity is proven by Stripe's signed payload and PayPal's IPN postback
+// plus HMAC-signed custom data. Never expose these as browser-authenticated
+// activation endpoints.
+Route::middleware([SecurityHeaders::class, 'throttle:60,1'])->group(function () {
+    Route::post('/billing/stripe/webhook', [StripeWebhookController::class, 'handle'])
+        ->name('api.billing.stripe.webhook');
+    Route::post('/billing/paypal/ipn', [PaypalController::class, 'ipn'])
+        ->name('api.billing.paypal.ipn');
+});
 
 // Protected API routes
 // SecurityHeaders runs first so every response — including 401/403/429
@@ -104,6 +120,34 @@ Route::middleware([
     // ─── Support ───────────────────────────────────────────────────────
     Route::prefix('support')->group(function () {
         Route::apiResource('tickets', SupportTicketController::class);
+    });
+
+    // ─── Billing & Growth API (Stripe + PayPal) ─────────────────────────
+    Route::prefix('billing')->name('billing.')->group(function () {
+        Route::get('/status', [BillingCheckoutController::class, 'status'])->name('status');
+        Route::post('/checkout', [BillingCheckoutController::class, 'checkout'])
+            ->middleware('throttle:30,1')
+            ->name('checkout');
+
+        Route::prefix('stripe')->name('stripe.')->group(function () {
+            Route::get('/status', [BillingStripeController::class, 'status'])->name('status');
+            Route::post('/checkout', [BillingStripeController::class, 'checkout'])
+                ->middleware('throttle:30,1')
+                ->name('checkout');
+            Route::post('/portal', [BillingStripeController::class, 'portal'])
+                ->middleware('throttle:30,1')
+                ->name('portal');
+        });
+
+        Route::prefix('paypal')->name('paypal.')->group(function () {
+            Route::get('/status', [BillingPaypalController::class, 'status'])->name('status');
+            Route::post('/checkout', [BillingPaypalController::class, 'checkout'])
+                ->middleware('throttle:30,1')
+                ->name('checkout');
+            Route::get('/checkout/{planKey}', [BillingPaypalController::class, 'checkout'])
+                ->middleware('throttle:30,1')
+                ->name('checkout.get');
+        });
     });
 
     // ─── User Profile ──────────────────────────────────────────────────

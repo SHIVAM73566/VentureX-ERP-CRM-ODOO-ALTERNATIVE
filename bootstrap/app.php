@@ -83,10 +83,13 @@ return Application::configure(basePath: dirname(__DIR__))
         );
 
         $middleware->validateCsrfTokens(except: [
-            // Stripe authenticates with a signed raw payload instead of a
+            // Webhooks authenticate with signed raw payloads instead of a
             // browser CSRF token. All other POST routes stay protected.
             'billing/stripe/webhook',
             'billing/razorpay/webhook',
+            'billing/paypal/ipn',
+            'api/billing/stripe/webhook',
+            'api/billing/paypal/ipn',
         ]);
 
         $middleware->alias([

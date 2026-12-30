@@ -400,19 +400,22 @@
                         <p class="mt-1">Launch-window terms and capacity-based pricing can change. Capacity thresholds and renewal dates are shown by Stripe before payment — no countdowns, no forced upgrades, and no loss of business data if you wait.</p>
                     </div>
                     <div class="sm:col-span-2 border-t border-ink-200 pt-3 dark:border-ink-700" data-stripe-portal-status>
-                        @if (($hasStripeCustomer ?? false) && $billingStatus['secret_configured'])
+                        @if ($billingStatus['secret_configured'])
                             <form method="POST" action="{{ route('admin.settings.billing.portal') }}">
                                 @csrf
                                 <button type="submit" class="btn-secondary text-xs" data-stripe-action="portal">Manage billing &amp; invoices in Stripe (step-up required)</button>
                             </form>
+                            <p class="mt-1 text-[11px] text-ink-400">
+                                @if ($hasStripeCustomer ?? false)
+                                    Your Stripe customer is linked. Update payment methods, download invoices or manage subscriptions without losing ERP data.
+                                @else
+                                    Your Stripe customer is created automatically the first time you open billing management — no prior upgrade required.
+                                @endif
+                            </p>
                         @else
                             <button type="button" disabled aria-disabled="true" class="btn-secondary cursor-not-allowed text-xs opacity-60" data-stripe-action="portal">Manage billing &amp; invoices in Stripe</button>
                             <p class="mt-1 text-[11px] text-ink-400">
-                                @if (! $billingStatus['secret_configured'])
-                                    Set <code>STRIPE_SECRET</code> on the server to enable billing management.
-                                @else
-                                    Complete a Stripe upgrade first to create the customer record used by the portal.
-                                @endif
+                                Set <code>STRIPE_SECRET</code> on the server to enable billing management.
                             </p>
                         @endif
                         <p class="mt-1 text-[11px] text-ink-400">Return URL: <code class="font-mono">{{ $billingStatus['portal_return_url'] }}</code>. Update a payment method, download invoices or cancel a subscription without losing ERP data.</p>
